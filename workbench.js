@@ -2,7 +2,7 @@
 import * as T from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { clone as cloneSkeleton } from 'three/addons/utils/SkeletonUtils.js';
-import { decodeBVH, inferProfile, createAdapter } from './retarget.js?v=20261205-tasks2';
+import { decodeBVH, inferProfile, createAdapter } from './retarget.js?v=20261205-skating-source1';
 
 const $ = id => document.getElementById(id);
 const sleepFrame = () => new Promise(resolve => requestAnimationFrame(resolve));
@@ -51,8 +51,9 @@ export function installWorkbench(context) {
     $('library-play').disabled = !selected || busy;
     $('library-time').disabled = !selected || busy;
     $('export-motion').disabled = !selected || busy;
-    $('batch').disabled = busy || !adapter;
-    $('motion-list').disabled = busy || !adapter;
+    $('batch').disabled = busy || !adapter || !entries.length;
+    $('load-motion').disabled = busy || !adapter || !entries.length;
+    $('motion-list').disabled = busy || !adapter || !entries.length;
     $('robot-file').disabled = busy;
     $('motion-file').disabled = busy || !adapter;
   }
@@ -200,6 +201,7 @@ export function installWorkbench(context) {
     return motion;
   }
   async function choose(id) {
+    if (!id || !entries.some(entry => entry.id === id)) return;
     if (busy || !adapter) return;
     const entry = entries.find(value => value.id === id);
     if (!entry) return;
@@ -215,7 +217,8 @@ export function installWorkbench(context) {
       $('library-time').max = selected.duration;
       displayAnalysis(selected);
       $('source-name').textContent = entry.source + ' · ' + entry.description;
-      $('source-link').href = entry.sourceUrl || 'https://mocap.cs.cmu.edu/';
+      $('source-link').href = entry.sourceUrl || '#';
+      $('source-link').hidden = !entry.sourceUrl;
       refreshOptions();
       $('motion-list').value = id;
       const bounds = new T.Box3();
@@ -327,11 +330,12 @@ export function installWorkbench(context) {
   const copy = cloneSkeleton(originalModel); copy.position.set(0, 0, 0);
   configureRobot(copy, baseProfile);
   show();
-  fetch('./assets/motions/catalog.json').then(response => {
+  fetch('./assets/motions/catalog.json?v=20261205-skating-source1').then(response => {
     if (!response.ok) throw new Error('动作目录加载失败。');
     return response.json();
   }).then(catalog => {
-    entries = catalog; refreshOptions();
+    entries = catalog; refreshOptions(); updateButtons();
     if (entries.length) choose(entries[0].id);
+    else notice('已撤下滑板与舞蹈参考。真实轮滑样本已找到；机器人适配仍待验证，可导入 BVH 检查。');
   }).catch(error => notice(error.message, true));
 }

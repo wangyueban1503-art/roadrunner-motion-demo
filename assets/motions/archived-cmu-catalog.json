@@ -1,0 +1,68 @@
+[
+  {
+    "id": "134_03",
+    "name": "倾身右转",
+    "description": "Lean Turn Right",
+    "format": "bvh",
+    "url": "./assets/motions/134_03.bvh",
+    "source": "CMU Graphics Lab",
+    "sourceUrl": "https://github.com/Shriinivas/cmubvh/tree/main/Sequence-131-135/134",
+    "category": "滑板",
+    "sha256": "581a56f07160fc1247cad774e0130088f05d630363ffb8530f1d996576e7ff46"
+  },
+  {
+    "id": "134_01",
+    "name": "低姿穿行",
+    "description": "Duck Under",
+    "format": "bvh",
+    "url": "./assets/motions/134_01.bvh",
+    "source": "CMU Graphics Lab",
+    "sourceUrl": "https://github.com/Shriinivas/cmubvh/tree/main/Sequence-131-135/134",
+    "category": "滑板",
+    "sha256": "ebd2f3e26395b310534b243539b76b617d7bacf31519d02508da8988dabb160c"
+  },
+  {
+    "id": "134_06",
+    "name": "蹬地左转",
+    "description": "Push Turn Left",
+    "format": "bvh",
+    "url": "./assets/motions/134_06.bvh",
+    "source": "CMU Graphics Lab",
+    "sourceUrl": "https://github.com/Shriinivas/cmubvh/tree/main/Sequence-131-135/134",
+    "category": "滑板",
+    "sha256": "5399a75ac8df095316bd85516c6528b2b19ada221ce6126d0f7d99982bd5c0ae"
+  },
+  {
+    "id": "134_12",
+    "name": "停顿再出发",
+    "description": "Stop and Go",
+    "format": "bvh",
+    "url": "./assets/motions/134_12.bvh",
+    "source": "CMU Graphics Lab",
+    "sourceUrl": "https://github.com/Shriinivas/cmubvh/tree/main/Sequence-131-135/134",
+    "category": "滑板",
+    "sha256": "1136d6407833c42e1369a5b56cfd13658d56cbdb84dc288f08810caabf84bc23"
+  },
+  {
+    "id": "05_03",
+    "name": "侧向燕式与转步",
+    "description": "sideways arabesque, turn step",
+    "format": "bvh",
+    "url": "./assets/motions/05_03.bvh",
+    "source": "CMU Graphics Lab",
+    "sourceUrl": "https://github.com/Shriinivas/cmubvh/tree/main/Sequence-001-009/05",
+    "category": "舞蹈",
+    "sha256": "e754d009338bd6a7e5c7e4f5fd30375288af45c83a584de36d3d1043af52049a"
+  },
+  {
+    "id": "05_11",
+    "name": "侧步与旋转",
+    "description": "sideways steps, pirouette",
+    "format": "bvh",
+    "url": "./assets/motions/05_11.bvh",
+    "source": "CMU Graphics Lab",
+    "sourceUrl": "https://github.com/Shriinivas/cmubvh/tree/main/Sequence-001-009/05",
+    "category": "舞蹈",
+    "sha256": "50e801a21638ee2abf89fadba0ac99acd6de1650fca3510dc790fdd600fb3418"
+  }
+]

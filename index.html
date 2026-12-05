@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Roadrunner · Robot Motion Studio</title><link rel="stylesheet" href="studio.css?v=20261205-tasks2">
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Roadrunner · Robot Motion Studio</title><link rel="stylesheet" href="studio.css?v=20261205-skating-source1">
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script></head>
 <body><main>
 <header><div><div class="eyebrow">MOTION RETARGETING</div><h1>Robot Motion Studio</h1><p>从人体动捕到机器人动作 · 导入、适配、对照预览</p></div><div class="badge"><i></i><span id="status" role="status">加载模型中</span></div></header>
@@ -7,12 +7,18 @@
 <section class="viewer" aria-label="机器人三维预览"><div class="vhead"><strong>01 · 场景预览</strong><button id="view">重置视角</button></div><div id="scene" aria-label="点击地面设定目标，拖拽旋转视角"></div><div class="hint">绿色：人体动捕 · 实体：机器人适配 · 拖拽旋转 / 滚轮缩放</div><div id="failure" hidden></div></section>
 <aside>
 <section id="workbench" class="panel">
-<h2>动作库</h2>
+<h2>轮滑动作参考</h2>
+<p class="note">参考已纠正：先前的滑板与舞蹈动作已撤下。当前没有已通过轮滑约束验证的内置动作。地面移动仍可使用。</p>
+<details open><summary>已核实的轮滑来源</summary>
+<p>OptiTrack · Estro Jen：真实轮滑 U 池动捕，提供 BVH / FBX / C3D。属于坡面轮滑，不能直接当作平地花样轮滑动作。</p>
+<p><a href="https://www.youtube.com/watch?v=HhJ89ZxyVz8" target="_blank" rel="noopener">官方说明与原视频</a> · <a href="https://s3.amazonaws.com/optitrack-static/media/sample-data/siggraph-2013-sample-data.zip" target="_blank" rel="noopener">原始样本 ZIP</a></p>
+<p><a href="https://cyk579.github.io/Roller-Skating/" target="_blank" rel="noopener">轮滑机器人研究：Pump Glide / Push Glide</a>。用于核对滚动接触、换重和支撑控制；尚未找到可下载的动作轨迹，未集成其控制器。</p>
+</details>
 <p id="library-status" role="status">加载机器人与动作目录中</p>
 <label class="field">动作<select id="motion-list" disabled></select></label>
 <div class="button-pair"><button id="load-motion">适配并播放</button><button id="batch">批量适配全部</button></div>
 <label class="field file-button">导入人体动作 BVH（可多选）<input id="motion-file" type="file" accept=".bvh" multiple></label>
-<p id="source-name"></p><a id="source-link" href="https://mocap.cs.cmu.edu/" target="_blank" rel="noopener">查看数据来源</a>
+<p id="source-name"></p><a id="source-link" href="https://www.youtube.com/watch?v=HhJ89ZxyVz8" target="_blank" rel="noopener">查看数据来源</a>
 <details><summary>导入其他机器人</summary>
 <p>选择有双腿关节层级的 GLB；可同时选择关节配置 JSON。模型命名可自动匹配，轴向与限位需要配置确认。</p>
 <label class="field file-button">选择 GLB 与配置<input id="robot-file" type="file" accept=".glb,.json" multiple></label>
@@ -39,4 +45,4 @@
 <p class="note">横滑采用髋部旋转轴的演示近似，双轮贴地。可拖动时间轴观察转髋过程。</p></section>
 </aside></div>
 <footer><button id="play" disabled>播放</button><label class="sr" for="time">播放进度</label><input type="range" id="time" min="0" max="1" step="0.001" value="0" disabled><output id="clock">0.00 / 0.00 s</output><span class="timeline">04 / TIMELINE</span></footer>
-</main><script type="module" src="studio.js?v=20261205-tasks2"></script></body></html>
+</main><script type="module" src="studio.js?v=20261205-skating-source1"></script></body></html>
