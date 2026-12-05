@@ -1,18 +1,42 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Roadrunner · Robot Motion Studio</title><link rel="stylesheet" href="studio.css?v=20261126-knees3">
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Roadrunner · Robot Motion Studio</title><link rel="stylesheet" href="studio.css?v=20261205-tasks2">
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script></head>
 <body><main>
-<header><div><div class="eyebrow">ROADRUNNER / WEEK 02</div><h1>Robot Motion Studio</h1><p>轮腿机器人 · 平地移动交互演示</p></div><div class="badge"><i></i><span id="status" role="status">加载模型中</span></div></header>
+<header><div><div class="eyebrow">MOTION RETARGETING</div><h1>Robot Motion Studio</h1><p>从人体动捕到机器人动作 · 导入、适配、对照预览</p></div><div class="badge"><i></i><span id="status" role="status">加载模型中</span></div></header>
+<nav class="view-tabs" aria-label="工作区"><button id="nav-library" aria-pressed="true">动作库与自动适配</button><button id="nav-drive" aria-pressed="false">地面移动</button></nav>
 <div class="layout">
-<section class="viewer" aria-label="机器人三维预览"><div class="vhead"><strong>01 · 场景预览</strong><button id="view">重置视角</button></div><div id="scene" aria-label="点击地面设定目标，拖拽旋转视角"></div><div class="hint">点击地面设定目标 · 拖拽旋转 · 滚轮缩放</div><div id="failure" hidden></div></section>
+<section class="viewer" aria-label="机器人三维预览"><div class="vhead"><strong>01 · 场景预览</strong><button id="view">重置视角</button></div><div id="scene" aria-label="点击地面设定目标，拖拽旋转视角"></div><div class="hint">绿色：人体动捕 · 实体：机器人适配 · 拖拽旋转 / 滚轮缩放</div><div id="failure" hidden></div></section>
 <aside>
-<section class="panel"><div class="eyebrow">02 / ACTION</div><h2>移动到目标</h2><p>点击网格或输入坐标。选择横向滑行后，髋部先旋转，再侧身滑行。双髋分别转向，支持侧身沿弯道到达目标。</p>
+<section id="workbench" class="panel">
+<h2>动作库</h2>
+<p id="library-status" role="status">加载机器人与动作目录中</p>
+<label class="field">动作<select id="motion-list" disabled></select></label>
+<div class="button-pair"><button id="load-motion">适配并播放</button><button id="batch">批量适配全部</button></div>
+<label class="field file-button">导入人体动作 BVH（可多选）<input id="motion-file" type="file" accept=".bvh" multiple></label>
+<p id="source-name"></p><a id="source-link" href="https://mocap.cs.cmu.edu/" target="_blank" rel="noopener">查看数据来源</a>
+<details><summary>导入其他机器人</summary>
+<p>选择有双腿关节层级的 GLB；可同时选择关节配置 JSON。模型命名可自动匹配，轴向与限位需要配置确认。</p>
+<label class="field file-button">选择 GLB 与配置<input id="robot-file" type="file" accept=".glb,.json" multiple></label>
+<div class="button-pair"><button id="restore-robot">恢复 Roadrunner</button><button id="export-profile">下载关节配置</button></div>
+</details>
+<p id="robot-info"></p>
+<div class="playback"><button id="library-play" disabled>播放</button><label class="field">速度<select id="speed"><option value=".5">0.5×</option><option selected value="1">1×</option><option value="1.5">1.5×</option></select></label><label><input id="show-source" type="checkbox" checked>人体对照</label></div>
+<label class="sr" for="library-time">动作库播放进度</label><input id="library-time" type="range" min="0" max="1" step=".001" value="0" disabled>
+<output id="library-clock">0.00 / 0.00 s</output>
+<dl><div><dt>源数据支撑意图</dt><dd id="support-state">—</dd></div><div><dt>机器人任务残差</dt><dd id="pose-error">—</dd></div></dl>
+<h3>结构适配筛查</h3><p id="analysis"></p><p id="analysis-detail" class="note"></p>
+<pre id="batch-results"></pre>
+<button class="wide" id="export-motion" disabled>导出适配动作与检查结果</button>
+<p class="note">人体动捕提供动作特征。关节运动按机器人的连杆、旋转轴和限位重新生成。腾空动作转换为地面版本；单轮平衡仍需动力学控制验证。</p>
+</section>
+
+<section class="panel drive-panel"><div class="eyebrow">02 / ACTION</div><h2>移动到目标</h2><p>点击网格或输入坐标。选择横向滑行后，髋部先旋转，再侧身滑行。双髋分别转向，支持侧身沿弯道到达目标。</p>
 <label class="mode-label" for="mode">运动模式</label>
 <select id="mode"><option value="forward">常规轮腿移动</option><option value="lateral">髋部旋转 · 横向滑行</option></select>
 <form id="target"><div class="coords"><label>X · 米<input id="x" type="number" min="-3" max="3" step="0.01" value="0.45" required></label><label>Z · 米<input id="z" type="number" min="-3" max="3" step="0.01" value="0.65" required></label></div>
 <button class="primary" id="go" disabled>生成并播放</button></form><button class="wide" id="reset" disabled>复位到原点</button></section>
-<section class="panel"><div class="eyebrow">03 / TELEMETRY</div><h2>运动反馈</h2>
+<section class="panel drive-panel"><div class="eyebrow">03 / TELEMETRY</div><h2>运动反馈</h2>
 <dl><div><dt>当前位置</dt><dd id="pos">—</dd></div><div><dt>机身航向</dt><dd id="yaw">—</dd></div><div><dt>左 / 右轮累计转角</dt><dd id="wheels">—</dd></div><div><dt>左 / 右膝角</dt><dd id="knees">—</dd></div><div><dt>左 / 右髋部扭转</dt><dd id="hip-yaw">—</dd></div><div><dt>机身侧倾</dt><dd id="bank">—</dd></div><div><dt>地面状态</dt><dd id="contact">—</dd></div></dl>
 <p class="note">横滑采用髋部旋转轴的演示近似，双轮贴地。可拖动时间轴观察转髋过程。</p></section>
 </aside></div>
 <footer><button id="play" disabled>播放</button><label class="sr" for="time">播放进度</label><input type="range" id="time" min="0" max="1" step="0.001" value="0" disabled><output id="clock">0.00 / 0.00 s</output><span class="timeline">04 / TIMELINE</span></footer>
-</main><script type="module" src="studio.js?v=20261126-knees3"></script></body></html>
+</main><script type="module" src="studio.js?v=20261205-tasks2"></script></body></html>

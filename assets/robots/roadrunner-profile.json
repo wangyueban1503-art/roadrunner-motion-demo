@@ -1,0 +1,60 @@
+{
+  "name": "Roadrunner 演示模型（结构参数待实机确认）",
+  "wheelRadius": 0.05,
+  "inferred": false,
+  "virtualAxes": true,
+  "legs": [
+    {
+      "hipRoll": {
+        "node": "L_Hip_roll",
+        "axis": "z",
+        "min": -12,
+        "max": 12
+      },
+      "hipPitch": {
+        "node": "L_Hip_pitch",
+        "axis": "x",
+        "min": -48,
+        "max": 48
+      },
+      "knee": {
+        "node": "L_Knee_pitch",
+        "axis": "x",
+        "min": -52,
+        "max": 52,
+        "flexDirection": -1
+      },
+      "end": "L_Wheel_spin",
+      "wheel": {
+        "node": "L_Wheel_spin",
+        "axis": "x"
+      }
+    },
+    {
+      "hipRoll": {
+        "node": "R_Hip_roll",
+        "axis": "z",
+        "min": -12,
+        "max": 12
+      },
+      "hipPitch": {
+        "node": "R_Hip_pitch",
+        "axis": "x",
+        "min": -48,
+        "max": 48
+      },
+      "knee": {
+        "node": "R_Knee_pitch",
+        "axis": "x",
+        "min": -52,
+        "max": 52,
+        "flexDirection": -1
+      },
+      "end": "R_Wheel_spin",
+      "wheel": {
+        "node": "R_Wheel_spin",
+        "axis": "x"
+      }
+    }
+  ]
+}

@@ -2,7 +2,9 @@ import * as T from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
-import { makeModeMotion, makeRig } from './motion.js?v=20261126-knees3';
+import { makeModeMotion, makeRig } from './motion.js?v=20261205-tasks2';
+
+import { installWorkbench } from './workbench.js?v=20261205-tasks2';
 
 const $ = (id) => document.getElementById(id);
 const host = $('scene'), status = $('status');
@@ -14,6 +16,7 @@ const deg = (v) => (v*180/Math.PI).toFixed(0)+'°';
 const position = (x,z) => '('+x.toFixed(2)+', '+z.toFixed(2)+') m';
 
 let scene,camera,renderer,controls,robot,posture,poseRig,marker,route;
+let driveEnabled = true;
 let pose=zero(), motion=null, playing=false, elapsed=0, previous=0, frame=0;
 const floor=new T.Plane(new T.Vector3(0,1,0),0);
 const ray=new T.Raycaster();
@@ -78,7 +81,7 @@ function play(){
   playing=true;previous=0;sample(elapsed);frame=requestAnimationFrame(tick);
 }
 function plan(x,z){
-  if(!robot)return;
+  if(!robot || !driveEnabled)return;
   x=clamp(x,-LIMIT,LIMIT); z=clamp(z,-LIMIT,LIMIT);
   $('x').value=x.toFixed(2); $('z').value=z.toFixed(2);
   const next = makeModeMotion(pose, x, z, $('mode').value);
@@ -181,6 +184,10 @@ try{
       scene.add(robot);
       $('go').disabled=$('reset').disabled=false;
       reset();
+      installWorkbench({
+        scene, camera, controls, render, originalRobot: robot, originalModel: model,
+        resetDrive: reset, setDriveEnabled: enabled => {driveEnabled = enabled;},
+      });
     }catch(e){fail(e);}
   },undefined,fail);
 }catch(e){fail(e);}
