@@ -399,7 +399,7 @@ export function createAdapter(model, root, suppliedProfile) {
         applyVariables(leg);root.updateMatrixWorld(true);
         const inverse=root.matrixWorld.clone().invert();
         const point=leg.end.getWorldPosition(new T.Vector3()).applyMatrix4(inverse);
-        const maximum=Math.min(Math.abs(knee.minimum),Math.abs(knee.maximum)||Infinity);
+        const maximum=knee.flexDirection < 0 ? Math.abs(Math.min(0,knee.minimum)) : Math.max(0,knee.maximum);
         for(const variable of leg.variables) {
           if(variable.role==='knee')variable.value=clamp(knee.flexDirection*maximum,variable.minimum,variable.maximum);
           if(variable.role==='hipPitch')variable.value=clamp(-knee.flexDirection*maximum*.5+state.swing*.2,variable.minimum,variable.maximum);
