@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Roadrunner · Robot Motion Studio</title><link rel="stylesheet" href="studio.css?v=20261205-skating-source1">
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Roadrunner · Robot Motion Studio</title><link rel="stylesheet" href="studio.css?v=20261205-skating-trial3">
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script></head>
 <body><main>
 <header><div><div class="eyebrow">MOTION RETARGETING</div><h1>Robot Motion Studio</h1><p>从人体动捕到机器人动作 · 导入、适配、对照预览</p></div><div class="badge"><i></i><span id="status" role="status">加载模型中</span></div></header>
@@ -7,17 +7,19 @@
 <section class="viewer" aria-label="机器人三维预览"><div class="vhead"><strong>01 · 场景预览</strong><button id="view">重置视角</button></div><div id="scene" aria-label="点击地面设定目标，拖拽旋转视角"></div><div class="hint">绿色：人体动捕 · 实体：机器人适配 · 拖拽旋转 / 滚轮缩放</div><div id="failure" hidden></div></section>
 <aside>
 <section id="workbench" class="panel">
-<h2>轮滑动作参考</h2>
-<p class="note">参考已纠正：先前的滑板与舞蹈动作已撤下。当前没有已通过轮滑约束验证的内置动作。地面移动仍可使用。</p>
-<details open><summary>已核实的轮滑来源</summary>
-<p>OptiTrack · Estro Jen：真实轮滑 U 池动捕，提供 BVH / FBX / C3D。属于坡面轮滑，不能直接当作平地花样轮滑动作。</p>
-<p><a href="https://www.youtube.com/watch?v=HhJ89ZxyVz8" target="_blank" rel="noopener">官方说明与原视频</a> · <a href="https://s3.amazonaws.com/optitrack-static/media/sample-data/siggraph-2013-sample-data.zip" target="_blank" rel="noopener">原始样本 ZIP</a></p>
-<p><a href="https://cyk579.github.io/Roller-Skating/" target="_blank" rel="noopener">轮滑机器人研究：Pump Glide / Push Glide</a>。用于核对滚动接触、换重和支撑控制；尚未找到可下载的动作轨迹，未集成其控制器。</p>
+<h2>平地轮滑 · 约束试验</h2>
+<p class="note">已接入 HDM05 原始单排轮滑动捕：转向、直滑、倒滑和转圈。当前为运动学试算，髋转向使用演示轴；动力学平衡尚未验证。</p>
+<details><summary>数据来源与使用说明</summary>
+<p>HDM05 / Müller et al. (2007)，官方动作清单标注 inline skating；120 Hz ASF/AMC 转换为 BVH，预览采样为 30 Hz。转圈取 23.5–26.5 秒片段。</p>
+<p><a href="https://resources.mpi-inf.mpg.de/HDM05/others/index.html" target="_blank" rel="noopener">官方动作清单</a> · <a href="./assets/motions/hdm05/source-manifest.json" target="_blank">原始文件与校验记录</a> · <a href="./assets/motions/hdm05/LICENSE-AND-ATTRIBUTION.txt" target="_blank">数据许可 CC BY-SA 3.0</a></p>
+<p>另已尝试 OptiTrack U 池轮滑中的近似平地片段。它未作为内置主参考，可下载厂商原件后导入，系统会筛出候选片段。</p>
+<p><a href="https://www.youtube.com/watch?v=HhJ89ZxyVz8" target="_blank" rel="noopener">OptiTrack 官方说明</a> · <a href="https://s3.amazonaws.com/optitrack-static/media/sample-data/siggraph-2013-sample-data.zip" target="_blank" rel="noopener">轮滑样本 ZIP</a></p>
 </details>
 <p id="library-status" role="status">加载机器人与动作目录中</p>
 <label class="field">动作<select id="motion-list" disabled></select></label>
 <div class="button-pair"><button id="load-motion">适配并播放</button><button id="batch">批量适配全部</button></div>
-<label class="field file-button">导入人体动作 BVH（可多选）<input id="motion-file" type="file" accept=".bvh" multiple></label>
+<label class="field file-button">导入 BVH 或 ASF + AMC（可多选）<input id="motion-file" type="file" accept=".bvh,.asf,.amc" multiple></label>
+<label class="field">AMC 采样率（仅导入 AMC 时使用）<input id="source-fps" type="number" min="1" max="240" step="1" value="120"></label>
 <p id="source-name"></p><a id="source-link" href="https://www.youtube.com/watch?v=HhJ89ZxyVz8" target="_blank" rel="noopener">查看数据来源</a>
 <details><summary>导入其他机器人</summary>
 <p>选择有双腿关节层级的 GLB；可同时选择关节配置 JSON。模型命名可自动匹配，轴向与限位需要配置确认。</p>
@@ -25,14 +27,16 @@
 <div class="button-pair"><button id="restore-robot">恢复 Roadrunner</button><button id="export-profile">下载关节配置</button></div>
 </details>
 <p id="robot-info"></p>
+<p><label><input id="enforce-rolling" type="checkbox" checked> 启用轮地滚动约束</label></p>
 <div class="playback"><button id="library-play" disabled>播放</button><label class="field">速度<select id="speed"><option value=".5">0.5×</option><option selected value="1">1×</option><option value="1.5">1.5×</option></select></label><label><input id="show-source" type="checkbox" checked>人体对照</label></div>
 <label class="sr" for="library-time">动作库播放进度</label><input id="library-time" type="range" min="0" max="1" step=".001" value="0" disabled>
 <output id="library-clock">0.00 / 0.00 s</output>
 <dl><div><dt>源数据支撑意图</dt><dd id="support-state">—</dd></div><div><dt>机器人任务残差</dt><dd id="pose-error">—</dd></div></dl>
+<p id="library-joints" class="note">—</p>
 <h3>结构适配筛查</h3><p id="analysis"></p><p id="analysis-detail" class="note"></p>
 <pre id="batch-results"></pre>
 <button class="wide" id="export-motion" disabled>导出适配动作与检查结果</button>
-<p class="note">人体动捕提供动作特征。关节运动按机器人的连杆、旋转轴和限位重新生成。腾空动作转换为地面版本；单轮平衡仍需动力学控制验证。</p>
+<p class="note">人体动捕提供动作特征。关节运动按机器人的连杆、旋转轴和限位重新生成。轮子朝向由足部速度推断，结合关节限位与轮地约束重建机身路径；无法满足时缩减姿态。源轨迹可能无法保留，单轮平衡仍需验证。</p>
 </section>
 
 <section class="panel drive-panel"><div class="eyebrow">02 / ACTION</div><h2>移动到目标</h2><p>点击网格或输入坐标。选择横向滑行后，髋部先旋转，再侧身滑行。双髋分别转向，支持侧身沿弯道到达目标。</p>
@@ -45,4 +49,4 @@
 <p class="note">横滑采用髋部旋转轴的演示近似，双轮贴地。可拖动时间轴观察转髋过程。</p></section>
 </aside></div>
 <footer><button id="play" disabled>播放</button><label class="sr" for="time">播放进度</label><input type="range" id="time" min="0" max="1" step="0.001" value="0" disabled><output id="clock">0.00 / 0.00 s</output><span class="timeline">04 / TIMELINE</span></footer>
-</main><script type="module" src="studio.js?v=20261205-skating-source1"></script></body></html>
+</main><script type="module" src="studio.js?v=20261205-skating-trial3"></script></body></html>

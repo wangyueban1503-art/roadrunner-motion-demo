@@ -2,12 +2,14 @@
 import * as T from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { clone as cloneSkeleton } from 'three/addons/utils/SkeletonUtils.js';
-import { decodeBVH, inferProfile, createAdapter } from './retarget.js?v=20261205-skating-source1';
+import { decodeBVH, inferProfile, createAdapter, sliceMotion, findGlideSegments } from './retarget.js?v=20261205-skating-trial3';
+
+import { acclaimToBVH } from './asfamc.js?v=20261205-skating-trial3';
 
 const $ = id => document.getElementById(id);
 const sleepFrame = () => new Promise(resolve => requestAnimationFrame(resolve));
 const baseProfile = {
-  name: 'Roadrunner 演示模型', inferred: false, virtualAxes: true, wheelRadius: .05,
+  name: 'Roadrunner（髋转向为演示轴）', inferred: false, virtualAxes: true, wheelRadius: .05,
   legs: ['L', 'R'].map(side => ({
     hipRoll: {node: side + '_Hip_roll', axis: 'z', min: -12, max: 12},
     hipPitch: {node: side + '_Hip_pitch', axis: 'x', min: -48, max: 48},
@@ -65,6 +67,7 @@ export function installWorkbench(context) {
     if (currentRoot) currentRoot.visible = true;
     human.visible = !!selected;
     $('workbench').hidden = false;
+    document.querySelector('.hint').textContent = '绿色：源动作姿态（路径已对齐） · 实体：机器人约束试算 · 拖拽旋转 / 滚轮缩放';
     document.querySelectorAll('.drive-panel').forEach(panel => {panel.hidden = true;});
     $('nav-library').setAttribute('aria-pressed', 'true');
     $('nav-drive').setAttribute('aria-pressed', 'false');
@@ -80,6 +83,7 @@ export function installWorkbench(context) {
     footMarks.forEach(mark => {mark.visible = false;});
     originalRobot.visible = true;
     $('workbench').hidden = true;
+    document.querySelector('.hint').textContent = '点击地面设定目标 · 拖拽旋转 / 滚轮缩放';
     document.querySelectorAll('.drive-panel').forEach(panel => {panel.hidden = false;});
     $('nav-library').setAttribute('aria-pressed', 'false');
     $('nav-drive').setAttribute('aria-pressed', 'true');
@@ -103,12 +107,13 @@ export function installWorkbench(context) {
     $('analysis-detail').textContent = '';
     $('batch-results').textContent = '';
     $('support-state').textContent = '—';
+    $('library-joints').textContent = '—';
     $('pose-error').textContent = '—';
     refreshOptions();
     human.visible = false;
     footMarks.forEach(mark => {mark.visible = false;});
     $('robot-info').textContent = profile.name + ' · ' +
-      adapter.legs.map(leg => leg.variables.length).join(' + ') + ' 个腿部关节 · ' +
+      adapter.legs.map(leg => leg.variables.length + (leg.yawNode ? 1 : 0)).join(' + ') + ' 个腿部自由度（含配置的转向轴） · ' +
       (profile.inferred ? '名称自动识别，轴向与限位待确认' : '已加载结构配置');
     $('analysis').textContent = '选择动作后自动按结构适配。';
     updateButtons();
@@ -138,9 +143,14 @@ export function installWorkbench(context) {
       if (parent < 0) continue;
       for (const index of [parent, i]) {
         const point = new T.Vector3().fromArray(source.frame.skeleton[index])
-          .lerp(new T.Vector3().fromArray(source.next.skeleton[index]), source.mix)
-          .multiplyScalar(selected.scale);
-        vertices.push(point.x - .35, point.y, point.z);
+          .lerp(new T.Vector3().fromArray(source.next.skeleton[index]), source.mix);
+        const sourceRoot = new T.Vector3().fromArray(source.frame.root)
+          .lerp(new T.Vector3().fromArray(source.next.root), source.mix);
+        sourceRoot.y = 0;
+        point.sub(sourceRoot).applyAxisAngle(new T.Vector3(0,1,0), -(selected.sourceAlignment?.initialHeading || 0));
+        point.x *= selected.sourceAlignment?.lateralSign || 1;
+        point.multiplyScalar(selected.scale);
+        vertices.push(point.x + currentRoot.position.x - offset * 2, point.y, point.z + currentRoot.position.z);
       }
     }
     humanGeometry.setAttribute('position', new T.Float32BufferAttribute(vertices, 3));
@@ -150,6 +160,7 @@ export function installWorkbench(context) {
     const support = current.sourceContact || current.contact;
     $('support-state').textContent = support[0] && support[1] ? '推断双支撑'
       : support[0] ? '推断左腿支撑' : support[1] ? '推断右腿支撑' : '源数据腾空 · 机器人保持接地';
+    $('library-joints').textContent = current.angles.map((angles,side) => (side ? '右' : '左') + '腿：髋转向 ' + T.MathUtils.radToDeg(current.steering?.[side] || 0).toFixed(0) + '° / 髋屈伸 ' + T.MathUtils.radToDeg(angles.at(-2)).toFixed(0) + '° / 膝屈伸 ' + T.MathUtils.radToDeg(angles.at(-1)).toFixed(0) + '°').join('；');
     $('pose-error').textContent = (current.error * 1000).toFixed(1) + ' mm';
     render();
   }
@@ -178,7 +189,7 @@ export function installWorkbench(context) {
       percent(metrics.singleSupportFrames) + '%，腾空 ' + percent(metrics.flightFrames) + '%。';
     $('analysis-detail').textContent = '机器人任务最大残差 ' + (metrics.maxError * 1000).toFixed(1) +
       ' mm；机身参考点偏离支撑中心最大 ' + (metrics.supportOffsetMax * 1000).toFixed(0) +
-      ' mm。轮侧滑约束待解的帧占 ' + percent(metrics.rollingMismatchFrames || 0) + '%。人体仅提供屈膝、换支撑、抬腿和速度特征；机器人机身和关节由自身连杆与约束重建。动力学平衡未验证。';
+      ' mm。接地轮平均侧滑 ' + ((metrics.meanLateralSpeed || 0) * 1000).toFixed(2) + ' mm/s；约束导致姿态缩减 ' + percent(metrics.contactLimitedFrames || 0) + '%。机器人路径 ' + (metrics.robotTravel || 0).toFixed(2) + ' m，源动作按腿长缩放后 ' + (metrics.referenceTravel || 0).toFixed(2) + ' m。按模型速度能力放慢 ' + (result.motion.timeScale || 1).toFixed(1) + ' 倍。接地高度最大偏差 ' + ((metrics.supportHeightErrorMax || 0) * 1000).toFixed(1) + ' mm。轮向由足部速度推断，未直接测到鞋轮轴；动力学平衡未验证。';
   }
   function refreshOptions() {
     const current = $('motion-list').value;
@@ -186,7 +197,7 @@ export function installWorkbench(context) {
     for (const entry of entries) {
       const option = document.createElement('option');
       option.value = entry.id;
-      option.textContent = entry.name + (compiled.has(entry.id) ? ' · 已重建' : '');
+      option.textContent = entry.name + (compiled.has(entry.id) ? ' · 已试算' : '');
       $('motion-list').append(option);
     }
     if (entries.some(entry => entry.id === current)) $('motion-list').value = current;
@@ -195,7 +206,9 @@ export function installWorkbench(context) {
     if (decoded.has(entry.id)) return decoded.get(entry.id);
     const response = await fetch(entry.url);
     if (!response.ok) throw new Error('动作文件加载失败：' + response.status);
-    const motion = decodeBVH(await response.text(), entry.name);
+    let motion = decodeBVH(await response.text(), entry.name);
+    if (entry.window) motion = sliceMotion(motion, ...entry.window, entry.name);
+    motion.license = entry.license; motion.licenseUrl = entry.licenseUrl;
     motion.source = entry.source; motion.sourceUrl = entry.sourceUrl;
     decoded.set(entry.id, motion);
     return motion;
@@ -212,7 +225,7 @@ export function installWorkbench(context) {
       await sleepFrame();
       const motion = await decodeEntry(entry);
       if (ticket !== generation) return;
-      if (!compiled.has(id)) compiled.set(id, adapter.compile(motion));
+      if (!compiled.has(id)) compiled.set(id, adapter.compile(motion, {rollingConstraint: $('enforce-rolling').checked}));
       selected = compiled.get(id); clock = 0;
       $('library-time').max = selected.duration;
       displayAnalysis(selected);
@@ -228,7 +241,7 @@ export function installWorkbench(context) {
       const span = Math.max(.9, bounds.getSize(new T.Vector3()).length() + .6);
       camera.position.set(center.x + span, span * .8, center.z + span * 1.25);
       controls.update();
-      notice('适配完成 · 可播放对照，或查看筛查结果');
+      notice('试算完成 · 请结合姿态缩减、路径偏差和支撑误差查看效果');
       draw(0);
       play();
     } catch (error) {
@@ -240,6 +253,7 @@ export function installWorkbench(context) {
   }
   $('nav-library').addEventListener('click', show);
   $('nav-drive').addEventListener('click', hide);
+  $('enforce-rolling').addEventListener('change', () => {if (busy) return; compiled.clear(); choose($('motion-list').value);});
   $('motion-list').addEventListener('change', () => choose($('motion-list').value));
   $('load-motion').addEventListener('click', () => choose($('motion-list').value));
   $('library-play').addEventListener('click', () => playing ? stop() : play());
@@ -257,7 +271,7 @@ export function installWorkbench(context) {
         await sleepFrame();
         try {
           const motion = await decodeEntry(entry);
-          if (!compiled.has(entry.id)) compiled.set(entry.id, adapter.compile(motion));
+          if (!compiled.has(entry.id)) compiled.set(entry.id, adapter.compile(motion, {rollingConstraint: $('enforce-rolling').checked}));
           const result = compiled.get(entry.id);
           results.push({name: entry.name, status: result.classification, metrics: result.metrics});
         } catch (error) { results.push({name: entry.name, error: error.message}); }
@@ -265,28 +279,38 @@ export function installWorkbench(context) {
       $('batch-results').textContent = results.map(result =>
         result.name + '：' + (result.error || result.status)
       ).join('\n');
-      notice('批量完成 · ' + results.filter(result => !result.error).length + '/' + entries.length + ' 个动作生成预览');
+      notice('批量完成 · ' + results.filter(result => !result.error).length + '/' + entries.length + ' 个动作完成约束试算');
       refreshOptions();
       if (selected) draw(clock);
     } finally { busy = false; updateButtons(); }
   });
   $('motion-file').addEventListener('change', async event => {
     if (busy) return;
-    const added = [];
-    for (const file of event.target.files) {
-      try {
+    const added = [], files = [...event.target.files];
+    const asf = files.find(file => file.name.toLowerCase().endsWith('.asf'));
+    const amcs = files.filter(file => file.name.toLowerCase().endsWith('.amc'));
+    const sources = files.filter(file => file.name.toLowerCase().endsWith('.bvh'));
+    try {
+      if (amcs.length && !asf) throw new Error('导入 AMC 时请同时选择对应 ASF 骨架。');
+      for (const file of [...sources, ...amcs]) {
         if (file.size > 24_000_000) throw new Error('文件超过 24 MB。');
-        const motion = decodeBVH(await file.text(), file.name);
+        const text = file.name.toLowerCase().endsWith('.amc')
+          ? acclaimToBVH(await asf.text(), await file.text(), Number($('source-fps').value)) : await file.text();
+        const motion = decodeBVH(text, file.name);
         const id = 'local-' + crypto.randomUUID();
-        decoded.set(id, motion);
-        const entry = {id, name: file.name, source: '本地 BVH', sourceUrl: '',
-          description: '自动识别骨架与足部支撑', category: '导入'};
-        entries.push(entry); added.push(id);
-      } catch (error) { notice(file.name + '：' + error.message, true); }
-    }
-    event.target.value = '';
-    refreshOptions();
-    if (added.length) await choose(added[0]);
+        const entry = {id, name: file.name, source: '本地动作文件', sourceUrl: '',
+          description: '来源与轴向需自行核对', category: '导入'};
+        decoded.set(id, motion); entries.push(entry); added.push(id);
+        for (const candidate of findGlideSegments(motion)) {
+          const clipId = id + '-' + candidate.start;
+          const name = file.name + ' · 近似平地候选 ' + candidate.start.toFixed(1) + '–' + candidate.end.toFixed(1) + 's';
+          decoded.set(clipId, sliceMotion(motion,candidate.start,candidate.end,name));
+          entries.push({...entry,id:clipId,name}); added.push(clipId);
+        }
+      }
+    } catch (error) {notice(error.message,true);}
+    event.target.value = ''; refreshOptions(); updateButtons();
+    if (added.length) await choose(added.length > 1 ? added[1] : added[0]);
   });
   $('robot-file').addEventListener('change', async event => {
     const files = [...event.target.files];
@@ -322,7 +346,7 @@ export function installWorkbench(context) {
       schema: 'robot-motion-preview/1', robot: profile, source: selected.motion.source,
       sourceUrl: selected.motion.sourceUrl, name: selected.motion.name, duration: selected.duration,
       fps: selected.motion.fps, joints: selected.joints, metrics: selected.metrics,
-      method: selected.method, validation: 'kinematic-only', frames: selected.frames,
+      method: selected.method, steeringJoints: selected.steeringJoints, license: selected.motion.license, licenseUrl: selected.motion.licenseUrl, sourceWindow: selected.motion.slice, validation: 'kinematic-only', frames: selected.frames,
     });
   });
 
@@ -330,12 +354,12 @@ export function installWorkbench(context) {
   const copy = cloneSkeleton(originalModel); copy.position.set(0, 0, 0);
   configureRobot(copy, baseProfile);
   show();
-  fetch('./assets/motions/catalog.json?v=20261205-skating-source1').then(response => {
+  fetch('./assets/motions/catalog.json?v=20261205-skating-trial3').then(response => {
     if (!response.ok) throw new Error('动作目录加载失败。');
     return response.json();
   }).then(catalog => {
     entries = catalog; refreshOptions(); updateButtons();
     if (entries.length) choose(entries[0].id);
-    else notice('已撤下滑板与舞蹈参考。真实轮滑样本已找到；机器人适配仍待验证，可导入 BVH 检查。');
+    else notice('可导入 BVH 或 ASF + AMC 试算。');
   }).catch(error => notice(error.message, true));
 }

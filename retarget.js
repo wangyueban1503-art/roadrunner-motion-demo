@@ -38,7 +38,8 @@ export function decodeBVH(text, name = '导入动作') {
   }
   const root = bones[0];
   const mixer = new T.AnimationMixer(root);
-  mixer.clipAction(parsed.clip).play();
+  const action = mixer.clipAction(parsed.clip);
+  action.setLoop(T.LoopOnce, 1); action.clampWhenFinished = true; action.play();
   const fps = 30;
   const count = Math.min(5401, Math.ceil(parsed.clip.duration * fps) + 1);
   const frames = [];
@@ -54,6 +55,14 @@ export function decodeBVH(text, name = '导入动作') {
     frames.push({
       time, root: position.toArray(), rotation: rotation.toArray(), legs,
       skeleton: bones.map(bone => bone.getWorldPosition(new T.Vector3()).toArray()),
+      skateDirections: [left, right].map(leg => {
+        const origin = leg.foot.getWorldPosition(new T.Vector3());
+        const toe = leg.foot.children[0];
+        const direction = toe ? toe.getWorldPosition(new T.Vector3()).sub(origin)
+          : new T.Vector3(0, 0, 1).applyQuaternion(leg.foot.getWorldQuaternion(new T.Quaternion()));
+        direction.y = 0;
+        return direction.normalize().toArray();
+      }),
     });
   }
   const floor = percentile(frames.flatMap(frame => frame.legs.map(leg => leg.foot[1])), .03);
@@ -87,6 +96,46 @@ export function decodeBVH(text, name = '导入动作') {
   mixer.uncacheRoot(root);
   return {name, fps, duration: parsed.clip.duration, frames, legLength, parents,
     jointNames: bones.map(bone => bone.name), format: 'bvh', source: '本地 BVH'};
+}
+
+export function sliceMotion(motion, start, end, label = '') {
+  start = clamp(Number(start), 0, motion.duration);
+  end = clamp(Number(end), start, motion.duration);
+  if (end - start < .3) throw new Error('请选择至少 0.3 秒的片段。');
+  const frames = structuredClone(motion.frames.filter(frame => frame.time >= start && frame.time <= end));
+  if (frames.length < 2) throw new Error('片段没有足够的动作帧。');
+  const initial = vec(frames[0].root), firstTime = frames[0].time;
+  const floor = percentile(frames.flatMap(frame => frame.legs.map(leg => leg.foot[1])), .03);
+  for (const frame of frames) {
+    frame.time -= firstTime;
+    for (const point of [frame.root, ...frame.skeleton, ...frame.legs.flatMap(leg => Object.values(leg))]) {
+      point[0] -= initial.x; point[1] -= floor; point[2] -= initial.z;
+    }
+    frame.contact = frame.legs.map(leg => leg.foot[1] < motion.legLength * .075);
+  }
+  return {...motion, name: label || motion.name + ' ' + start.toFixed(1) + '–' + end.toFixed(1) + 's',
+    frames, duration: frames.at(-1).time,
+    slice: {start: firstTime, end: firstTime + frames.at(-1).time, parentName: motion.name}};
+}
+
+export function findGlideSegments(motion) {
+  const candidates = [];
+  for (let start = 0; start + 3 <= motion.duration; start += .5) {
+    const frames = motion.frames.filter(frame => frame.time >= start && frame.time <= start + 3);
+    const heights = frames.map(frame => Math.min(...frame.legs.map(leg => leg.foot[1])));
+    const spread = percentile(heights, .95) - percentile(heights, .05);
+    const path = frames.reduce((sum, frame, i) => !i ? 0 : sum + Math.hypot(frame.root[0] - frames[i-1].root[0], frame.root[2] - frames[i-1].root[2]), 0);
+    if (spread > motion.legLength * .07 || path < motion.legLength * .25) continue;
+    candidates.push({start, end: start + 3, planeSpread: spread / motion.legLength,
+      travel: path / motion.legLength, score: path / motion.legLength - spread / motion.legLength * 12});
+  }
+  candidates.sort((a,b) => b.score - a.score);
+  const result = [];
+  for (const candidate of candidates) {
+    if (result.every(other => Math.abs(other.start - candidate.start) >= 2.5)) result.push(candidate);
+    if (result.length === 3) break;
+  }
+  return result.sort((a,b) => a.start - b.start);
 }
 
 export function inferProfile(model) {
@@ -144,7 +193,8 @@ export function createAdapter(model, root, suppliedProfile) {
     const foot = end.getWorldPosition(new T.Vector3()).applyMatrix4(inverseRoot);
     return {side, hipNode, kneeNode, end, hip, neutralFoot: foot.clone(), upperLength: hip.distanceTo(knee), lowerLength: knee.distanceTo(foot), length: hip.distanceTo(knee) + knee.distanceTo(foot),
       variables, wheelNode, wheelRest: wheelNode?.quaternion.clone(),
-      wheelAxis: unitAxes[config.wheel?.axis || 'x'], yawNode, yawRest: yawNode?.quaternion.clone()};
+      wheelAxis: unitAxes[config.wheel?.axis || 'x'], yawNode, yawRest: yawNode?.quaternion.clone(),
+      yawAxis: unitAxes[config.hipYaw?.axis || 'y'], yawMin: radians(config.hipYaw?.min ?? -120), yawMax: radians(config.hipYaw?.max ?? 120)};
   });
   const pelvis = legs[0].hip.clone().add(legs[1].hip).multiplyScalar(.5);
   const legLength = (legs[0].length + legs[1].length) / 2;
@@ -193,8 +243,8 @@ export function createAdapter(model, root, suppliedProfile) {
           else minimum = Math.max(0, minimum);
         }
         variable.value = clamp(variable.value + clamp(jacobian[i].dot(step), -.14, .14),
-          Math.max(minimum, variable.frameStart - .07),
-          Math.min(maximum, variable.frameStart + .07));
+          Math.max(minimum, variable.frameStart - (variable.frameLimit ?? .07)),
+          Math.min(maximum, variable.frameStart + (variable.frameLimit ?? .07)));
       });
     }
     sample();
@@ -202,9 +252,17 @@ export function createAdapter(model, root, suppliedProfile) {
   }
 
 
-  function compile(motion) {
+  function compile(motion, options = {}) {
+    const rollingConstraint = options.rollingConstraint !== false;
     const scale = legLength / motion.legLength;
-    const sourceSide = motion.frames[0].legs[0].hip[0] - motion.frames[0].legs[1].hip[0];
+    const speeds = motion.frames.slice(1).map((frame,i)=>Math.hypot(frame.root[0]-motion.frames[i].root[0],frame.root[2]-motion.frames[i].root[2])*scale/Math.max(.001,frame.time-motion.frames[i].time));
+    const timeScale = Math.max(1,Math.min(6,percentile(speeds,.9)/Math.max(.03,legLength*1.5)));
+    if(timeScale>1.001) motion={...motion,originalDuration:motion.duration,timeScale,
+      duration:motion.duration*timeScale,fps:motion.fps/timeScale,
+      frames:motion.frames.map(frame=>({...frame,time:frame.time*timeScale}))};
+    const initialHeading = new T.Euler().setFromQuaternion(new T.Quaternion().fromArray(motion.frames[0].rotation), 'YXZ').y;
+    const alignSource = new T.Quaternion().setFromAxisAngle(unitAxes.y, -initialHeading);
+    const sourceSide = vec(motion.frames[0].legs[0].hip).sub(vec(motion.frames[0].legs[1].hip)).applyQuaternion(alignSource).x;
     const robotSide = legs[0].hip.x - legs[1].hip.x;
     const lateralSign = Math.sign(sourceSide * robotSide) || 1;
     const features = motion.frames.map((source, index) => {
@@ -215,6 +273,7 @@ export function createAdapter(model, root, suppliedProfile) {
       const dt = Math.max(1 / motion.fps, source.time - prior.time);
       const speed = vec(source.root).sub(vec(prior.root)).multiplyScalar(scale / dt);
       speed.y = 0;
+      speed.applyQuaternion(alignSource);
       speed.x *= lateralSign;
       const legs = source.legs.map(leg => {
         const upper = vec(leg.knee).sub(vec(leg.hip));
@@ -228,21 +287,45 @@ export function createAdapter(model, root, suppliedProfile) {
           lift: Math.max(0, leg.foot[1] / motion.legLength),
         };
       });
-      return {time: source.time, legs, contact: source.contact, velocity: speed.toArray(), heading: sourceHeading};
+      const skateHeading = source.legs.map((leg, side) => {
+        // ASF anatomical toe axes are not measured skate-wheel axes. Infer a rolling-direction
+        // task from grounded ankle travel, retaining toe orientation only as a low-speed fallback.
+        const next = motion.frames[Math.min(motion.frames.length-1, index+1)];
+        const before = index ? prior : source, after = index ? source : next;
+        const direction = vec(after.legs[side].foot).sub(vec(before.legs[side].foot));
+        direction.y = 0;
+        const moving = direction.length() / Math.max(1/motion.fps,after.time-before.time) > motion.legLength*.08;
+        if (!moving) direction.fromArray(source.skateDirections?.[side] || [0,0,1]);
+        direction.applyQuaternion(alignSource); direction.x *= lateralSign;
+        return Math.atan2(direction.x,direction.z);
+      });
+      return {time: source.time, legs, contact: source.contact, velocity: speed.toArray(),
+        heading: lateralSign * (sourceHeading - initialHeading), skateHeading};
     });
     const baseline = features[0];
     const neutralY = Math.min(...legs.map(leg => leg.neutralFoot.y));
     const frames = [];
     const metrics = {
       clippedFrames: 0, unreachableFrames: 0, singleSupportFrames: 0, flightFrames: 0,
-      maxError: 0, supportOffsetMax: 0, rollingMismatchFrames: 0, frames: features.length,
+      maxError: 0, supportOffsetMax: 0, rollingMismatchFrames: 0, maxLateralSpeed: 0, meanLateralSpeed: 0, pathCorrectionMax: 0, supportHeightErrorMax: 0, contactLimitedFrames: 0, frames: features.length,
     };
     const wheelAngles = [0, 0], previousFeet = [null, null];
     const path = new T.Vector3();
     const velocity = new T.Vector3();
     let heading = 0;
-    const smoothed = legs.map(() => ({flexion: .08, swing: 0, spread: 0, lift: 0}));
-    for (const leg of legs) for (const variable of leg.variables) variable.value = variable.role === 'knee' ? -.08 : 0;
+    const steering = [0, 0];
+    let lateralSamples = 0;
+    const smoothed = legs.map((leg,side) => {
+      const knee = leg.variables.find(v=>v.role==='knee');
+      const maximum = Math.max(.05,Math.abs(knee.minimum),Math.abs(knee.maximum))*.94;
+      const flexion = maximum*Math.tanh(Math.max(.04,features[0].legs[side].flexion)/maximum);
+      for(const variable of leg.variables) {
+        const target = variable.role==='knee' ? knee.flexDirection*flexion
+          : variable.role==='hipPitch' ? -knee.flexDirection*flexion*.5 : 0;
+        variable.value = clamp(target,variable.minimum,variable.maximum);
+      }
+      return {flexion,swing:0,spread:0,lift:0};
+    });
 
     for (let index = 0; index < features.length; index++) {
       const task = features[index];
@@ -250,9 +333,11 @@ export function createAdapter(model, root, suppliedProfile) {
       const alpha = 1 - Math.exp(-dt / .13);
       const command = vec(task.velocity).clampLength(0, legLength * 2);
       velocity.lerp(command, alpha);
-      path.addScaledVector(velocity, dt);
-      if (velocity.length() > .012) {
-        const desiredHeading = Math.atan2(velocity.x, velocity.z);
+      const desiredStep = velocity.clone().multiplyScalar(dt);
+      const priorPath = path.clone();
+      path.add(desiredStep);
+      {
+        const desiredHeading = task.heading;
         const difference = Math.atan2(Math.sin(desiredHeading - heading), Math.cos(desiredHeading - heading));
         heading += clamp(difference, -dt * 1.4, dt * 1.4);
       }
@@ -269,7 +354,7 @@ export function createAdapter(model, root, suppliedProfile) {
         const feature = task.legs[side];
         const knee = leg.variables.find(v => v.role === 'knee');
         const maxFlexion = Math.max(.05, Math.abs(knee.minimum), Math.abs(knee.maximum));
-        const requestedFlexion = Math.max(.04, feature.flexion - baseline.legs[side].flexion + .08);
+        const requestedFlexion = Math.max(.04, feature.flexion);
         clipped ||= requestedFlexion > maxFlexion;
         const flexion = maxFlexion * .94 * Math.tanh(requestedFlexion / (maxFlexion * .94));
         const state = smoothed[side];
@@ -288,27 +373,56 @@ export function createAdapter(model, root, suppliedProfile) {
           2 * leg.upperLength * leg.lowerLength * Math.cos(state.flexion));
         return {reach, state, maximum: maxFlexion, requestedFlexion, requestedLift};
       });
-      const supportTasks = robotTasks.filter((_, side) => robotContact[side]);
-      const commonShortening = supportTasks.length
-        ? supportTasks.reduce((sum, task, i) => sum + legLength - task.reach, 0) / supportTasks.length
-        : 0;
-      const targetLocal = robotTasks.map((robotTask, side) => {
-        const leg = legs[side], {state} = robotTask;
-        const target = leg.neutralFoot.clone();
-        target.y = neutralY + commonShortening + state.lift;
-        const excursion = clamp(state.swing * leg.length * .20, -leg.length * .16, leg.length * .16);
-        target.z += excursion;
-        const rollJoint = leg.variables.find(v => v.role === 'hipRoll');
-        if (rollJoint) {
-          const maxSpread = Math.min(Math.abs(rollJoint.minimum), Math.abs(rollJoint.maximum));
-          target.x += leg.length * Math.sin(clamp(state.spread, -maxSpread, maxSpread)) * .45;
+      legs.forEach((leg,side) => {
+        if (leg.yawNode) {
+          const requested = task.skateHeading ? task.skateHeading[side] - heading : 0;
+          // Wheel rolling is bidirectional; a 180-degree-equivalent heading avoids unnecessary hip twisting.
+          let equivalent = Math.atan2(Math.sin(requested), Math.cos(requested));
+          while (equivalent - steering[side] > Math.PI / 2) equivalent -= Math.PI;
+          while (equivalent - steering[side] < -Math.PI / 2) equivalent += Math.PI;
+          const target = clamp(equivalent, leg.yawMin, leg.yawMax);
+          steering[side] = index ? steering[side] + clamp(target - steering[side], -dt * 1.6, dt * 1.6) : target;
+          leg.yawNode.quaternion.copy(leg.yawRest).multiply(new T.Quaternion().setFromAxisAngle(leg.yawAxis, steering[side]));
         }
-        return target;
+      });
+      // Build reachable leg tasks using this robot's actual FK, including its non-collinear rest links.
+      // A straight two-link cosine approximation is insufficient for the imported CAD geometry.
+      const prototype = legs.map((leg,side) => {
+        const before = leg.variables.map(v=>v.value), yawBefore = leg.yawNode?.quaternion.clone();
+        const state=robotTasks[side].state, knee=leg.variables.find(v=>v.role==='knee');
+        for(const variable of leg.variables) {
+          const target=variable.role==='knee' ? knee.flexDirection*state.flexion
+            : variable.role==='hipPitch' ? -knee.flexDirection*state.flexion*.5+state.swing*.2
+            : -state.spread;
+          variable.value=clamp(target,variable.minimum,variable.maximum);
+        }
+        applyVariables(leg);root.updateMatrixWorld(true);
+        const inverse=root.matrixWorld.clone().invert();
+        const point=leg.end.getWorldPosition(new T.Vector3()).applyMatrix4(inverse);
+        const maximum=Math.min(Math.abs(knee.minimum),Math.abs(knee.maximum)||Infinity);
+        for(const variable of leg.variables) {
+          if(variable.role==='knee')variable.value=clamp(knee.flexDirection*maximum,variable.minimum,variable.maximum);
+          if(variable.role==='hipPitch')variable.value=clamp(-knee.flexDirection*maximum*.5+state.swing*.2,variable.minimum,variable.maximum);
+        }
+        applyVariables(leg);root.updateMatrixWorld(true);
+        const maximumY=leg.end.getWorldPosition(new T.Vector3()).applyMatrix4(inverse).y;
+        leg.variables.forEach((v,i)=>{v.value=before[i];});applyVariables(leg);
+        if(leg.yawNode)leg.yawNode.quaternion.copy(yawBefore);
+        return {point,maximumY};
+      });
+      const supports=prototype.filter((_,side)=>robotContact[side]);
+      const supportY=Math.min(Math.max(...supports.map(value=>value.point.y)),...supports.map(value=>value.maximumY));
+      const targetLocal=prototype.map((value,side)=>{
+        const target=value.point.clone();
+        const requestedLift=robotTasks[side].state.lift;
+        const lift=Math.min(requestedLift,Math.max(0,value.maximumY-supportY)*.9);
+        clipped ||= requestedLift > lift+.001;
+        target.y=supportY+lift;return target;
       });
       let maxError = 0;
       legs.forEach((leg, side) => {
-        if (leg.yawNode) leg.yawNode.quaternion.copy(leg.yawRest);
-        leg.variables.forEach(variable => {variable.frameStart = variable.value;});
+
+        leg.variables.forEach(variable => {variable.frameStart = variable.value; variable.frameLimit = index ? .07 : Math.PI;});
         const target = targetLocal[side].clone().applyQuaternion(root.quaternion).add(root.position);
         maxError = Math.max(maxError, solve(leg, target));
         clipped ||= leg.variables.some(v => Math.abs(v.value - v.minimum) < .002 || Math.abs(v.value - v.maximum) < .002);
@@ -317,8 +431,60 @@ export function createAdapter(model, root, suppliedProfile) {
       const feet = legs.map(leg => leg.end.getWorldPosition(new T.Vector3()));
       root.position.y += wheelRadius - Math.min(...feet.map(foot => foot.y));
       root.updateMatrixWorld(true);
-      const actualFeet = legs.map(leg => leg.end.getWorldPosition(new T.Vector3()));
+      let actualFeet = legs.map(leg => leg.end.getWorldPosition(new T.Vector3()));
+      if (rollingConstraint && index) {
+        // Backtrack the coordinated posture until a bounded base motion can satisfy axle constraints.
+        const previous = frames[index - 1];
+        const requestedAngles = legs.map(leg => leg.variables.map(v => v.value));
+        const requestedSteering = [...steering], requestedRotation = root.quaternion.clone();
+        const previousRotation = new T.Quaternion().fromArray(previous.rotation);
+        let acceptedStep = new T.Vector3(), acceptedRatio = 0;
+        for (const ratio of [1, .5, .25, .125, .0625, .03125, 0]) {
+          root.quaternion.copy(previousRotation).slerp(requestedRotation, ratio);
+          root.position.set(priorPath.x, 0, priorPath.z);
+          legs.forEach((leg, side) => {
+            leg.variables.forEach((v,i) => {v.value = T.MathUtils.lerp(previous.angles[side][i], requestedAngles[side][i], ratio);});
+            applyVariables(leg);
+            steering[side] = T.MathUtils.lerp(previous.steering?.[side] || 0, requestedSteering[side], ratio);
+            if (leg.yawNode) leg.yawNode.quaternion.copy(leg.yawRest).multiply(new T.Quaternion().setFromAxisAngle(leg.yawAxis, steering[side]));
+          });
+          root.updateMatrixWorld(true);
+          let points = legs.map(leg => leg.end.getWorldPosition(new T.Vector3()));
+          root.position.y = wheelRadius - Math.min(...points.map(point => point.y));
+          root.updateMatrixWorld(true);
+          points = legs.map(leg => leg.end.getWorldPosition(new T.Vector3()));
+          let a00 = 1, a01 = 0, a11 = 1, b0 = desiredStep.x, b1 = desiredStep.z;
+          const equations = [], weight = 100000;
+          legs.forEach((leg, side) => {
+            if (!robotContact[side] || !previousFeet[side] || !leg.wheelNode) return;
+            const axle = leg.wheelAxis.clone().applyQuaternion(leg.wheelNode.getWorldQuaternion(new T.Quaternion()));
+            axle.y = 0; axle.normalize();
+            const c = axle.dot(points[side].clone().sub(previousFeet[side]));
+            const x = axle.x, z = axle.z;
+            equations.push({x,z,c});
+            a00 += weight*x*x; a01 += weight*x*z; a11 += weight*z*z;
+            b0 -= weight*x*c; b1 -= weight*z*c;
+          });
+          const determinant = a00*a11-a01*a01;
+          const step = new T.Vector3((b0*a11-b1*a01)/determinant, 0, (b1*a00-b0*a01)/determinant);
+          const lateral = Math.max(0, ...equations.map(eq => Math.abs(eq.x*step.x+eq.z*step.z+eq.c)/dt));
+          const supportGap = Math.max(0,...points.filter((_,side)=>robotContact[side]).map(point=>Math.abs(point.y-wheelRadius)));
+          if (step.length() <= legLength*3*dt && lateral <= .025 && supportGap <= .002 || ratio === 0) {
+            acceptedStep = step.clampLength(0, legLength*3*dt); acceptedRatio = ratio; break;
+          }
+        }
+        if (acceptedRatio < 1) metrics.contactLimitedFrames++;
+        heading = new T.Euler().setFromQuaternion(root.quaternion,'YXZ').y;
+        metrics.pathCorrectionMax = Math.max(metrics.pathCorrectionMax, acceptedStep.clone().sub(desiredStep).length()/dt);
+        path.copy(priorPath).add(acceptedStep);
+        root.position.x = path.x; root.position.z = path.z;
+        root.updateMatrixWorld(true);
+        actualFeet = legs.map(leg => leg.end.getWorldPosition(new T.Vector3()));
+        const inverse = root.matrixWorld.clone().invert();
+        maxError = Math.max(...actualFeet.map((foot, side) => foot.clone().applyMatrix4(inverse).distanceTo(targetLocal[side])));
+      }
       const supportIndices = robotContact.map((value, i) => value ? i : -1).filter(i => i >= 0);
+      for (const side of supportIndices) metrics.supportHeightErrorMax = Math.max(metrics.supportHeightErrorMax, Math.abs(actualFeet[side].y - wheelRadius));
       const supportCenter = supportIndices.reduce((v, i) => v.add(actualFeet[i]), new T.Vector3()).divideScalar(supportIndices.length);
       const actualPelvis = pelvis.clone().applyMatrix4(root.matrixWorld);
       metrics.supportOffsetMax = Math.max(metrics.supportOffsetMax,
@@ -333,7 +499,10 @@ export function createAdapter(model, root, suppliedProfile) {
           axle.y = 0; axle.normalize();
           const rolling = new T.Vector3().crossVectors(axle, unitAxes.y).normalize();
           wheelAngles[side] += movement.dot(rolling) / Math.max(.001, wheelRadius);
-          rollingMismatch ||= Math.abs(movement.dot(axle)) / dt > .035;
+          const lateralSpeed = Math.abs(movement.dot(axle)) / dt;
+          metrics.maxLateralSpeed = Math.max(metrics.maxLateralSpeed, lateralSpeed);
+          metrics.meanLateralSpeed += lateralSpeed; lateralSamples++;
+          rollingMismatch ||= lateralSpeed > .035;
         }
         previousFeet[side] = actualFeet[side].clone();
       }
@@ -343,7 +512,7 @@ export function createAdapter(model, root, suppliedProfile) {
       if (maxError > legLength * .04) metrics.unreachableFrames++;
       frames.push({
         time: task.time, position: root.position.toArray(), rotation: root.quaternion.toArray(),
-        angles: legs.map(leg => leg.variables.map(v => v.value)), wheels: [...wheelAngles],
+        angles: legs.map(leg => leg.variables.map(v => v.value)), steering: [...steering], wheels: [...wheelAngles],
         contact: [...robotContact], sourceContact: [...contact], error: maxError,
         feet: actualFeet.map(v => v.toArray()),
         tasks: robotTasks.map(task => ({
@@ -352,15 +521,23 @@ export function createAdapter(model, root, suppliedProfile) {
         })),
       });
     }
-    const classification = metrics.rollingMismatchFrames / metrics.frames > .3
+    metrics.meanLateralSpeed /= Math.max(1, lateralSamples);
+    metrics.referenceTravel = motion.frames.reduce((sum,frame,i) => !i ? 0 : sum + Math.hypot(frame.root[0]-motion.frames[i-1].root[0],frame.root[2]-motion.frames[i-1].root[2])*scale,0);
+    metrics.robotTravel = frames.reduce((sum,frame,i) => !i ? 0 : sum + Math.hypot(frame.position[0]-frames[i-1].position[0],frame.position[2]-frames[i-1].position[2]),0);
+    metrics.maxBaseSpeed = frames.reduce((maximum,frame,i) => !i ? 0 : Math.max(maximum,Math.hypot(frame.position[0]-frames[i-1].position[0],frame.position[2]-frames[i-1].position[2])/(frame.time-frames[i-1].time)),0);
+    const classification = metrics.supportHeightErrorMax > .002
+      ? '试算未通过 · 支撑轮存在离地'
+      : metrics.rollingMismatchFrames / metrics.frames > .3
       ? '姿态已重建 · 轮地侧滑仍待解决'
       : metrics.flightFrames / metrics.frames > .12
-        ? '已重建地面版本 · 腾空部分舍弃'
-        : metrics.clippedFrames / metrics.frames > .25 ? '已按关节能力缩减幅度' : '已生成机器人关节动作';
+        ? '试算预览 · 腾空部分舍弃'
+        : metrics.unreachableFrames / metrics.frames > .25 ? '试算需改进 · 动作跟踪误差较大'
+      : metrics.clippedFrames / metrics.frames > .25 ? '约束试算 · 已缩减动作幅度' : '约束试算预览 · 平衡未验证';
     return {
       motion, frames, duration: motion.duration, metrics, classification,
-      profileName: profile.name, scale,
-      method: 'motion-features-to-robot-tasks-to-constrained-ik',
+      profileName: profile.name, scale, sourceAlignment: {initialHeading, lateralSign},
+      steeringJoints: legs.map(leg => leg.yawNode?.name || null),
+      method: rollingConstraint ? 'skate-heading-and-rolling-contact-constrained-ik' : 'motion-features-ik-without-rolling-projection',
       joints: legs.map(leg => leg.variables.map(v => v.node.name)),
       inferred: !!profile.inferred,
     };
@@ -376,6 +553,8 @@ export function createAdapter(model, root, suppliedProfile) {
     legs.forEach((leg, side) => {
       leg.variables.forEach((v, i) => { v.value = T.MathUtils.lerp(a.angles[side][i], b.angles[side][i], blend); });
       applyVariables(leg);
+      if (leg.yawNode) leg.yawNode.quaternion.copy(leg.yawRest).multiply(new T.Quaternion().setFromAxisAngle(
+        leg.yawAxis, T.MathUtils.lerp(a.steering?.[side] || 0, b.steering?.[side] || 0, blend)));
       if (leg.wheelNode) leg.wheelNode.quaternion.copy(leg.wheelRest).multiply(
         new T.Quaternion().setFromAxisAngle(leg.wheelAxis, T.MathUtils.lerp(a.wheels[side], b.wheels[side], blend))
       );
