@@ -2,9 +2,10 @@
 import * as T from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { clone as cloneSkeleton } from 'three/addons/utils/SkeletonUtils.js';
-import { decodeBVH, inferProfile, createAdapter, sliceMotion, findGlideSegments } from './retarget.js?v=20261205-skating-trial3';
+import { decodeBVH, inferProfile, createAdapter, sliceMotion, findGlideSegments } from './retarget.js?v=20261207-fit1';
 
-import { acclaimToBVH } from './asfamc.js?v=20261205-skating-trial3';
+import { acclaimToBVH } from './asfamc.js?v=20261207-fit1';
+import { loadCheckedTrajectory } from './trajectory.js?v=20261207-fit1';
 
 const $ = id => document.getElementById(id);
 const sleepFrame = () => new Promise(resolve => requestAnimationFrame(resolve));
@@ -184,6 +185,12 @@ export function installWorkbench(context) {
   }
   function displayAnalysis(result) {
     const metrics = result.metrics, percent = count => Math.round(100 * count / metrics.frames);
+    if(result.nativeAudit){
+      const data=result.nativeAudit,a=data.after,c=data.playbackCheck||a;
+      $('analysis').textContent='当前重建模型检查：地面穿透 '+c.groundPenetrationFrames+' 帧；部件相互穿透 '+c.collisionFrames+' 帧；接地偏差最大 '+(c.supportGapMaxM*1000).toFixed(2)+' mm。';
+      $('analysis-detail').textContent='整段平滑拟合，网页直接播放连续曲线。平均侧滑 '+(c.meanLateralSpeedMps*1000).toFixed(2)+' mm/s，峰值 '+(c.maxLateralSpeedMps*1000).toFixed(2)+' mm/s。关节加速度上限实测 '+a.maxJointAcceleration.toFixed(2)+' rad/s²；关节参考跟踪均方根误差 '+T.MathUtils.radToDeg(a.jointTrackingRmseRad).toFixed(1)+'°。检查含24组非相邻部件碰撞对及120Hz中间时刻；轴系、限位和惯量仍为演示假设，未证明主动平衡。';
+      return;
+    }
     $('analysis').textContent = result.classification + '。幅度压缩或触及限位 ' + percent(metrics.clippedFrames) +
       '%，机器人任务残差较大 ' + percent(metrics.unreachableFrames) + '%，单腿支撑 ' +
       percent(metrics.singleSupportFrames) + '%，腾空 ' + percent(metrics.flightFrames) + '%。';
@@ -197,7 +204,7 @@ export function installWorkbench(context) {
     for (const entry of entries) {
       const option = document.createElement('option');
       option.value = entry.id;
-      option.textContent = entry.name + (compiled.has(entry.id) ? ' · 已试算' : '');
+      option.textContent = entry.name + (compiled.has(entry.id) ? compiled.get(entry.id).nativeAudit ? ' · 已校验' : ' · 已试算' : '');
       $('motion-list').append(option);
     }
     if (entries.some(entry => entry.id === current)) $('motion-list').value = current;
@@ -213,6 +220,14 @@ export function installWorkbench(context) {
     decoded.set(entry.id, motion);
     return motion;
   }
+  async function compileEntry(entry,motion){
+    if(profile===baseProfile && entry.id.startsWith('hdm05-') && $('enforce-rolling').checked){
+      return loadCheckedTrajectory(entry,motion,adapter);
+    }
+    const result=adapter.compile(motion,{rollingConstraint:$('enforce-rolling').checked});
+    result.classification='实时预览 · 未做完整碰撞检查；'+result.classification;
+    return result;
+  }
   async function choose(id) {
     if (!id || !entries.some(entry => entry.id === id)) return;
     if (busy || !adapter) return;
@@ -225,7 +240,7 @@ export function installWorkbench(context) {
       await sleepFrame();
       const motion = await decodeEntry(entry);
       if (ticket !== generation) return;
-      if (!compiled.has(id)) compiled.set(id, adapter.compile(motion, {rollingConstraint: $('enforce-rolling').checked}));
+      if (!compiled.has(id)) compiled.set(id, await compileEntry(entry,motion));
       selected = compiled.get(id); clock = 0;
       $('library-time').max = selected.duration;
       displayAnalysis(selected);
@@ -241,7 +256,7 @@ export function installWorkbench(context) {
       const span = Math.max(.9, bounds.getSize(new T.Vector3()).length() + .6);
       camera.position.set(center.x + span, span * .8, center.z + span * 1.25);
       controls.update();
-      notice('试算完成 · 请结合姿态缩减、路径偏差和支撑误差查看效果');
+      notice(selected.nativeAudit ? '已加载整段拟合与MuJoCo几何校验结果 · 主动平衡未验证' : '实时试算完成 · 未做完整碰撞检查');
       draw(0);
       play();
     } catch (error) {
@@ -271,7 +286,7 @@ export function installWorkbench(context) {
         await sleepFrame();
         try {
           const motion = await decodeEntry(entry);
-          if (!compiled.has(entry.id)) compiled.set(entry.id, adapter.compile(motion, {rollingConstraint: $('enforce-rolling').checked}));
+          if (!compiled.has(entry.id)) compiled.set(entry.id, await compileEntry(entry,motion));
           const result = compiled.get(entry.id);
           results.push({name: entry.name, status: result.classification, metrics: result.metrics});
         } catch (error) { results.push({name: entry.name, error: error.message}); }
@@ -345,8 +360,8 @@ export function installWorkbench(context) {
     download('retargeted-motion.json', {
       schema: 'robot-motion-preview/1', robot: profile, source: selected.motion.source,
       sourceUrl: selected.motion.sourceUrl, name: selected.motion.name, duration: selected.duration,
-      fps: selected.motion.fps, joints: selected.joints, metrics: selected.metrics,
-      method: selected.method, steeringJoints: selected.steeringJoints, license: selected.motion.license, licenseUrl: selected.motion.licenseUrl, sourceWindow: selected.motion.slice, validation: 'kinematic-only', frames: selected.frames,
+        fps: selected.fps || selected.motion.fps, sourcePlaybackFps: selected.motion.fps, joints: selected.joints, metrics: selected.metrics,
+      method: selected.method, steeringJoints: selected.steeringJoints, license: selected.motion.license, licenseUrl: selected.motion.licenseUrl, sourceWindow: selected.motion.slice, validation: selected.validation || 'kinematic-only', curve:selected.curve, jointOrder:selected.jointOrder, audit:selected.nativeAudit?.playbackCheck, frames: selected.frames,
     });
   });
 
@@ -354,7 +369,7 @@ export function installWorkbench(context) {
   const copy = cloneSkeleton(originalModel); copy.position.set(0, 0, 0);
   configureRobot(copy, baseProfile);
   show();
-  fetch('./assets/motions/catalog.json?v=20261205-skating-trial3').then(response => {
+  fetch('./assets/motions/catalog.json?v=20261207-fit1').then(response => {
     if (!response.ok) throw new Error('动作目录加载失败。');
     return response.json();
   }).then(catalog => {

@@ -1,6 +1,7 @@
 
 import * as T from 'three';
 import { BVHLoader } from 'three/addons/loaders/BVHLoader.js';
+import { evaluateCurve } from './trajectory.js?v=20261207-fit1';
 
 const clamp = T.MathUtils.clamp;
 const radians = T.MathUtils.degToRad;
@@ -545,9 +546,29 @@ export function createAdapter(model, root, suppliedProfile) {
 
   function apply(compiled, time) {
     const frames = compiled.frames;
-    const index = Math.min(frames.length - 1, Math.max(0, Math.floor(time * compiled.motion.fps)));
+    const index = Math.min(frames.length - 1, Math.max(0, Math.floor(time * (compiled.fps || compiled.motion.fps))));
     const a = frames[index], b = frames[Math.min(index + 1, frames.length - 1)];
     const blend = b.time > a.time ? clamp((time - a.time) / (b.time - a.time), 0, 1) : 0;
+    if(compiled.curve) {
+      const q=[...a.qpos],values=evaluateCurve(compiled.curve,time);
+      compiled.curve.active.forEach((column,i)=>{q[column]=values[i];});
+      for(const column of [10,15])q[column]=T.MathUtils.lerp(a.qpos[column],b.qpos[column],blend);
+      root.position.set(q[0],q[2],-q[1]);
+      root.quaternion.setFromAxisAngle(unitAxes.y,q[3])
+        .multiply(new T.Quaternion().setFromAxisAngle(unitAxes.x,q[4]))
+        .multiply(new T.Quaternion().setFromAxisAngle(unitAxes.z,q[5]));
+      const angles=[],steering=[];
+      legs.forEach((leg,side)=>{
+        leg.variables.forEach(v=>{v.value=q[compiled.jointOrder.indexOf(v.node.name)];});
+        applyVariables(leg);
+        const steer=q[side?11:6];steering.push(steer);
+        if(leg.yawNode)leg.yawNode.quaternion.copy(leg.yawRest).multiply(new T.Quaternion().setFromAxisAngle(leg.yawAxis,steer));
+        if(leg.wheelNode)leg.wheelNode.quaternion.copy(leg.wheelRest).multiply(new T.Quaternion().setFromAxisAngle(leg.wheelAxis,q[side?15:10]));
+        angles.push(leg.variables.map(v=>v.value));
+      });
+      root.updateMatrixWorld(true);
+      return {...a,angles,steering,feet:legs.map(leg=>leg.end.getWorldPosition(new T.Vector3()).toArray())};
+    }
     root.position.fromArray(a.position).lerp(vec(b.position), blend);
     root.quaternion.fromArray(a.rotation).slerp(new T.Quaternion().fromArray(b.rotation), blend);
     legs.forEach((leg, side) => {
