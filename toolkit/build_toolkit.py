@@ -13,7 +13,10 @@ folder('03-MuJoCo/meshes','*.stl');folder('03-MuJoCo','*.xml');copy(LAB/'02-Blen
 for section in ['scripts','model','inputs','outputs']:
     for f in (LAB/'07-Retarget-Pipeline'/section).glob('*'):
         if f.is_file() and f.suffix in ['.py','.mjs','.xml','.json','.npz']:copy(f)
-for f in (LAB/'08-Physics-Motions').glob('*.py'):copy(f)
+for f in (LAB/'08-Physics-Motions').glob('*.py'):
+    if f.name!='prepare_unity.py':copy(f)
+unity_draft=KIT/'08-Physics-Motions/prepare_unity.py'
+if unity_draft.exists():unity_draft.unlink()
 copy(LAB/'08-Physics-Motions/extract-complex.mjs');copy(LAB/'08-Physics-Motions/Roadrunner-Physics.xml')
 for section in ['sources','outputs']:
     for f in (LAB/'08-Physics-Motions'/section).glob('*'):
@@ -25,6 +28,7 @@ for subtree in ['vendor','assets/motions/hdm05','assets/motions/processed','asse
     for f in (web/subtree).rglob('*'):
         if f.is_file():copy(f)
 copy(web/'assets/Roadrunner-IROS.glb')
+copy(web/'assets/motions/catalog.json')
 skill=LAB/'skill/wheeled-motion-retarget'
 if not skill.exists():skill=Path.home()/'.codex/skills/wheeled-motion-retarget'
 for f in skill.rglob('*'):

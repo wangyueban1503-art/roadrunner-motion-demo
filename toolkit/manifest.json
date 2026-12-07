@@ -212,6 +212,11 @@
       "sha256": "dee259773e425c8dc9f333bd313a0f25508423d953fac199db6411280ba78d2b"
     },
     {
+      "path": "04-Web-Demo/dist/assets/motions/catalog.json",
+      "bytes": 4847,
+      "sha256": "a0b2d4bae46ee0fb20f8351eeaafe512b35fe2337d03c82d310a380b542ef4e5"
+    },
+    {
       "path": "04-Web-Demo/dist/assets/motions/complex/crouch-physics.json",
       "bytes": 355490,
       "sha256": "c781728cb41c954f20aea87db1f8955bb82127ff0d0fb745928c3eb7923455e4"
@@ -727,11 +732,6 @@
       "sha256": "fa39ac29f4517e1ea943fc6d91e899d8559a64816929cf9b57c2a2c5f27bc155"
     },
     {
-      "path": "08-Physics-Motions/prepare_unity.py",
-      "bytes": 2220,
-      "sha256": "250593d46ac49e5ac634888ee675dfc08c7da92dbb18661b1f5478e0e01ada02"
-    },
-    {
       "path": "08-Physics-Motions/Roadrunner-Physics.xml",
       "bytes": 73054,
       "sha256": "b8584c3bc98a44760b5164a9a34b07de529e9a0eaa5af2d1f9e7c23187168dcd"
@@ -773,8 +773,8 @@
     },
     {
       "path": "build_toolkit.py",
-      "bytes": 4405,
-      "sha256": "fb0ba65ee2ab0cc8d92e1591ef274023aee85c9ddd4679247e802fa5c8b38fff"
+      "bytes": 4579,
+      "sha256": "b99efe8092a3692e39eb0174544f57cd1b06a48f3ebb6bbcacb8829d0c42293e"
     },
     {
       "path": "README.md",
