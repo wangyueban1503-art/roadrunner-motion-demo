@@ -1,8 +1,10 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Roadrunner · Robot Motion Studio</title><link rel="stylesheet" href="studio.css?v=20261207-fit1">
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Roadrunner · Robot Motion Studio</title><link rel="stylesheet" href="studio.css?v=20261207-results2">
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script></head>
 <body><main>
 <header><div><div class="eyebrow">MOTION RETARGETING</div><h1>Robot Motion Studio</h1><p>从人体动捕到机器人动作 · 导入、适配、对照预览</p></div><div class="badge"><i></i><span id="status" role="status">加载模型中</span></div></header>
 <nav class="view-tabs" aria-label="工作区"><button id="nav-library" aria-pressed="true">动作库与自动适配</button><button id="nav-drive" aria-pressed="false">地面移动</button></nav>
+<section class="release-strip" aria-label="本轮更新与快速预览"><div><strong>12.07 · 连续动作拟合更新</strong><span>四段动作已接入 · 接触与碰撞筛查 · 主动平衡未验证</span></div><a href="updates.html">查看本轮成果与下载 ↗</a></section>
+<div class="quick-motions" aria-label="快速播放动作"><span>直接看动作</span><button data-motion="hdm05-07" disabled>转向</button><button data-motion="hdm05-02" disabled>直滑</button><button data-motion="hdm05-04" disabled>倒滑</button><button data-motion="hdm05-01" disabled>转圈</button><span class="compare-label">对照</span><button id="compare-new" aria-pressed="true" disabled>新版拟合</button><button id="compare-old" aria-pressed="false" disabled>旧版试算</button></div>
 <div class="layout">
 <section class="viewer" aria-label="机器人三维预览"><div class="vhead"><strong>01 · 场景预览</strong><button id="view">重置视角</button></div><div id="scene" aria-label="点击地面设定目标，拖拽旋转视角"></div><div class="hint">绿色：人体动捕 · 实体：机器人适配 · 拖拽旋转 / 滚轮缩放</div><div id="failure" hidden></div></section>
 <aside>
@@ -11,7 +13,7 @@
 <p class="note">四个 HDM05 单排轮滑片段已整段拟合，并在 MuJoCo 中检查接地、限位和部件碰撞。播放连续曲线；当前是运动学预览，主动平衡未验证。</p>
 <details><summary>数据来源与使用说明</summary>
 <p>HDM05 / Müller et al. (2007)，官方动作清单标注 inline skating；120 Hz ASF/AMC 转为 BVH，提取支撑意图、轮滑方向与腿部任务，再按机器人结构整段优化。转圈取 23.5–26.5 秒。机器人播放连续三次曲线，碰撞复查为 120 Hz。</p>
-<p><a href="./FIT-PIPELINE.md" target="_blank">本次处理流程与限制</a> · <a href="./assets/motions/processed/validation-summary.json" target="_blank">四个片段的检查数据</a></p>
+<p><a href="./updates.html">本轮成果、对照与下载</a> · <a href="./assets/motions/processed/validation-summary.json" target="_blank">原始检查数据</a></p>
 <p><a href="https://resources.mpi-inf.mpg.de/HDM05/others/index.html" target="_blank" rel="noopener">官方动作清单</a> · <a href="./assets/motions/hdm05/source-manifest.json" target="_blank">原始文件与校验记录</a> · <a href="./assets/motions/hdm05/LICENSE-AND-ATTRIBUTION.txt" target="_blank">数据许可 CC BY-SA 3.0</a></p>
 <p>另已尝试 OptiTrack U 池轮滑中的近似平地片段。它未作为内置主参考，可下载厂商原件后导入，系统会筛出候选片段。</p>
 <p><a href="https://www.youtube.com/watch?v=HhJ89ZxyVz8" target="_blank" rel="noopener">OptiTrack 官方说明</a> · <a href="https://s3.amazonaws.com/optitrack-static/media/sample-data/siggraph-2013-sample-data.zip" target="_blank" rel="noopener">轮滑样本 ZIP</a></p>
@@ -50,4 +52,4 @@
 <p class="note">横滑采用髋部旋转轴的演示近似，双轮贴地。可拖动时间轴观察转髋过程。</p></section>
 </aside></div>
 <footer><button id="play" disabled>播放</button><label class="sr" for="time">播放进度</label><input type="range" id="time" min="0" max="1" step="0.001" value="0" disabled><output id="clock">0.00 / 0.00 s</output><span class="timeline">04 / TIMELINE</span></footer>
-</main><script type="module" src="studio.js?v=20261207-fit1"></script></body></html>
+</main><script type="module" src="studio.js?v=20261207-results2"></script></body></html>

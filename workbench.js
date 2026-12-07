@@ -2,13 +2,13 @@
 import * as T from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { clone as cloneSkeleton } from 'three/addons/utils/SkeletonUtils.js';
-import { decodeBVH, inferProfile, createAdapter, sliceMotion, findGlideSegments } from './retarget.js?v=20261207-fit1';
+import { decodeBVH, inferProfile, createAdapter, sliceMotion, findGlideSegments } from './retarget.js?v=20261207-results2';
 
-import { acclaimToBVH } from './asfamc.js?v=20261207-fit1';
-import { loadCheckedTrajectory } from './trajectory.js?v=20261207-fit1';
+import { acclaimToBVH } from './asfamc.js?v=20261207-results2';
+import { loadCheckedTrajectory } from './trajectory.js?v=20261207-results2';
 
 const $ = id => document.getElementById(id);
-const sleepFrame = () => new Promise(resolve => requestAnimationFrame(resolve));
+const sleepFrame = () => new Promise(resolve => {requestAnimationFrame(resolve);setTimeout(resolve,50);});
 const baseProfile = {
   name: 'Roadrunner（髋转向为演示轴）', inferred: false, virtualAxes: true, wheelRadius: .05,
   legs: ['L', 'R'].map(side => ({
@@ -51,6 +51,8 @@ export function installWorkbench(context) {
     $('library-play').textContent = '播放';
   }
   function updateButtons() {
+    document.querySelectorAll('[data-motion]').forEach(button=>{button.disabled=busy || !adapter || !entries.length;});
+    $('compare-new').disabled=$('compare-old').disabled=busy || !adapter || !entries.length;
     $('library-play').disabled = !selected || busy;
     $('library-time').disabled = !selected || busy;
     $('export-motion').disabled = !selected || busy;
@@ -249,6 +251,9 @@ export function installWorkbench(context) {
       $('source-link').hidden = !entry.sourceUrl;
       refreshOptions();
       $('motion-list').value = id;
+        document.querySelectorAll('[data-motion]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.motion===id)));
+        $('compare-new').setAttribute('aria-pressed',String($('enforce-rolling').checked));
+        $('compare-old').setAttribute('aria-pressed',String(!$('enforce-rolling').checked));
       const bounds = new T.Box3();
       for (const frame of selected.frames) bounds.expandByPoint(new T.Vector3().fromArray(frame.position));
       const center = bounds.getCenter(new T.Vector3());
@@ -267,6 +272,10 @@ export function installWorkbench(context) {
     }
   }
   $('nav-library').addEventListener('click', show);
+  document.querySelectorAll('[data-motion]').forEach(button=>button.addEventListener('click',()=>{if(busy)return;show();choose(button.dataset.motion);}));
+  for(const [id,checked] of [['compare-new',true],['compare-old',false]])$(id).addEventListener('click',()=>{
+    if(busy)return;show();$('enforce-rolling').checked=checked;compiled.clear();choose($('motion-list').value);
+  });
   $('nav-drive').addEventListener('click', hide);
   $('enforce-rolling').addEventListener('change', () => {if (busy) return; compiled.clear(); choose($('motion-list').value);});
   $('motion-list').addEventListener('change', () => choose($('motion-list').value));
@@ -369,12 +378,13 @@ export function installWorkbench(context) {
   const copy = cloneSkeleton(originalModel); copy.position.set(0, 0, 0);
   configureRobot(copy, baseProfile);
   show();
-  fetch('./assets/motions/catalog.json?v=20261207-fit1').then(response => {
+  fetch('./assets/motions/catalog.json?v=20261207-results2').then(response => {
     if (!response.ok) throw new Error('动作目录加载失败。');
     return response.json();
   }).then(catalog => {
     entries = catalog; refreshOptions(); updateButtons();
-    if (entries.length) choose(entries[0].id);
+    const requested=new URLSearchParams(location.search).get('motion');
+    if (entries.length) choose(entries.some(entry=>entry.id===requested)?requested:entries[0].id);
     else notice('可导入 BVH 或 ASF + AMC 试算。');
   }).catch(error => notice(error.message, true));
 }

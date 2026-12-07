@@ -16,12 +16,20 @@ export function evaluateCurve(curve,time) {
 }
 
 export async function loadCheckedTrajectory(entry,motion,adapter) {
-  const response=await fetch('./assets/motions/processed/'+entry.id+'.json?v=20261207-fit1');
+  const response=await fetch('./assets/motions/processed/'+entry.id+'.json?v=20261207-results2');
   if(!response.ok)throw new Error('离线校验轨迹未准备好，请取消勾选后查看实时试算。');
   const data=await response.json();
   if(!data.passedGeometryChecks)throw new Error('该动作未通过接触/碰撞检查，未作为校验动作播放。可取消勾选查看旧版试算。');
   if(!data.rollingCheckPassed)throw new Error('该动作侧滑仍超出当前筛查阈值，未作为校验动作播放。');
-  const old=adapter.compile(motion,{rollingConstraint:false});
+  // The checked clip already contains the solved robot motion. Only align the
+  // source display here; do not repeat per-frame inverse kinematics on startup.
+  const scale=adapter.legLength/motion.legLength;
+  const first=motion.frames[0];
+  const initialHeading=new T.Euler().setFromQuaternion(new T.Quaternion().fromArray(first.rotation),'YXZ').y;
+  const sourceSide=new T.Vector3().fromArray(first.legs[0].hip)
+    .sub(new T.Vector3().fromArray(first.legs[1].hip)).applyAxisAngle(new T.Vector3(0,1,0),-initialHeading).x;
+  const lateralSign=Math.sign(sourceSide*(adapter.legs[0].hip.x-adapter.legs[1].hip.x))||1;
+  const referenceTravel=motion.frames.reduce((sum,frame,index)=>!index?0:sum+Math.hypot(frame.root[0]-motion.frames[index-1].root[0],frame.root[2]-motion.frames[index-1].root[2])*scale,0);
   const timeScale=data.duration/motion.duration;
   const playbackMotion={...motion,timeScale,duration:data.duration,fps:motion.fps/timeScale,
     frames:motion.frames.map(frame=>({...frame,time:frame.time*timeScale}))};
@@ -29,7 +37,7 @@ export async function loadCheckedTrajectory(entry,motion,adapter) {
   return {motion:playbackMotion,frames:data.frames,fps:data.fps,duration:data.duration,curve:data.curve,
     jointOrder:data.jointOrder,validation:data.validation,nativeAudit:data,
     classification:'通过当前模型的接触与碰撞筛查 · 平衡未验证',profileName:adapter.profile.name,
-    sourceAlignment:old.sourceAlignment,scale:adapter.legLength/motion.legLength,
+    sourceAlignment:{initialHeading,lateralSign},scale,
     steeringJoints:adapter.legs.map(leg=>leg.yawNode?.name||null),
     joints:adapter.legs.map(leg=>leg.variables.map(v=>v.node.name)),method:data.method,
     metrics:{frames:data.frames.length,clippedFrames:0,unreachableFrames:0,
@@ -37,5 +45,5 @@ export async function loadCheckedTrajectory(entry,motion,adapter) {
       maxError:after.supportGapMaxM,supportOffsetMax:0,rollingMismatchFrames:0,
       meanLateralSpeed:after.meanLateralSpeedMps,contactLimitedFrames:0,
       robotTravel:data.frames.reduce((sum,f,i)=>!i?0:sum+Math.hypot(f.position[0]-data.frames[i-1].position[0],f.position[2]-data.frames[i-1].position[2]),0),
-      referenceTravel:old.metrics.referenceTravel,supportHeightErrorMax:after.supportGapMaxM},inferred:false};
+      referenceTravel,supportHeightErrorMax:after.supportGapMaxM},inferred:false};
 }
