@@ -1,7 +1,7 @@
 
 import * as T from 'three';
 import { BVHLoader } from 'three/addons/loaders/BVHLoader.js';
-import { evaluateCurve } from './trajectory.js?v=20261207-physics3';
+import { evaluateCurve } from './trajectory.js?v=20261207-compare4';
 
 const clamp = T.MathUtils.clamp;
 const radians = T.MathUtils.degToRad;
@@ -17,7 +17,7 @@ const percentile = (values, p) => {
 };
 const vec = value => new T.Vector3().fromArray(value);
 
-export function decodeBVH(text, name = '导入动作') {
+export function decodeBVH(text, name = '导入动作', options = {}) {
   if (text.length > 24_000_000) throw new Error('BVH 文件过大，请截取片段后导入（上限 24 MB）。');
   if (!text.includes('HIERARCHY') || !text.includes('MOTION')) throw new Error('文件不是有效的 BVH 动作。');
   const parsed = new BVHLoader().parse(text);
@@ -41,7 +41,7 @@ export function decodeBVH(text, name = '导入动作') {
   const mixer = new T.AnimationMixer(root);
   const action = mixer.clipAction(parsed.clip);
   action.setLoop(T.LoopOnce, 1); action.clampWhenFinished = true; action.play();
-  const fps = 30;
+  const fps = Math.max(15,Math.min(240,options.fps||30));
   const count = Math.min(5401, Math.ceil(parsed.clip.duration * fps) + 1);
   const frames = [];
   for (let i = 0; i < count; i++) {

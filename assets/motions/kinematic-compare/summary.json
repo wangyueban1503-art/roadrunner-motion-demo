@@ -1,0 +1,23 @@
+[
+  {
+    "id": "crouch",
+    "geometryPassed": true,
+    "maxSupportGapMm": 0.30102960700246345,
+    "maxSwingGapM": 0,
+    "maxBothWheelGapM": 0.0003005326682059481
+  },
+  {
+    "id": "single",
+    "geometryPassed": true,
+    "maxSupportGapMm": 0.38611061826469145,
+    "maxSwingGapM": 0.012495667068416642,
+    "maxBothWheelGapM": 0.00030825250781633257
+  },
+  {
+    "id": "jump",
+    "geometryPassed": true,
+    "maxSupportGapMm": 0.3450930002158875,
+    "maxSwingGapM": 0.07423211138678978,
+    "maxBothWheelGapM": 0.07191469753977474
+  }
+]

@@ -1,11 +1,12 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Roadrunner · Robot Motion Studio</title><link rel="stylesheet" href="studio.css?v=20261207-physics3">
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Roadrunner · Robot Motion Studio</title><link rel="stylesheet" href="studio.css?v=20261207-compare4">
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script></head>
 <body><main>
 <header><div><div class="eyebrow">MOTION RETARGETING</div><h1>Robot Motion Studio</h1><p>从人体动捕到机器人动作 · 导入、适配、对照预览</p></div><div class="badge"><i></i><span id="status" role="status">加载模型中</span></div></header>
 <nav class="view-tabs" aria-label="工作区"><button id="nav-library" aria-pressed="true">动作库与自动适配</button><button id="nav-drive" aria-pressed="false">地面移动</button></nav>
-<section class="release-strip" aria-label="动作适配与物理测试"><div><strong>轮滑动捕 → 机器人动作 → MuJoCo 力矩仿真</strong><span>原有四段拟合保留 · 新增蹲起、单腿与跳跃实验 · 实机能力未验证</span></div><a href="https://github.com/wangyueban1503-art/roadrunner-motion-demo/tree/main/toolkit" target="_blank" rel="noopener">可复用 skill 与文件包 ↗</a></section>
+<section class="release-strip" aria-label="动作适配与物理测试"><div><strong>轮滑动捕 → 机器人拟合 · A/B 版本对比</strong><span>A：本次无物理拟合 · B：保留原物理回放 · 原有四段动作保留</span></div><a href="https://github.com/wangyueban1503-art/roadrunner-motion-demo/tree/main/toolkit" target="_blank" rel="noopener">可复用 skill 与文件包 ↗</a></section>
 <div class="quick-motions" aria-label="快速播放动作"><span>直接看动作</span><button data-motion="hdm05-07" disabled>转向</button><button data-motion="hdm05-02" disabled>直滑</button><button data-motion="hdm05-04" disabled>倒滑</button><button data-motion="hdm05-01" disabled>转圈</button><span class="compare-label">对照</span><button id="compare-new" aria-pressed="true" disabled>新版拟合</button><button id="compare-old" aria-pressed="false" disabled>旧版试算</button></div>
-<div class="quick-motions" aria-label="复杂动作实验"><span>复杂动作</span><button data-motion="complex-crouch" data-engine="physics" disabled>蹲起 · 物理回放</button><button data-motion="complex-single" data-engine="reference" disabled>单腿 · 拟合目标</button><button data-motion="complex-jump" data-engine="reference" disabled>跳跃 · 拟合目标</button><label class="engine-picker">查看<select id="playback-engine"><option value="reference">拟合目标</option><option value="physics">物理测试回放（含未通过）</option></select></label></div>
+<div class="quick-motions" aria-label="复杂动作实验"><span>复杂动作</span><button data-motion="complex-crouch" data-engine="kinematic" disabled>蹲起</button><button data-motion="complex-single" data-engine="kinematic" disabled>单腿滑行</button><button data-motion="complex-jump" data-engine="kinematic" disabled>跳跃</button><label class="engine-picker">版本<select id="playback-engine"><option value="kinematic">A · 本次无物理拟合</option><option value="physics">B · 保留原物理回放</option><option value="reference">保留上轮拟合目标</option></select></label></div>
+<div class="quick-motions variant-bar" aria-label="A/B版本对比"><button id="variant-kinematic" disabled>A · 本次无物理拟合</button><button id="variant-physics" disabled>B · 保留原物理回放</button><span>同一动作库片段 · 切换版本保留视角 · 两版独立保存</span></div>
 <div class="layout">
 <section class="viewer" aria-label="机器人三维预览"><div class="vhead"><strong>01 · 场景预览</strong><button id="view">重置视角</button></div><div id="scene" aria-label="点击地面设定目标，拖拽旋转视角"></div><div class="hint">绿色：人体动捕 · 实体：机器人适配 · 拖拽旋转 / 滚轮缩放</div><div id="failure" hidden></div></section>
 <aside>
@@ -53,4 +54,4 @@
 <p class="note">横滑采用髋部旋转轴的演示近似，双轮贴地。可拖动时间轴观察转髋过程。</p></section>
 </aside></div>
 <footer><button id="play" disabled>播放</button><label class="sr" for="time">播放进度</label><input type="range" id="time" min="0" max="1" step="0.001" value="0" disabled><output id="clock">0.00 / 0.00 s</output><span class="timeline">04 / TIMELINE</span></footer>
-</main><script type="module" src="studio.js?v=20261207-physics3"></script></body></html>
+</main><script type="module" src="studio.js?v=20261207-compare4"></script></body></html>

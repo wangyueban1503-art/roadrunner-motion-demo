@@ -1,5 +1,7 @@
 # Roadrunner Motion Studio
 
+新增 [A/B 复杂动作对照](https://wangyueban1503-art.github.io/roadrunner-motion-demo/?v=20261207-compare4&motion=complex-jump&engine=kinematic)：A 为本次独立的无物理执行拟合，B 保留原物理回放，上轮拟合目标也可选择。切换保留视角；旧版动作数据未覆盖。[增量方法与源文件](toolkit/11-Kinematic-Compare/README.md)。v0.2 ZIP 保留原样。
+
 [在线演示](https://wangyueban1503-art.github.io/roadrunner-motion-demo/?v=20261207-physics3) · [可复用工具包与方法](toolkit/README.md) · [下载 ZIP](releases/roadrunner-motion-toolkit-v0.2.zip) · [Codex skill](toolkit/skill/wheeled-motion-retarget/SKILL.md)
 
 已接入 HDM05 原始单排轮滑数据。直滑、倒滑、转向、转圈采用机器人机构任务、整段连续曲线拟合、轮地与碰撞约束；新增蹲起、单腿支撑和跳跃实验，分别保留拟合目标与 MuJoCo 实际执行状态。支持 BVH / ASF+AMC 导入及结构化 GLB 模型预览。

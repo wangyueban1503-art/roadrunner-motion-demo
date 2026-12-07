@@ -16,7 +16,7 @@ export function evaluateCurve(curve,time) {
 }
 
 export async function loadCheckedTrajectory(entry,motion,adapter) {
-  const response=await fetch('./assets/motions/processed/'+entry.id+'.json?v=20261207-physics3');
+  const response=await fetch('./assets/motions/processed/'+entry.id+'.json?v=20261207-compare4');
   if(!response.ok)throw new Error('离线校验轨迹未准备好，请取消勾选后查看实时试算。');
   const data=await response.json();
   if(!data.passedGeometryChecks)throw new Error('该动作未通过接触/碰撞检查，未作为校验动作播放。可取消勾选查看旧版试算。');
@@ -48,16 +48,18 @@ export async function loadCheckedTrajectory(entry,motion,adapter) {
       referenceTravel,supportHeightErrorMax:after.supportGapMaxM},inferred:false};
 }
 
-export async function loadExperimentalTrajectory(entry,motion,adapter,physics=false){
-  const response=await fetch((physics?entry.physicsUrl:entry.referenceUrl)+'?v=20261207-physics3');
+export async function loadExperimentalTrajectory(entry,motion,adapter,variant=false){
+  const mode=typeof variant==='string'?variant:variant?'physics':'reference';
+  const physics=mode==='physics',kinematic=mode==='kinematic';
+  const response=await fetch((kinematic?entry.kinematicUrl:physics?entry.physicsUrl:entry.referenceUrl)+'?v=20261207-compare4');
   if(!response.ok)throw new Error('该动作的仿真文件暂时无法读取。');
   const data=await response.json();
   const first=motion.frames[0],scale=adapter.legLength/motion.legLength;
   const heading=new T.Euler().setFromQuaternion(new T.Quaternion().fromArray(first.rotation),'YXZ').y;
   const side=new T.Vector3().fromArray(first.legs[0].hip).sub(new T.Vector3().fromArray(first.legs[1].hip)).applyAxisAngle(new T.Vector3(0,1,0),-heading).x;
   return {motion,frames:data.frames,fps:data.fps,duration:data.duration,jointOrder:data.jointOrder,curve:data.curve,
-    physicsReport:data.physicsReport,referenceReport:data.referenceReport,sourceTimes:true,
-    classification:physics?(data.physicsReport.shortHorizonTrackingPassed?'短时力矩跟踪通过 · 演示参数':'物理测试未通过 · 保留诊断'):'复杂动作拟合目标 · 不代表物理执行',
+    physicsReport:data.physicsReport,referenceReport:data.referenceReport,sourceTimes:true,kinematicComparison:data.kinematicComparison,variant:mode,
+    classification:kinematic?'A · 本次无物理拟合测试':physics?(data.physicsReport.shortHorizonTrackingPassed?'B · 原物理回放：短时跟踪通过':'B · 原物理回放：测试未通过'):'保留上轮拟合目标 · 不代表物理执行',
     sourceAlignment:{initialHeading:heading,lateralSign:Math.sign(side*(adapter.legs[0].hip.x-adapter.legs[1].hip.x))||1},scale,
     joints:adapter.legs.map(leg=>leg.variables.map(v=>v.node.name)),validation:data.validation,
     metrics:{frames:data.frames.length,clippedFrames:0,unreachableFrames:0,singleSupportFrames:data.frames.filter(f=>f.contact[0]!==f.contact[1]).length,flightFrames:data.frames.filter(f=>!f.contact[0]&&!f.contact[1]).length},

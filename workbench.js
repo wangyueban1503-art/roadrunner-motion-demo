@@ -2,10 +2,10 @@
 import * as T from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { clone as cloneSkeleton } from 'three/addons/utils/SkeletonUtils.js';
-import { decodeBVH, inferProfile, createAdapter, sliceMotion, findGlideSegments } from './retarget.js?v=20261207-physics3';
+import { decodeBVH, inferProfile, createAdapter, sliceMotion, findGlideSegments } from './retarget.js?v=20261207-compare4';
 
-import { acclaimToBVH } from './asfamc.js?v=20261207-physics3';
-import { loadCheckedTrajectory,loadExperimentalTrajectory } from './trajectory.js?v=20261207-physics3';
+import { acclaimToBVH } from './asfamc.js?v=20261207-compare4';
+import { loadCheckedTrajectory,loadExperimentalTrajectory } from './trajectory.js?v=20261207-compare4';
 
 const $ = id => document.getElementById(id);
 const sleepFrame = () => new Promise(resolve => {requestAnimationFrame(resolve);setTimeout(resolve,50);});
@@ -54,6 +54,10 @@ export function installWorkbench(context) {
     const entry=entries.find(e=>e.id===$('motion-list').value);
     $('baseline-constraint-control').hidden=!!entry?.referenceUrl;
     $('playback-engine').disabled=busy || !entry?.physicsUrl || profile!==baseProfile;
+    for(const mode of ['kinematic','physics']){
+      $('variant-'+mode).disabled=busy || !entry?.kinematicUrl || profile!==baseProfile;
+      $('variant-'+mode).setAttribute('aria-pressed',String($('playback-engine').value===mode));
+    }
     document.querySelectorAll('[data-motion]').forEach(button=>{button.disabled=busy || !adapter || !entries.length;});
     $('compare-new').disabled=$('compare-old').disabled=busy || !adapter || !entries.length || !!entry?.referenceUrl;
     $('enforce-rolling').disabled=!!entry?.referenceUrl || busy;
@@ -171,7 +175,7 @@ export function installWorkbench(context) {
     $('library-clock').textContent = time.toFixed(2) + ' / ' + selected.duration.toFixed(2) + ' s';
     const support = current.sourceContact || current.contact;
     $('support-state').textContent = selected.physicsReport ? (current.contact[0]&&current.contact[1]?'物理接触：双轮':current.contact[0]?'物理接触：左轮':current.contact[1]?'物理接触：右轮':'物理接触：无轮接触') : support[0] && support[1] ? '推断双支撑'
-      : support[0] ? '推断左腿支撑' : support[1] ? '推断右腿支撑' : '源数据腾空 · 机器人保持接地';
+      : support[0] ? '推断左腿支撑' : support[1] ? '推断右腿支撑' : selected.referenceReport?'源数据腾空 · 拟合腾空阶段':'源数据腾空 · 机器人保持接地';
     $('library-joints').textContent = current.angles.map((angles,side) => (side ? '右' : '左') + '腿：髋转向 ' + T.MathUtils.radToDeg(current.steering?.[side] || 0).toFixed(0) + '° / 髋屈伸 ' + T.MathUtils.radToDeg(angles.at(-2)).toFixed(0) + '° / 膝屈伸 ' + T.MathUtils.radToDeg(angles.at(-1)).toFixed(0) + '°').join('；');
     $('pose-error-label').textContent=selected.physicsReport?'关节跟踪误差':'接地任务残差';
     $('pose-error').textContent = selected.physicsReport?T.MathUtils.radToDeg(current.error).toFixed(2)+'°':(current.error * 1000).toFixed(1) + ' mm';
@@ -205,6 +209,11 @@ export function installWorkbench(context) {
     }
     if(result.referenceReport){
       const p=result.referenceReport;
+      if(result.kinematicComparison){
+        $('analysis').textContent='A · 本次无物理拟合。'+(p.geometryPassed?'120 Hz 采样几何筛查通过。':'几何仍需优化。')+'最大支撑间隙 '+(p.maxSupportGapM*1000).toFixed(2)+' mm。';
+        $('analysis-detail').textContent='原始动作按120 Hz提取特征，按机器人连杆、关节限位和轮子方向重新拟合；不施加重力、力矩或静态重心约束。保留源动作时序与整段连续曲线，人体骨骼角度不直接复制到机器人关节。当前仅为运动学动画，不代表真实平衡。';
+        return;
+      }
       $('analysis').textContent='复杂动作拟合目标 · 尚未代表稳定物理执行。'+(p.geometryPassed?'采样几何筛查通过。':'仍有接触偏差，请切换物理测试查看执行差异。');
       $('analysis-detail').textContent='按人体轮滑动作的支撑时序和膝屈伸提取任务，再求解机器人关节与重心转移。最小地面间距 '+(p.minFloorGapM*1000).toFixed(2)+' mm。当前机械限位仍为重建假设；单腿滑行与跳跃需要反馈控制，不能以此动画作为平衡证据。';
       return;
@@ -237,7 +246,7 @@ export function installWorkbench(context) {
     if (decoded.has(entry.id)) return decoded.get(entry.id);
     const response = await fetch(entry.url);
     if (!response.ok) throw new Error('动作文件加载失败：' + response.status);
-    let motion = decodeBVH(await response.text(), entry.name);
+    let motion = decodeBVH(await response.text(), entry.name,{fps:entry.sampleFps||30});
     if (entry.window) motion = sliceMotion(motion, ...entry.window, entry.name);
     motion.license = entry.license; motion.licenseUrl = entry.licenseUrl;
     motion.source = entry.source; motion.sourceUrl = entry.sourceUrl;
@@ -245,7 +254,7 @@ export function installWorkbench(context) {
     return motion;
   }
   async function compileEntry(entry,motion){
-    if(profile===baseProfile && entry.referenceUrl)return loadExperimentalTrajectory(entry,motion,adapter,$('playback-engine').value==='physics');
+    if(profile===baseProfile && entry.referenceUrl)return loadExperimentalTrajectory(entry,motion,adapter,$('playback-engine').value);
     if(profile===baseProfile && entry.id.startsWith('hdm05-') && $('enforce-rolling').checked){
       return loadCheckedTrajectory(entry,motion,adapter);
     }
@@ -253,7 +262,7 @@ export function installWorkbench(context) {
     result.classification='实时预览 · 未做完整碰撞检查；'+result.classification;
     return result;
   }
-  async function choose(id) {
+  async function choose(id,keepView=false) {
     if (!id || !entries.some(entry => entry.id === id)) return;
     if (busy || !adapter) return;
     const entry = entries.find(value => value.id === id);
@@ -278,6 +287,7 @@ export function installWorkbench(context) {
         document.querySelectorAll('[data-motion]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.motion===id)));
         $('compare-new').setAttribute('aria-pressed',String($('enforce-rolling').checked));
         $('compare-old').setAttribute('aria-pressed',String(!$('enforce-rolling').checked));
+      if(!keepView){
       const bounds = new T.Box3();
       for (const frame of selected.frames) bounds.expandByPoint(new T.Vector3().fromArray(frame.position));
       const center = bounds.getCenter(new T.Vector3());
@@ -285,6 +295,7 @@ export function installWorkbench(context) {
       const span = Math.max(.9, bounds.getSize(new T.Vector3()).length() + .6);
       camera.position.set(center.x + span, span * .8, center.z + span * 1.25);
       controls.update();
+      }
       notice(selected.physicsReport||selected.referenceReport?selected.classification:selected.nativeAudit ? '已加载整段拟合与MuJoCo几何校验结果 · 主动平衡未验证' : '实时试算完成 · 未做完整碰撞检查',!!selected.physicsReport&&!selected.physicsReport.shortHorizonTrackingPassed);
       document.querySelector('.hint').textContent=selected.physicsReport?'实体：MuJoCo 实际状态回放 · 绿色：人体参考 · 可暂停 / 拖动进度':selected.referenceReport?'实体：整段拟合目标（非物理执行） · 绿色：人体参考':'绿色：源动作姿态 · 实体：机器人拟合 · 拖拽旋转 / 滚轮缩放';
       draw(0);
@@ -298,7 +309,10 @@ export function installWorkbench(context) {
   }
   $('nav-library').addEventListener('click', show);
   document.querySelectorAll('[data-motion]').forEach(button=>button.addEventListener('click',()=>{if(busy)return;if(button.dataset.engine)$('playback-engine').value=button.dataset.engine;compiled.delete(button.dataset.motion);show();choose(button.dataset.motion);}));
-  $('playback-engine').addEventListener('change',()=>{if(busy)return;show();compiled.clear();choose($('motion-list').value);});
+  $('playback-engine').addEventListener('change',()=>{if(busy)return;show();compiled.clear();choose($('motion-list').value,true);});
+  for(const mode of ['kinematic','physics'])$('variant-'+mode).addEventListener('click',()=>{
+    if(busy)return;$('playback-engine').value=mode;show();compiled.clear();choose($('motion-list').value,true);
+  });
   for(const [id,checked] of [['compare-new',true],['compare-old',false]])$(id).addEventListener('click',()=>{
     if(busy)return;show();$('enforce-rolling').checked=checked;compiled.clear();choose($('motion-list').value);
   });
@@ -404,14 +418,14 @@ export function installWorkbench(context) {
   const copy = cloneSkeleton(originalModel); copy.position.set(0, 0, 0);
   configureRobot(copy, baseProfile);
   show();
-  fetch('./assets/motions/catalog.json?v=20261207-physics3').then(response => {
+  fetch('./assets/motions/catalog.json?v=20261207-compare4').then(response => {
     if (!response.ok) throw new Error('动作目录加载失败。');
     return response.json();
   }).then(catalog => {
     entries = catalog; refreshOptions(); updateButtons();
     const requested=new URLSearchParams(location.search).get('motion');
     const requestedEngine=new URLSearchParams(location.search).get('engine');
-    if(['reference','physics'].includes(requestedEngine))$('playback-engine').value=requestedEngine;
+    if(['reference','physics','kinematic'].includes(requestedEngine))$('playback-engine').value=requestedEngine;
     if (entries.length) choose(entries.some(entry=>entry.id===requested)?requested:entries[0].id);
     else notice('可导入 BVH 或 ASF + AMC 试算。');
   }).catch(error => notice(error.message, true));

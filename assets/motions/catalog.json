@@ -74,7 +74,9 @@
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
     "referenceUrl": "./assets/motions/complex/crouch-reference.json",
-    "physicsUrl": "./assets/motions/complex/crouch-physics.json"
+    "physicsUrl": "./assets/motions/complex/crouch-physics.json",
+    "kinematicUrl": "./assets/motions/kinematic-compare/crouch.json",
+    "sampleFps": 120
   },
   {
     "id": "complex-single",
@@ -87,7 +89,9 @@
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
     "referenceUrl": "./assets/motions/complex/single-reference.json",
-    "physicsUrl": "./assets/motions/complex/single-physics.json"
+    "physicsUrl": "./assets/motions/complex/single-physics.json",
+    "kinematicUrl": "./assets/motions/kinematic-compare/single.json",
+    "sampleFps": 120
   },
   {
     "id": "complex-jump",
@@ -100,6 +104,8 @@
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
     "referenceUrl": "./assets/motions/complex/jump-reference.json",
-    "physicsUrl": "./assets/motions/complex/jump-physics.json"
+    "physicsUrl": "./assets/motions/complex/jump-physics.json",
+    "kinematicUrl": "./assets/motions/kinematic-compare/jump.json",
+    "sampleFps": 120
   }
 ]

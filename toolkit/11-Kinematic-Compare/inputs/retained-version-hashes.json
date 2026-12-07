@@ -1,0 +1,10 @@
+{
+  "crouch-physics.json": "c781728cb41c954f20aea87db1f8955bb82127ff0d0fb745928c3eb7923455e4",
+  "crouch-reference.json": "f38c25350d6e8b0caa83cb937d02eb8384bfe71b35b1f2888c79c332087615d1",
+  "jump-physics.json": "26b3f06130e947788aeccd1d91c67239dcb87fff3397194ca7a1bf4fc128d6f0",
+  "jump-reference.json": "9a9da9e43c839b166ef324c42dc89a4f4aceb715f021ae5ba47238cc7cf88a54",
+  "physics-summary.json": "da9a2f40fc29887bc8dfd1afe117ff3909b46781adcc5192caaee10a16b3da55",
+  "single-physics.json": "d9ab3b266b21fee7ea1dc773bfe89d207fc79becb98a88c131f1ccd054a6dbaa",
+  "single-reference.json": "a67db8fe1dcf2f11f8c7e9122fcafd8d1c2607b6c77a1c177cb91f6cb8b828d1",
+  "source-manifest.json": "1a72a80994448ed53609cb1207f4fe18bb06cb00170fbe16134bdc970d81d4a8"
+}

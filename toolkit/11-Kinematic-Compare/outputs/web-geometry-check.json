@@ -1,0 +1,17 @@
+[
+  {
+    "id": "complex-crouch",
+    "physics": "kinematic",
+    "maxWheelCenterDifferenceM": 4.549497008996311e-09
+  },
+  {
+    "id": "complex-single",
+    "physics": "kinematic",
+    "maxWheelCenterDifferenceM": 5.142894924219058e-09
+  },
+  {
+    "id": "complex-jump",
+    "physics": "kinematic",
+    "maxWheelCenterDifferenceM": 4.297516243039824e-09
+  }
+]
