@@ -2,10 +2,10 @@
 import * as T from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { clone as cloneSkeleton } from 'three/addons/utils/SkeletonUtils.js';
-import { decodeBVH, inferProfile, createAdapter, sliceMotion, findGlideSegments } from './retarget.js?v=20261207-results2';
+import { decodeBVH, inferProfile, createAdapter, sliceMotion, findGlideSegments } from './retarget.js?v=20261207-physics3';
 
-import { acclaimToBVH } from './asfamc.js?v=20261207-results2';
-import { loadCheckedTrajectory } from './trajectory.js?v=20261207-results2';
+import { acclaimToBVH } from './asfamc.js?v=20261207-physics3';
+import { loadCheckedTrajectory,loadExperimentalTrajectory } from './trajectory.js?v=20261207-physics3';
 
 const $ = id => document.getElementById(id);
 const sleepFrame = () => new Promise(resolve => {requestAnimationFrame(resolve);setTimeout(resolve,50);});
@@ -51,8 +51,12 @@ export function installWorkbench(context) {
     $('library-play').textContent = '播放';
   }
   function updateButtons() {
+    const entry=entries.find(e=>e.id===$('motion-list').value);
+    $('baseline-constraint-control').hidden=!!entry?.referenceUrl;
+    $('playback-engine').disabled=busy || !entry?.physicsUrl || profile!==baseProfile;
     document.querySelectorAll('[data-motion]').forEach(button=>{button.disabled=busy || !adapter || !entries.length;});
-    $('compare-new').disabled=$('compare-old').disabled=busy || !adapter || !entries.length;
+    $('compare-new').disabled=$('compare-old').disabled=busy || !adapter || !entries.length || !!entry?.referenceUrl;
+    $('enforce-rolling').disabled=!!entry?.referenceUrl || busy;
     $('library-play').disabled = !selected || busy;
     $('library-time').disabled = !selected || busy;
     $('export-motion').disabled = !selected || busy;
@@ -123,6 +127,11 @@ export function installWorkbench(context) {
   }
   function sourceFrame(time) {
     const motion = selected.motion;
+    if(selected.sourceTimes){
+      const frames=selected.frames,index=Math.min(frames.length-2,Math.max(0,Math.floor(time*selected.fps)));
+      const a=frames[index],b=frames[index+1],u=T.MathUtils.clamp((time-a.time)/Math.max(1e-9,b.time-a.time),0,1);
+      time=T.MathUtils.lerp(a.sourceTime||0,b.sourceTime||0,u);
+    }
     const index = Math.min(motion.frames.length - 1, Math.max(0, Math.floor(time * motion.fps)));
     const frame = motion.frames[index];
     const next = motion.frames[Math.min(index + 1, motion.frames.length - 1)];
@@ -161,10 +170,11 @@ export function installWorkbench(context) {
     $('library-time').value = time;
     $('library-clock').textContent = time.toFixed(2) + ' / ' + selected.duration.toFixed(2) + ' s';
     const support = current.sourceContact || current.contact;
-    $('support-state').textContent = support[0] && support[1] ? '推断双支撑'
+    $('support-state').textContent = selected.physicsReport ? (current.contact[0]&&current.contact[1]?'物理接触：双轮':current.contact[0]?'物理接触：左轮':current.contact[1]?'物理接触：右轮':'物理接触：无轮接触') : support[0] && support[1] ? '推断双支撑'
       : support[0] ? '推断左腿支撑' : support[1] ? '推断右腿支撑' : '源数据腾空 · 机器人保持接地';
     $('library-joints').textContent = current.angles.map((angles,side) => (side ? '右' : '左') + '腿：髋转向 ' + T.MathUtils.radToDeg(current.steering?.[side] || 0).toFixed(0) + '° / 髋屈伸 ' + T.MathUtils.radToDeg(angles.at(-2)).toFixed(0) + '° / 膝屈伸 ' + T.MathUtils.radToDeg(angles.at(-1)).toFixed(0) + '°').join('；');
-    $('pose-error').textContent = (current.error * 1000).toFixed(1) + ' mm';
+    $('pose-error-label').textContent=selected.physicsReport?'关节跟踪误差':'接地任务残差';
+    $('pose-error').textContent = selected.physicsReport?T.MathUtils.radToDeg(current.error).toFixed(2)+'°':(current.error * 1000).toFixed(1) + ' mm';
     render();
   }
   function tick(now) {
@@ -187,6 +197,18 @@ export function installWorkbench(context) {
   }
   function displayAnalysis(result) {
     const metrics = result.metrics, percent = count => Math.round(100 * count / metrics.frames);
+    if(result.physicsReport){
+      const p=result.physicsReport;
+      $('analysis').textContent=result.classification+'。实际模拟 '+p.durationSimulated.toFixed(2)+' / '+p.durationRequested.toFixed(2)+' s；机身最大倾斜 '+T.MathUtils.radToDeg(p.maxTiltRad).toFixed(1)+'°。';
+      $('analysis-detail').textContent='MuJoCo 离线物理仿真回放，网页不再求解物理。只施加关节力矩，机身不固定、不逐帧搬动；平均关节跟踪误差 '+T.MathUtils.radToDeg(p.meanJointTrackingRmseRad).toFixed(2)+'°，电机力矩饱和占比 '+(p.torqueSaturationFraction*100).toFixed(1)+'%。连续双轮离地 '+(p.longestFlightSeconds||0).toFixed(3)+' s，最大双轮离地间隙 '+((p.maxBothWheelClearanceM||0)*1000).toFixed(1)+' mm。短时测试通过也不代表实机平衡；质量、力矩、摩擦均为演示假设。';
+      return;
+    }
+    if(result.referenceReport){
+      const p=result.referenceReport;
+      $('analysis').textContent='复杂动作拟合目标 · 尚未代表稳定物理执行。'+(p.geometryPassed?'采样几何筛查通过。':'仍有接触偏差，请切换物理测试查看执行差异。');
+      $('analysis-detail').textContent='按人体轮滑动作的支撑时序和膝屈伸提取任务，再求解机器人关节与重心转移。最小地面间距 '+(p.minFloorGapM*1000).toFixed(2)+' mm。当前机械限位仍为重建假设；单腿滑行与跳跃需要反馈控制，不能以此动画作为平衡证据。';
+      return;
+    }
     if(result.nativeAudit){
       const data=result.nativeAudit,a=data.after,c=data.playbackCheck||a;
       $('analysis').textContent='当前重建模型检查：地面穿透 '+c.groundPenetrationFrames+' 帧；部件相互穿透 '+c.collisionFrames+' 帧；接地偏差最大 '+(c.supportGapMaxM*1000).toFixed(2)+' mm。';
@@ -223,6 +245,7 @@ export function installWorkbench(context) {
     return motion;
   }
   async function compileEntry(entry,motion){
+    if(profile===baseProfile && entry.referenceUrl)return loadExperimentalTrajectory(entry,motion,adapter,$('playback-engine').value==='physics');
     if(profile===baseProfile && entry.id.startsWith('hdm05-') && $('enforce-rolling').checked){
       return loadCheckedTrajectory(entry,motion,adapter);
     }
@@ -235,6 +258,7 @@ export function installWorkbench(context) {
     if (busy || !adapter) return;
     const entry = entries.find(value => value.id === id);
     if (!entry) return;
+      if(!entry.physicsUrl)$('playback-engine').value='reference';
     stop(); busy = true; updateButtons();
     const ticket = ++generation;
     try {
@@ -261,7 +285,8 @@ export function installWorkbench(context) {
       const span = Math.max(.9, bounds.getSize(new T.Vector3()).length() + .6);
       camera.position.set(center.x + span, span * .8, center.z + span * 1.25);
       controls.update();
-      notice(selected.nativeAudit ? '已加载整段拟合与MuJoCo几何校验结果 · 主动平衡未验证' : '实时试算完成 · 未做完整碰撞检查');
+      notice(selected.physicsReport||selected.referenceReport?selected.classification:selected.nativeAudit ? '已加载整段拟合与MuJoCo几何校验结果 · 主动平衡未验证' : '实时试算完成 · 未做完整碰撞检查',!!selected.physicsReport&&!selected.physicsReport.shortHorizonTrackingPassed);
+      document.querySelector('.hint').textContent=selected.physicsReport?'实体：MuJoCo 实际状态回放 · 绿色：人体参考 · 可暂停 / 拖动进度':selected.referenceReport?'实体：整段拟合目标（非物理执行） · 绿色：人体参考':'绿色：源动作姿态 · 实体：机器人拟合 · 拖拽旋转 / 滚轮缩放';
       draw(0);
       play();
     } catch (error) {
@@ -272,7 +297,8 @@ export function installWorkbench(context) {
     }
   }
   $('nav-library').addEventListener('click', show);
-  document.querySelectorAll('[data-motion]').forEach(button=>button.addEventListener('click',()=>{if(busy)return;show();choose(button.dataset.motion);}));
+  document.querySelectorAll('[data-motion]').forEach(button=>button.addEventListener('click',()=>{if(busy)return;if(button.dataset.engine)$('playback-engine').value=button.dataset.engine;compiled.delete(button.dataset.motion);show();choose(button.dataset.motion);}));
+  $('playback-engine').addEventListener('change',()=>{if(busy)return;show();compiled.clear();choose($('motion-list').value);});
   for(const [id,checked] of [['compare-new',true],['compare-old',false]])$(id).addEventListener('click',()=>{
     if(busy)return;show();$('enforce-rolling').checked=checked;compiled.clear();choose($('motion-list').value);
   });
@@ -367,7 +393,7 @@ export function installWorkbench(context) {
   $('export-motion').addEventListener('click', () => {
     if (!selected) return;
     download('retargeted-motion.json', {
-      schema: 'robot-motion-preview/1', robot: profile, source: selected.motion.source,
+      schema: 'robot-motion-preview/1', robot: profile, source: selected.motion.source,physicsReport:selected.physicsReport,referenceReport:selected.referenceReport,
       sourceUrl: selected.motion.sourceUrl, name: selected.motion.name, duration: selected.duration,
         fps: selected.fps || selected.motion.fps, sourcePlaybackFps: selected.motion.fps, joints: selected.joints, metrics: selected.metrics,
       method: selected.method, steeringJoints: selected.steeringJoints, license: selected.motion.license, licenseUrl: selected.motion.licenseUrl, sourceWindow: selected.motion.slice, validation: selected.validation || 'kinematic-only', curve:selected.curve, jointOrder:selected.jointOrder, audit:selected.nativeAudit?.playbackCheck, frames: selected.frames,
@@ -378,12 +404,14 @@ export function installWorkbench(context) {
   const copy = cloneSkeleton(originalModel); copy.position.set(0, 0, 0);
   configureRobot(copy, baseProfile);
   show();
-  fetch('./assets/motions/catalog.json?v=20261207-results2').then(response => {
+  fetch('./assets/motions/catalog.json?v=20261207-physics3').then(response => {
     if (!response.ok) throw new Error('动作目录加载失败。');
     return response.json();
   }).then(catalog => {
     entries = catalog; refreshOptions(); updateButtons();
     const requested=new URLSearchParams(location.search).get('motion');
+    const requestedEngine=new URLSearchParams(location.search).get('engine');
+    if(['reference','physics'].includes(requestedEngine))$('playback-engine').value=requestedEngine;
     if (entries.length) choose(entries.some(entry=>entry.id===requested)?requested:entries[0].id);
     else notice('可导入 BVH 或 ASF + AMC 试算。');
   }).catch(error => notice(error.message, true));

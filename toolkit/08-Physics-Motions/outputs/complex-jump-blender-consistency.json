@@ -1,0 +1,7 @@
+{
+  "motion": "complex-jump",
+  "maxWheelCenterDifferenceM": 7.174849214492106e-08,
+  "samples": 42,
+  "sameJointTrajectory": true,
+  "interpolation": "C2 spline represented by exact cubic Bezier spans; wheel-spin channels sampled"
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "id": "hdm05-02",
+    "maxWheelCenterDifferenceM": 3.904018989001232e-9,
+    "continuousCurve": true
+  },
+  {
+    "id": "hdm05-04",
+    "maxWheelCenterDifferenceM": 4.347748707100383e-9,
+    "continuousCurve": true
+  },
+  {
+    "id": "hdm05-07",
+    "maxWheelCenterDifferenceM": 5.142881180727736e-9,
+    "continuousCurve": true
+  },
+  {
+    "id": "hdm05-01",
+    "maxWheelCenterDifferenceM": 4.244825489937e-9,
+    "continuousCurve": true
+  }
+]

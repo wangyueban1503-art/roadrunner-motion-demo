@@ -1,0 +1,811 @@
+{
+  "version": "0.2",
+  "files": [
+    {
+      "path": "02-Blender/Roadrunner-IROS.blend",
+      "bytes": 1661331,
+      "sha256": "be6e411b5c66bf00a1e58fbce2388fe47304866d19a0dfbd3d0c680cf69b729a"
+    },
+    {
+      "path": "03-MuJoCo/meshes/00_00.stl",
+      "bytes": 62484,
+      "sha256": "767a693fc6359f714c1e3fd13923d02978a3c5546a17ec80ab9e484c707e1aad"
+    },
+    {
+      "path": "03-MuJoCo/meshes/00_01.stl",
+      "bytes": 11884,
+      "sha256": "be065016eb4f98acf3142739e7b8e44171a40360c7160d026a76d8f88a2f1125"
+    },
+    {
+      "path": "03-MuJoCo/meshes/00_02.stl",
+      "bytes": 11884,
+      "sha256": "6418837e227e565e650e053a989002213340b7943802280be7440ba4da15d55c"
+    },
+    {
+      "path": "03-MuJoCo/meshes/00_03.stl",
+      "bytes": 11884,
+      "sha256": "b83fdfddb78b763d73f9ecbacf3687fe8f20b777ff9a487e6ada50f26a4ad603"
+    },
+    {
+      "path": "03-MuJoCo/meshes/00_04.stl",
+      "bytes": 11884,
+      "sha256": "aa931daec77c22fe8bcdccfaadbe885e373e19213c5bfcab4f8237fb10c1f189"
+    },
+    {
+      "path": "03-MuJoCo/meshes/00_05.stl",
+      "bytes": 11884,
+      "sha256": "832ca69a1f595ee56769fa1e5ac5cbf181f3274dbf46db3b0671fee9ecd9bd89"
+    },
+    {
+      "path": "03-MuJoCo/meshes/00_06.stl",
+      "bytes": 11884,
+      "sha256": "e5d7fde2a69dd66020afa2ec97b5d9e570d9a4d6a465ba29aee59c25d8918939"
+    },
+    {
+      "path": "03-MuJoCo/meshes/00_07.stl",
+      "bytes": 11884,
+      "sha256": "9f6a9259668433c9016716138157734fc0a08fa9da315c7c3594bc04e7eba04d"
+    },
+    {
+      "path": "03-MuJoCo/meshes/00_08.stl",
+      "bytes": 11884,
+      "sha256": "3fa3f1bf6c15caf10991e2d19aa6a6a8e681f31ff2ea7064e26c37bd80e39249"
+    },
+    {
+      "path": "03-MuJoCo/meshes/00_09.stl",
+      "bytes": 11884,
+      "sha256": "5739061ee51572f0fea2d6f35a6780b5d2ec211901ee9f77e6c886eebcfe5ff6"
+    },
+    {
+      "path": "03-MuJoCo/meshes/00_10.stl",
+      "bytes": 11884,
+      "sha256": "b8358dffa875d1d27ea0d144e1bdf6f5381bf475cc5374c4f471769b26fdf65c"
+    },
+    {
+      "path": "03-MuJoCo/meshes/00_11.stl",
+      "bytes": 11884,
+      "sha256": "bdccad2ec7f2eccebd66ee8f711045bcc876652a6ca7d6c130270b83b47b1d0d"
+    },
+    {
+      "path": "03-MuJoCo/meshes/00_12.stl",
+      "bytes": 11884,
+      "sha256": "68353dd97d8a0a79cb3890d44d496426b078bb2a03cdd37dac2bcc8dac445712"
+    },
+    {
+      "path": "03-MuJoCo/meshes/00_13.stl",
+      "bytes": 684,
+      "sha256": "8ffe1e3d21a721b220d9bbfbd187c238d5554e425d7e788e665d7c1a848cd4e2"
+    },
+    {
+      "path": "03-MuJoCo/meshes/01_00.stl",
+      "bytes": 11484,
+      "sha256": "2c0ef565e174cba228446221b6497b23bee1eb540fc7bf3c80e82058d2f84725"
+    },
+    {
+      "path": "03-MuJoCo/meshes/01_01.stl",
+      "bytes": 140484,
+      "sha256": "546e3773b01e682f1b86027de68515bc722d15f792ad64ba59ec639a9295af7f"
+    },
+    {
+      "path": "03-MuJoCo/meshes/02_00.stl",
+      "bytes": 6684,
+      "sha256": "26c44e4218d31dcd02cf425f1ed9db1058a53c9f01828a72ae6a292ca1d7e3b3"
+    },
+    {
+      "path": "03-MuJoCo/meshes/02_01.stl",
+      "bytes": 684,
+      "sha256": "398d15f66f57cfc319b33c90d5df0a18ae788895f32478629ceb726cc73f556f"
+    },
+    {
+      "path": "03-MuJoCo/meshes/02_02.stl",
+      "bytes": 11684,
+      "sha256": "3ce0b1a5ffef0bcc16208749cacf602128cb997956297759ad97ff4a9bfd6121"
+    },
+    {
+      "path": "03-MuJoCo/meshes/02_03.stl",
+      "bytes": 11484,
+      "sha256": "37135265c577a6faacbfc9fd296303cc4ad7cba03fd9d5cb561ecb1d000a623f"
+    },
+    {
+      "path": "03-MuJoCo/meshes/03_00.stl",
+      "bytes": 5484,
+      "sha256": "35e7343e425a916f6b1487c7184b540aa5d7848b64b243cd49d4176b9bba22d7"
+    },
+    {
+      "path": "03-MuJoCo/meshes/03_01.stl",
+      "bytes": 11684,
+      "sha256": "e17728ce01a502ca7317c59dfe383e2fd6543b4976510fd2a1ddddad71a36a56"
+    },
+    {
+      "path": "03-MuJoCo/meshes/03_02.stl",
+      "bytes": 11684,
+      "sha256": "d16f84499216bfba1e51bb23d6656bc3ef564ed39218a28d453ebad251709b61"
+    },
+    {
+      "path": "03-MuJoCo/meshes/04_00.stl",
+      "bytes": 46084,
+      "sha256": "01265a867d87f684ab5a9813074fed2fb8ef1985f3692f23c2574ed918019b30"
+    },
+    {
+      "path": "03-MuJoCo/meshes/04_01.stl",
+      "bytes": 48684,
+      "sha256": "429a53229ae59104bd53b30ef1f41b6cfc5829ee0b25e5bbd196bbc9af6c227f"
+    },
+    {
+      "path": "03-MuJoCo/meshes/04_02.stl",
+      "bytes": 11884,
+      "sha256": "5d75df04fe5f2360bcbb61e736f65dd71d97cae670c5b5bd21c73f533e0dd91e"
+    },
+    {
+      "path": "03-MuJoCo/meshes/05_00.stl",
+      "bytes": 11484,
+      "sha256": "df30b3e8871c713bda5ab170cab132371f2811beb9b119cc5ecb60aa7ff613d9"
+    },
+    {
+      "path": "03-MuJoCo/meshes/05_01.stl",
+      "bytes": 140484,
+      "sha256": "fc46955b90a0ac87207ba14e3dd3f62d8a04e3fb6176714de1f3e6a4cd7cebf3"
+    },
+    {
+      "path": "03-MuJoCo/meshes/06_00.stl",
+      "bytes": 6684,
+      "sha256": "4d3719d8a1bfa40cf9d5e1a3d3532df9290f55b810a81b840041d76bd60d1ae0"
+    },
+    {
+      "path": "03-MuJoCo/meshes/06_01.stl",
+      "bytes": 684,
+      "sha256": "e9a99c882c2027aefbc59a62e34287614b5760ece8e21c09e248bb1e96727e6c"
+    },
+    {
+      "path": "03-MuJoCo/meshes/06_02.stl",
+      "bytes": 11684,
+      "sha256": "4f9bdd0d1cb9c833444ed4529a2ed8c9a6511e959e7076509e4948d5ee2a2bbc"
+    },
+    {
+      "path": "03-MuJoCo/meshes/06_03.stl",
+      "bytes": 11484,
+      "sha256": "30cceba64e2e9d397936732e92857fc9dfa019de6527e1a54ba8f61283e9537d"
+    },
+    {
+      "path": "03-MuJoCo/meshes/07_00.stl",
+      "bytes": 5484,
+      "sha256": "3a2b0c7d0ef6881a2bc8bc722c248a98323a27933513e7b8a962b0c6624b0b35"
+    },
+    {
+      "path": "03-MuJoCo/meshes/07_01.stl",
+      "bytes": 11684,
+      "sha256": "a9c7ca1e861917b46ee2a11dde5c4b2e277feae04297d2053c37d0561e5f94c1"
+    },
+    {
+      "path": "03-MuJoCo/meshes/07_02.stl",
+      "bytes": 11684,
+      "sha256": "530dcb4d64d9891865519c478925119a74fab55a82b33854f386aa5cd51068b4"
+    },
+    {
+      "path": "03-MuJoCo/meshes/08_00.stl",
+      "bytes": 46084,
+      "sha256": "f2a466ab3434bba2cd7492ae28e54038e0abab05e449a25d36020a9fd2e5a0c2"
+    },
+    {
+      "path": "03-MuJoCo/meshes/08_01.stl",
+      "bytes": 48684,
+      "sha256": "b23c0b297684a2938251934471ade77e7154ffd11126004263bfccfb50fe9e7d"
+    },
+    {
+      "path": "03-MuJoCo/meshes/08_02.stl",
+      "bytes": 11884,
+      "sha256": "5c007a240b31753d0c0ff6a8299c0f3bceb4d5399eb829c8f4accde64b80304c"
+    },
+    {
+      "path": "03-MuJoCo/Roadrunner-Ground.xml",
+      "bytes": 13353,
+      "sha256": "e0bd0df158f7151a98a71137ec5323bd9c5c4c5c299dc697656b90aaa39558c6"
+    },
+    {
+      "path": "03-MuJoCo/Roadrunner.xml",
+      "bytes": 12242,
+      "sha256": "3c7aa03ab6dcae2992ecd5b7fdaa75f8d86cdf25d906196d070269d1f5261412"
+    },
+    {
+      "path": "04-Web-Demo/dist/asfamc.js",
+      "bytes": 5159,
+      "sha256": "dee259773e425c8dc9f333bd313a0f25508423d953fac199db6411280ba78d2b"
+    },
+    {
+      "path": "04-Web-Demo/dist/assets/motions/complex/crouch-physics.json",
+      "bytes": 355490,
+      "sha256": "c781728cb41c954f20aea87db1f8955bb82127ff0d0fb745928c3eb7923455e4"
+    },
+    {
+      "path": "04-Web-Demo/dist/assets/motions/complex/crouch-reference.json",
+      "bytes": 310506,
+      "sha256": "f38c25350d6e8b0caa83cb937d02eb8384bfe71b35b1f2888c79c332087615d1"
+    },
+    {
+      "path": "04-Web-Demo/dist/assets/motions/complex/HDM_dg_07-01_06_120.amc",
+      "bytes": 199813,
+      "sha256": "cf97413478d90d1ec9b9d4925573b1eda72dfce524f17d49de0d49f1662830cc"
+    },
+    {
+      "path": "04-Web-Demo/dist/assets/motions/complex/HDM_dg_07-01_06_120.bvh",
+      "bytes": 244430,
+      "sha256": "90ca6d752569807c73ceb4bc296757bbc7d547b3d2f0d967c9c76ccb5fbf140f"
+    },
+    {
+      "path": "04-Web-Demo/dist/assets/motions/complex/jump-physics.json",
+      "bytes": 120883,
+      "sha256": "26b3f06130e947788aeccd1d91c67239dcb87fff3397194ca7a1bf4fc128d6f0"
+    },
+    {
+      "path": "04-Web-Demo/dist/assets/motions/complex/jump-reference.json",
+      "bytes": 233161,
+      "sha256": "9a9da9e43c839b166ef324c42dc89a4f4aceb715f021ae5ba47238cc7cf88a54"
+    },
+    {
+      "path": "04-Web-Demo/dist/assets/motions/complex/physics-summary.json",
+      "bytes": 8966,
+      "sha256": "da9a2f40fc29887bc8dfd1afe117ff3909b46781adcc5192caaee10a16b3da55"
+    },
+    {
+      "path": "04-Web-Demo/dist/assets/motions/complex/single-physics.json",
+      "bytes": 95133,
+      "sha256": "d9ab3b266b21fee7ea1dc773bfe89d207fc79becb98a88c131f1ccd054a6dbaa"
+    },
+    {
+      "path": "04-Web-Demo/dist/assets/motions/complex/single-reference.json",
+      "bytes": 298383,
+      "sha256": "a67db8fe1dcf2f11f8c7e9122fcafd8d1c2607b6c77a1c177cb91f6cb8b828d1"
+    },
+    {
+      "path": "04-Web-Demo/dist/assets/motions/complex/source-manifest.json",
+      "bytes": 450,
+      "sha256": "1a72a80994448ed53609cb1207f4fe18bb06cb00170fbe16134bdc970d81d4a8"
+    },
+    {
+      "path": "04-Web-Demo/dist/assets/motions/hdm05/asfamc-independent-audit.json",
+      "bytes": 2075,
+      "sha256": "60ee434c044a411fa368aa546fe37e736aa9dedf599607b10c90eb2e7f432d4a"
+    },
+    {
+      "path": "04-Web-Demo/dist/assets/motions/hdm05/hdm-rolling-trials.json",
+      "bytes": 9227,
+      "sha256": "114f02361cb86ea79ac44e95025a956c77fcc41f636f7b7b635abf1b137ed2ee"
+    },
+    {
+      "path": "04-Web-Demo/dist/assets/motions/hdm05/HDM_dg.asf",
+      "bytes": 7271,
+      "sha256": "7acea1f4a83389e8de10f67e04a9d506b1f2fcc93a5627036838ec5afa85c1ea"
+    },
+    {
+      "path": "04-Web-Demo/dist/assets/motions/hdm05/HDM_dg_07-01_01_120.amc",
+      "bytes": 2732385,
+      "sha256": "784d33883cfa7716c61723fbf5583fb1e7e28ad1dca27f32428454fbe1bff4c9"
+    },
+    {
+      "path": "04-Web-Demo/dist/assets/motions/hdm05/HDM_dg_07-01_01_120.bvh",
+      "bytes": 3269091,
+      "sha256": "1ae781f36e71dacea9905b7a9ffd123c2b0159b890e8e47e45b72b91abdef088"
+    },
+    {
+      "path": "04-Web-Demo/dist/assets/motions/hdm05/HDM_dg_07-01_01_120.c3d",
+      "bytes": 2368576,
+      "sha256": "715d950c2e706cf0207c44c2e574134113bf4d86937bece782d8f4cf8181dc92"
+    },
+    {
+      "path": "04-Web-Demo/dist/assets/motions/hdm05/HDM_dg_07-01_02_120.amc",
+      "bytes": 203816,
+      "sha256": "06a86923bddc2d2f836023cc328632109153ae4c8f97e974f58773b2f87beb98"
+    },
+    {
+      "path": "04-Web-Demo/dist/assets/motions/hdm05/HDM_dg_07-01_02_120.bvh",
+      "bytes": 227750,
+      "sha256": "6848d61471f378b3e5601ce92af39fcfd16a5555cb01c4cc3b982a35371ee0c0"
+    },
+    {
+      "path": "04-Web-Demo/dist/assets/motions/hdm05/HDM_dg_07-01_04_120.amc",
+      "bytes": 185582,
+      "sha256": "2e633499e08159a5c6c117cb8bf3c7b315623ec767c70843699481314aab9018"
+    },
+    {
+      "path": "04-Web-Demo/dist/assets/motions/hdm05/HDM_dg_07-01_04_120.bvh",
+      "bytes": 227515,
+      "sha256": "c06f99c76cd33fcd3bddb13c8b8e866f78aec5ac161d04d98392819ce0b50b22"
+    },
+    {
+      "path": "04-Web-Demo/dist/assets/motions/hdm05/HDM_dg_07-01_07_120.amc",
+      "bytes": 214142,
+      "sha256": "857d19697d83c0a2a0c1c4b9445071f21014e6e008a992dd76e625bd79d4d5af"
+    },
+    {
+      "path": "04-Web-Demo/dist/assets/motions/hdm05/HDM_dg_07-01_07_120.bvh",
+      "bytes": 259220,
+      "sha256": "1ea458a9536b1e7655859af4358569f364ccd225d3bc5823e780f4a4dbb614f4"
+    },
+    {
+      "path": "04-Web-Demo/dist/assets/motions/hdm05/LICENSE-AND-ATTRIBUTION.txt",
+      "bytes": 1046,
+      "sha256": "1e00a8a271d255cf2d3a8482c42153746393c4403dcd7102d9c1e3be33b04d0a"
+    },
+    {
+      "path": "04-Web-Demo/dist/assets/motions/hdm05/source-manifest.json",
+      "bytes": 5975,
+      "sha256": "93993c02161d007f82d40f8c04d234eba9bff25eb080ba7233ef340d98221dd3"
+    },
+    {
+      "path": "04-Web-Demo/dist/assets/motions/processed/hdm05-01.json",
+      "bytes": 367201,
+      "sha256": "3d2f56c226df356d5ecbf8e3ea4621d3bf7afe810170f52d29387bb371b95a39"
+    },
+    {
+      "path": "04-Web-Demo/dist/assets/motions/processed/hdm05-02.json",
+      "bytes": 285368,
+      "sha256": "1ab5926d03159ff22ea80b9a345fa881828215c7dcc16977fe997d4cbc782654"
+    },
+    {
+      "path": "04-Web-Demo/dist/assets/motions/processed/hdm05-04.json",
+      "bytes": 242420,
+      "sha256": "f4e501069f7cc1e4b37c2e8df1112a046daf7dc6406fa852bd8fab3e6b08eb87"
+    },
+    {
+      "path": "04-Web-Demo/dist/assets/motions/processed/hdm05-07.json",
+      "bytes": 280667,
+      "sha256": "3b5ae4e8cd88838ab165917ae38ed41a32273e4b67617d23c1bbb28504637d57"
+    },
+    {
+      "path": "04-Web-Demo/dist/assets/motions/processed/validation-summary.json",
+      "bytes": 3273,
+      "sha256": "b3f3bea06d43dd955247adb7f4caa65d777f20a1efaea72487236112918ad6c1"
+    },
+    {
+      "path": "04-Web-Demo/dist/assets/Roadrunner-IROS.glb",
+      "bytes": 474476,
+      "sha256": "b102cf488c65d793e47f158dd4c7f23b46aec2d28405929722fca61e24ef7d36"
+    },
+    {
+      "path": "04-Web-Demo/dist/index.html",
+      "bytes": 9344,
+      "sha256": "a4687c129c6aaf5eea21c28d087d172d5c20b3329a37466736377e32bb3eb1f7"
+    },
+    {
+      "path": "04-Web-Demo/dist/motion.js",
+      "bytes": 9414,
+      "sha256": "ae35fd8f74ff797c33fbe21ae1c11e545758c9892c9fc2708fc752d47ecf0bba"
+    },
+    {
+      "path": "04-Web-Demo/dist/retarget.js",
+      "bytes": 35396,
+      "sha256": "e52f05006e504ce7375e3fac759f24c21c4919872e6a12da0bb493733b3ef403"
+    },
+    {
+      "path": "04-Web-Demo/dist/studio.css",
+      "bytes": 5731,
+      "sha256": "adf9033a062a816128808bb0159a6bea20a548c5842dcbe660fd720443e0aedf"
+    },
+    {
+      "path": "04-Web-Demo/dist/studio.js",
+      "bytes": 9760,
+      "sha256": "1483c558941b765f1f8631f238d611ae434d7f3f8faaf6a180eccaae36222291"
+    },
+    {
+      "path": "04-Web-Demo/dist/trajectory.js",
+      "bytes": 4946,
+      "sha256": "d8b1bd056e81f5f7a3b2a7b3fa85e71f8aa16e71973d86105956c2cb1209da7f"
+    },
+    {
+      "path": "04-Web-Demo/dist/vendor/addons/controls/OrbitControls.js",
+      "bytes": 38703,
+      "sha256": "b97879c748170baadeb3fb84cea1ffdf4674e283dc06042f34e2acb95a76042c"
+    },
+    {
+      "path": "04-Web-Demo/dist/vendor/addons/loaders/BVHLoader.js",
+      "bytes": 10649,
+      "sha256": "597e148c7afb516db8522ac0d0cb05f775c13aaf665623fa25b17abbcd55e3ba"
+    },
+    {
+      "path": "04-Web-Demo/dist/vendor/addons/loaders/GLTFLoader.js",
+      "bytes": 114649,
+      "sha256": "caba6c51cfd8c7d5313bd7705a54b76bc0a7199d9822ecc497c5311eaffe8e5e"
+    },
+    {
+      "path": "04-Web-Demo/dist/vendor/addons/utils/BufferGeometryUtils.js",
+      "bytes": 35538,
+      "sha256": "cbcfe1864abedcc0122cb893373918fe14469491717a34ca6efcc38551805765"
+    },
+    {
+      "path": "04-Web-Demo/dist/vendor/addons/utils/SkeletonUtils.js",
+      "bytes": 11062,
+      "sha256": "0761b1e003917b215d25dd81439d854b36034b5a57ce84c2cfe3b02428d7b253"
+    },
+    {
+      "path": "04-Web-Demo/dist/vendor/LICENSE",
+      "bytes": 1081,
+      "sha256": "bfe119ea4fd413f5f7ca3fcd63adb0c4a073ed39daa2fe7d3e6b769e21272601"
+    },
+    {
+      "path": "04-Web-Demo/dist/vendor/three.core.min.js",
+      "bytes": 380374,
+      "sha256": "79f2b4f58d3e99a9948a4d3b7f6d5c2daf705bdefe9fb82ebec715623966551c"
+    },
+    {
+      "path": "04-Web-Demo/dist/vendor/three.module.min.js",
+      "bytes": 338836,
+      "sha256": "06552c54e4071fbc7305117aafe6765d92c5d2a2a83507d4f05b9bf4f3d4d463"
+    },
+    {
+      "path": "04-Web-Demo/dist/workbench.js",
+      "bytes": 25893,
+      "sha256": "c572a2fc426908619dd194eb7ece29d0cf639ed37f41d612481f220ff168e6e3"
+    },
+    {
+      "path": "07-Retarget-Pipeline/inputs/hdm05-01.json",
+      "bytes": 221706,
+      "sha256": "73711393a0bc436a42d06eded9540e0c159d70bb19099d2c4abeaf50f7f69920"
+    },
+    {
+      "path": "07-Retarget-Pipeline/inputs/hdm05-02.json",
+      "bytes": 174040,
+      "sha256": "eb5e9cc40efa9642f6ad8fcc55b3b4c87724c9c62f4709ee248842346d1b6328"
+    },
+    {
+      "path": "07-Retarget-Pipeline/inputs/hdm05-04.json",
+      "bytes": 146202,
+      "sha256": "13db26b3379ca16b59cb759f851dfa5e2959a6ac8ce140690d1adcda5a623e07"
+    },
+    {
+      "path": "07-Retarget-Pipeline/inputs/hdm05-07.json",
+      "bytes": 166142,
+      "sha256": "17e274767b8214d4cc2b618e277d6f7772391f57d0b454109da01a0522503dad"
+    },
+    {
+      "path": "07-Retarget-Pipeline/model/Roadrunner-Shared.xml",
+      "bytes": 72857,
+      "sha256": "25308bbdeb8c2b2d847f2047f2f8e31ce0373e1126d5c8fc580e0225cc9254a8"
+    },
+    {
+      "path": "07-Retarget-Pipeline/model/robot-profile.json",
+      "bytes": 3817,
+      "sha256": "ea1fe0c7b800f4d946e145d0be7fbd68239d41e0f0b384878f9245a425bab3ca"
+    },
+    {
+      "path": "07-Retarget-Pipeline/outputs/complex-web-mujoco-consistency.json",
+      "bytes": 674,
+      "sha256": "8df21e01ebd4854b0b56a1c95af7738ef958f7c8435b802e7f43606faa12b0bc"
+    },
+    {
+      "path": "07-Retarget-Pipeline/outputs/deployment-check.json",
+      "bytes": 532,
+      "sha256": "53576dd8eae5b43a2d3a6412cf6a63683d6a4d2aa7db56d55f3a1547d71ff8bd"
+    },
+    {
+      "path": "07-Retarget-Pipeline/outputs/hdm05-01-blender-consistency.json",
+      "bytes": 231,
+      "sha256": "1a23d22e7b771f29e1993dad80ab9c03a804d0e31eb1e9f4d716b7f3b954445d"
+    },
+    {
+      "path": "07-Retarget-Pipeline/outputs/hdm05-01-parameters.npz",
+      "bytes": 127304,
+      "sha256": "a0d4fc9783c170183cb2c34c4e7958cf3a8aef1afcac593d31fd2230935e49db"
+    },
+    {
+      "path": "07-Retarget-Pipeline/outputs/hdm05-01.json",
+      "bytes": 367201,
+      "sha256": "3d2f56c226df356d5ecbf8e3ea4621d3bf7afe810170f52d29387bb371b95a39"
+    },
+    {
+      "path": "07-Retarget-Pipeline/outputs/hdm05-02-blender-consistency.json",
+      "bytes": 230,
+      "sha256": "ab14a3edb7907f2dcc4c07980497f9bdb7f27575be183734f3098514303a25aa"
+    },
+    {
+      "path": "07-Retarget-Pipeline/outputs/hdm05-02-parameters.npz",
+      "bytes": 98148,
+      "sha256": "64d25b2c260af7b3b9656cdd25e8258cbb188cfa8c2d892c11bc95145160ee32"
+    },
+    {
+      "path": "07-Retarget-Pipeline/outputs/hdm05-02.json",
+      "bytes": 285368,
+      "sha256": "1ab5926d03159ff22ea80b9a345fa881828215c7dcc16977fe997d4cbc782654"
+    },
+    {
+      "path": "07-Retarget-Pipeline/outputs/hdm05-04-blender-consistency.json",
+      "bytes": 231,
+      "sha256": "a08529565b8174113b0460b2788c77bff7fbd896f2cc8fbadf6b75a73aa8f358"
+    },
+    {
+      "path": "07-Retarget-Pipeline/outputs/hdm05-04-parameters.npz",
+      "bytes": 83176,
+      "sha256": "081b8b47ad4773a52f74190ba801dc137f4a1dd9f28e85746846237179375f80"
+    },
+    {
+      "path": "07-Retarget-Pipeline/outputs/hdm05-04.json",
+      "bytes": 242420,
+      "sha256": "f4e501069f7cc1e4b37c2e8df1112a046daf7dc6406fa852bd8fab3e6b08eb87"
+    },
+    {
+      "path": "07-Retarget-Pipeline/outputs/hdm05-07-blender-consistency.json",
+      "bytes": 231,
+      "sha256": "16ceb5327f6916afe0fe53ba0ada4bc6e9f07ca47e2249758590edc159111e18"
+    },
+    {
+      "path": "07-Retarget-Pipeline/outputs/hdm05-07-parameters.npz",
+      "bytes": 97360,
+      "sha256": "7d0f22974805d83bf7f58f26b1163390c26545b4ec3b8145311491c0359bcad2"
+    },
+    {
+      "path": "07-Retarget-Pipeline/outputs/hdm05-07-physics-rollout.json",
+      "bytes": 459,
+      "sha256": "99dd99c76ca9419196c56f425e958ecd6a78ddcb0468b9cb6a00ca18981da85c"
+    },
+    {
+      "path": "07-Retarget-Pipeline/outputs/hdm05-07.json",
+      "bytes": 280667,
+      "sha256": "3b5ae4e8cd88838ab165917ae38ed41a32273e4b67617d23c1bbb28504637d57"
+    },
+    {
+      "path": "07-Retarget-Pipeline/outputs/results-deployment-check.json",
+      "bytes": 497,
+      "sha256": "299df893093a25ea49045c0b34cbb8097541c4c5095e5985d35d853f8933cfa7"
+    },
+    {
+      "path": "07-Retarget-Pipeline/outputs/validation-summary.json",
+      "bytes": 3273,
+      "sha256": "b3f3bea06d43dd955247adb7f4caa65d777f20a1efaea72487236112918ad6c1"
+    },
+    {
+      "path": "07-Retarget-Pipeline/outputs/web-mujoco-consistency.json",
+      "bytes": 455,
+      "sha256": "852839ed1310f7365944d126aa4b933b3fa90f2ca5a9c15f565724072d3bf4bc"
+    },
+    {
+      "path": "07-Retarget-Pipeline/scripts/build_model.py",
+      "bytes": 4332,
+      "sha256": "9506368bfc7392a4023ee2d0877e0d8a7fae0d86abb83361b95179e9ffbedbc2"
+    },
+    {
+      "path": "07-Retarget-Pipeline/scripts/extract-motion.mjs",
+      "bytes": 4311,
+      "sha256": "6f6c15c2d6dcc3d5140209c4cf08638f900f1e79e0ed34d74c9482c7d05149ef"
+    },
+    {
+      "path": "07-Retarget-Pipeline/scripts/optimize_motion.py",
+      "bytes": 12539,
+      "sha256": "cd550844e9a335732841a336cff040e35f2a38490a0b8a2db82522f0c98942bd"
+    },
+    {
+      "path": "07-Retarget-Pipeline/scripts/replay_motion.py",
+      "bytes": 3145,
+      "sha256": "b1123511e6cff6d4b6e54a0d73476ac47bce16aeb546c47dbfbf12a6643555d8"
+    },
+    {
+      "path": "07-Retarget-Pipeline/scripts/update_blender.py",
+      "bytes": 7420,
+      "sha256": "6cd53b80c71f650112105c5adca92a9ea4f4c8bb00d6d8ad383bc17cc76b14e1"
+    },
+    {
+      "path": "07-Retarget-Pipeline/scripts/validate_pipeline.py",
+      "bytes": 3321,
+      "sha256": "a078c0aef9860970480dd93fe04901b4d40b98e12f9c20087d2cf3555ab1c186"
+    },
+    {
+      "path": "07-Retarget-Pipeline/scripts/verify_web.mjs",
+      "bytes": 4507,
+      "sha256": "06dbb604090079f05341085542a1f670f3f709e2381e8a9461fa6566180511d9"
+    },
+    {
+      "path": "08-Physics-Motions/build_references.py",
+      "bytes": 9804,
+      "sha256": "a9f352aff05786113c8a6ef31521606a5b5a4e84724d1e6e7985cc5ecf7548ea"
+    },
+    {
+      "path": "08-Physics-Motions/export_web.py",
+      "bytes": 4278,
+      "sha256": "4f87c80e3d7b63e023c3f9c84feffafb0fc2f91c25e4001fa725ee45945a96c2"
+    },
+    {
+      "path": "08-Physics-Motions/extract-complex.mjs",
+      "bytes": 1809,
+      "sha256": "5c81e203c101783150eea9c36a2ead4808a2f65825b9bacb9d2f15c782afc648"
+    },
+    {
+      "path": "08-Physics-Motions/fit_complex.py",
+      "bytes": 7461,
+      "sha256": "52446a1c6acb4a6750d93945ab074a339ba1c9c428f963a2c16b9425655c44a6"
+    },
+    {
+      "path": "08-Physics-Motions/lqr.py",
+      "bytes": 2364,
+      "sha256": "2e3f8cb4f5a9747f2d623cb458e8c2e6817643b778a4877ff8572442e34a90dd"
+    },
+    {
+      "path": "08-Physics-Motions/outputs/complex-crouch-blender-consistency.json",
+      "bytes": 241,
+      "sha256": "72f726faf5712689f7a0026ebdf894f54969a65d911c65c2429a1180f1fb7bb4"
+    },
+    {
+      "path": "08-Physics-Motions/outputs/complex-jump-blender-consistency.json",
+      "bytes": 239,
+      "sha256": "856ababefc523c89b23369f2c206890ff803cf287516197141b3b6754fb2e40b"
+    },
+    {
+      "path": "08-Physics-Motions/outputs/complex-single-blender-consistency.json",
+      "bytes": 241,
+      "sha256": "12d283d9a718dae56567b235540e88517d459aff3fb649d967ddb6d7ccd1cd1c"
+    },
+    {
+      "path": "08-Physics-Motions/outputs/crouch-lqr-trial.json",
+      "bytes": 493904,
+      "sha256": "30baa5e0b8caac92af75dba461b4b8ea046d51eb5c047782e01090fe1fa2f89f"
+    },
+    {
+      "path": "08-Physics-Motions/outputs/crouch-parameters.npz",
+      "bytes": 96178,
+      "sha256": "dac1d7e8caf92022cec8ef16c499610a94dc8990502eb910ed3c9e15c40150d7"
+    },
+    {
+      "path": "08-Physics-Motions/outputs/crouch-physics.json",
+      "bytes": 493904,
+      "sha256": "30baa5e0b8caac92af75dba461b4b8ea046d51eb5c047782e01090fe1fa2f89f"
+    },
+    {
+      "path": "08-Physics-Motions/outputs/crouch-reference.json",
+      "bytes": 494597,
+      "sha256": "ae48e470604828a761fed9a42d755c73424f49f0d4f48504312623cbe936e01c"
+    },
+    {
+      "path": "08-Physics-Motions/outputs/crouch-source-task-seed.json",
+      "bytes": 170041,
+      "sha256": "4cf2f4cc28e6ac3f6c6e473c512888dcc0f3e719ded4be0c31a5a15141099970"
+    },
+    {
+      "path": "08-Physics-Motions/outputs/jump-lqr-trial.json",
+      "bytes": 155276,
+      "sha256": "91b9489cd5c06cbcefbe46419bd0dbadad46b94892a20dd25abf16d4d12ad118"
+    },
+    {
+      "path": "08-Physics-Motions/outputs/jump-parameters.npz",
+      "bytes": 72538,
+      "sha256": "034c40cacd7ba4ca64a1626f1a6085e2d70aba9ad4e0ed3def9ac7f60abbfc38"
+    },
+    {
+      "path": "08-Physics-Motions/outputs/jump-physics.json",
+      "bytes": 155276,
+      "sha256": "91b9489cd5c06cbcefbe46419bd0dbadad46b94892a20dd25abf16d4d12ad118"
+    },
+    {
+      "path": "08-Physics-Motions/outputs/jump-reference.json",
+      "bytes": 368217,
+      "sha256": "a3b3a8a07d24192bf9c858f0302fcb056da56db104d621208ae6f6a6e7f61215"
+    },
+    {
+      "path": "08-Physics-Motions/outputs/jump-source-task-seed.json",
+      "bytes": 101749,
+      "sha256": "e285812cc7000a039383b2307dcdca46a8ad97254c1cb0cb618e9cba667b811c"
+    },
+    {
+      "path": "08-Physics-Motions/outputs/Roadrunner-complex-crouch-checked.blend",
+      "bytes": 1735973,
+      "sha256": "2988f384660ef8ead4b2da837da9b81d4f709208357af7763fc3c7f8622b2e0b"
+    },
+    {
+      "path": "08-Physics-Motions/outputs/Roadrunner-complex-jump-checked.blend",
+      "bytes": 1721283,
+      "sha256": "ca6f56b4ceb2246cc2692167bb1bf593ded9ceaae347c3b8e31c219d4839a538"
+    },
+    {
+      "path": "08-Physics-Motions/outputs/Roadrunner-complex-single-checked.blend",
+      "bytes": 1735973,
+      "sha256": "9ba93db0de9660cc838caaf946ad0942c85a9d2a04047c0e1c2123278e7faa36"
+    },
+    {
+      "path": "08-Physics-Motions/outputs/single-lqr-trial.json",
+      "bytes": 185690,
+      "sha256": "b5a09aeffd4600feca3ee363427fa79285d41ee506f5267e77a9b8dc4dadbb54"
+    },
+    {
+      "path": "08-Physics-Motions/outputs/single-parameters.npz",
+      "bytes": 96178,
+      "sha256": "3e63b35e13704a03d1d68def1df1cb46d856b65492154969333a06e9a08ea050"
+    },
+    {
+      "path": "08-Physics-Motions/outputs/single-physics.json",
+      "bytes": 92867,
+      "sha256": "2dee27220c891671db85b1721438048808a5912b9acef962ab76dcfb1cc330a2"
+    },
+    {
+      "path": "08-Physics-Motions/outputs/single-qp-trial.json",
+      "bytes": 92867,
+      "sha256": "2dee27220c891671db85b1721438048808a5912b9acef962ab76dcfb1cc330a2"
+    },
+    {
+      "path": "08-Physics-Motions/outputs/single-reference.json",
+      "bytes": 479521,
+      "sha256": "4157cb565f66f47643025eadccd6f3474acca01eaa08b6003f9dafd4cf92d3d6"
+    },
+    {
+      "path": "08-Physics-Motions/outputs/single-source-task-seed.json",
+      "bytes": 165747,
+      "sha256": "fa39ac29f4517e1ea943fc6d91e899d8559a64816929cf9b57c2a2c5f27bc155"
+    },
+    {
+      "path": "08-Physics-Motions/prepare_unity.py",
+      "bytes": 2220,
+      "sha256": "250593d46ac49e5ac634888ee675dfc08c7da92dbb18661b1f5478e0e01ada02"
+    },
+    {
+      "path": "08-Physics-Motions/Roadrunner-Physics.xml",
+      "bytes": 73054,
+      "sha256": "b8584c3bc98a44760b5164a9a34b07de529e9a0eaa5af2d1f9e7c23187168dcd"
+    },
+    {
+      "path": "08-Physics-Motions/simulate.py",
+      "bytes": 16188,
+      "sha256": "a680d67773548f979d038bb55223fb10e5836add759a81e62ad778e32dbf1bf1"
+    },
+    {
+      "path": "08-Physics-Motions/sources/HDM_dg_07-01_06_120.amc",
+      "bytes": 199813,
+      "sha256": "cf97413478d90d1ec9b9d4925573b1eda72dfce524f17d49de0d49f1662830cc"
+    },
+    {
+      "path": "08-Physics-Motions/sources/HDM_dg_07-01_06_120.bvh",
+      "bytes": 244430,
+      "sha256": "90ca6d752569807c73ceb4bc296757bbc7d547b3d2f0d967c9c76ccb5fbf140f"
+    },
+    {
+      "path": "08-Physics-Motions/sources/jump-features.json",
+      "bytes": 196043,
+      "sha256": "78520c4b32b0a616f88cb7603ad6aac16d531f8a3a0df43aa57b1371ff71db9b"
+    },
+    {
+      "path": "08-Physics-Motions/sources/skating-features.json",
+      "bytes": 2575507,
+      "sha256": "1e232a53a20d9213c59bc0ddf8ffcef785186410ab1c899e5f7c15f256bf763a"
+    },
+    {
+      "path": "08-Physics-Motions/sources/source-manifest.json",
+      "bytes": 450,
+      "sha256": "1a72a80994448ed53609cb1207f4fe18bb06cb00170fbe16134bdc970d81d4a8"
+    },
+    {
+      "path": "08-Physics-Motions/view_mujoco.py",
+      "bytes": 1344,
+      "sha256": "b3925ea6f9a59dcace2ebc6cf780c7b6ae7a2da5c88e44378eb49d96a1f7d76a"
+    },
+    {
+      "path": "build_toolkit.py",
+      "bytes": 4405,
+      "sha256": "fb0ba65ee2ab0cc8d92e1591ef274023aee85c9ddd4679247e802fa5c8b38fff"
+    },
+    {
+      "path": "README.md",
+      "bytes": 5967,
+      "sha256": "473f6395dce81eef418cbf251e561bde9c570dba1c70eaab46a3ad6065b07708"
+    },
+    {
+      "path": "requirements.txt",
+      "bytes": 58,
+      "sha256": "edb9ec2981833ff6931cc4929cccd5bd3053b2977dc7b1233ae361dc9a7a9387"
+    },
+    {
+      "path": "run.py",
+      "bytes": 853,
+      "sha256": "401d21ebbf49ab850844b95353e75199665e091fe57d0d02613ec8e6d12ea31f"
+    },
+    {
+      "path": "skill/wheeled-motion-retarget/agents/openai.yaml",
+      "bytes": 310,
+      "sha256": "c190ed819ef5cfda40fbb5b9539860857e62ea9ac1765d3b113e5d0da9f66403"
+    },
+    {
+      "path": "skill/wheeled-motion-retarget/references/robot-contract.md",
+      "bytes": 2524,
+      "sha256": "a1cfec3d884b45d2b10624078aff8b59c6a5945486f731a84efa796b67004695"
+    },
+    {
+      "path": "skill/wheeled-motion-retarget/SKILL.md",
+      "bytes": 4666,
+      "sha256": "eea8e9b2160196eb45fc787c5225f9b4b9d35b6af6d1ef1654af2065dcbdd995"
+    }
+  ],
+  "excluded": "Unity scenes deferred; no application installers, venv, credentials, caches or logs included"
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "path": "index.html",
+    "http": 200,
+    "sameContent": true
+  },
+  {
+    "path": "studio.js",
+    "http": 200,
+    "sameContent": true
+  },
+  {
+    "path": "workbench.js",
+    "http": 200,
+    "sameContent": true
+  },
+  {
+    "path": "retarget.js",
+    "http": 200,
+    "sameContent": true
+  },
+  {
+    "path": "trajectory.js",
+    "http": 200,
+    "sameContent": true
+  },
+  {
+    "path": "assets/motions/processed/validation-summary.json",
+    "http": 200,
+    "sameContent": true
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "id": "complex-crouch",
+    "physics": false,
+    "maxWheelCenterDifferenceM": 5.9166007758549315e-9
+  },
+  {
+    "id": "complex-crouch",
+    "physics": true,
+    "maxWheelCenterDifferenceM": 5.916633174652791e-9
+  },
+  {
+    "id": "complex-single",
+    "physics": false,
+    "maxWheelCenterDifferenceM": 6.938747345903097e-9
+  },
+  {
+    "id": "complex-single",
+    "physics": true,
+    "maxWheelCenterDifferenceM": 8.239655125694133e-9
+  },
+  {
+    "id": "complex-jump",
+    "physics": false,
+    "maxWheelCenterDifferenceM": 5.840449033074077e-9
+  },
+  {
+    "id": "complex-jump",
+    "physics": true,
+    "maxWheelCenterDifferenceM": 5.684739634752172e-9
+  }
+]

@@ -62,5 +62,44 @@
       23.5,
       26.5
     ]
+  },
+  {
+    "id": "complex-crouch",
+    "name": "蹲起 · 小幅屈伸",
+    "description": "来自 HDM05 轮滑动作特征的机构适配；可比较拟合目标与力矩仿真",
+    "url": "./assets/motions/complex/HDM_dg_07-01_06_120.bvh",
+    "format": "bvh",
+    "source": "HDM05 / Müller et al. (2007)",
+    "sourceUrl": "https://resources.mpi-inf.mpg.de/HDM05/others/index.html",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "referenceUrl": "./assets/motions/complex/crouch-reference.json",
+    "physicsUrl": "./assets/motions/complex/crouch-physics.json"
+  },
+  {
+    "id": "complex-single",
+    "name": "单腿滑行 · 支撑转移",
+    "description": "来自 HDM05 轮滑动作特征的机构适配；可比较拟合目标与力矩仿真",
+    "url": "./assets/motions/hdm05/HDM_dg_07-01_01_120.bvh",
+    "format": "bvh",
+    "source": "HDM05 / Müller et al. (2007)",
+    "sourceUrl": "https://resources.mpi-inf.mpg.de/HDM05/others/index.html",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "referenceUrl": "./assets/motions/complex/single-reference.json",
+    "physicsUrl": "./assets/motions/complex/single-physics.json"
+  },
+  {
+    "id": "complex-jump",
+    "name": "跳跃 · 起跳与落地",
+    "description": "来自 HDM05 轮滑动作特征的机构适配；可比较拟合目标与力矩仿真",
+    "url": "./assets/motions/complex/HDM_dg_07-01_06_120.bvh",
+    "format": "bvh",
+    "source": "HDM05 / Müller et al. (2007)",
+    "sourceUrl": "https://resources.mpi-inf.mpg.de/HDM05/others/index.html",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "referenceUrl": "./assets/motions/complex/jump-reference.json",
+    "physicsUrl": "./assets/motions/complex/jump-physics.json"
   }
 ]

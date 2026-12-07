@@ -2,3 +2,7 @@ assets/motions/hdm05/*.asf -text
 assets/motions/hdm05/*.amc -text
 assets/motions/hdm05/*.bvh -text
 assets/motions/hdm05/*.c3d -text
+assets/motions/complex/*.amc -text
+assets/motions/complex/*.bvh -text
+toolkit/** -text
+releases/*.zip binary

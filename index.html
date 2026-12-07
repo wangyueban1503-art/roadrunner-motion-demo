@@ -1,19 +1,20 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Roadrunner · Robot Motion Studio</title><link rel="stylesheet" href="studio.css?v=20261207-results2">
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Roadrunner · Robot Motion Studio</title><link rel="stylesheet" href="studio.css?v=20261207-physics3">
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script></head>
 <body><main>
 <header><div><div class="eyebrow">MOTION RETARGETING</div><h1>Robot Motion Studio</h1><p>从人体动捕到机器人动作 · 导入、适配、对照预览</p></div><div class="badge"><i></i><span id="status" role="status">加载模型中</span></div></header>
 <nav class="view-tabs" aria-label="工作区"><button id="nav-library" aria-pressed="true">动作库与自动适配</button><button id="nav-drive" aria-pressed="false">地面移动</button></nav>
-<section class="release-strip" aria-label="本轮更新与快速预览"><div><strong>12.07 · 连续动作拟合更新</strong><span>四段动作已接入 · 接触与碰撞筛查 · 主动平衡未验证</span></div><a href="updates.html">查看本轮成果与下载 ↗</a></section>
+<section class="release-strip" aria-label="动作适配与物理测试"><div><strong>轮滑动捕 → 机器人动作 → MuJoCo 力矩仿真</strong><span>原有四段拟合保留 · 新增蹲起、单腿与跳跃实验 · 实机能力未验证</span></div><a href="https://github.com/wangyueban1503-art/roadrunner-motion-demo/tree/main/toolkit" target="_blank" rel="noopener">可复用 skill 与文件包 ↗</a></section>
 <div class="quick-motions" aria-label="快速播放动作"><span>直接看动作</span><button data-motion="hdm05-07" disabled>转向</button><button data-motion="hdm05-02" disabled>直滑</button><button data-motion="hdm05-04" disabled>倒滑</button><button data-motion="hdm05-01" disabled>转圈</button><span class="compare-label">对照</span><button id="compare-new" aria-pressed="true" disabled>新版拟合</button><button id="compare-old" aria-pressed="false" disabled>旧版试算</button></div>
+<div class="quick-motions" aria-label="复杂动作实验"><span>复杂动作</span><button data-motion="complex-crouch" data-engine="physics" disabled>蹲起 · 物理回放</button><button data-motion="complex-single" data-engine="reference" disabled>单腿 · 拟合目标</button><button data-motion="complex-jump" data-engine="reference" disabled>跳跃 · 拟合目标</button><label class="engine-picker">查看<select id="playback-engine"><option value="reference">拟合目标</option><option value="physics">物理测试回放（含未通过）</option></select></label></div>
 <div class="layout">
 <section class="viewer" aria-label="机器人三维预览"><div class="vhead"><strong>01 · 场景预览</strong><button id="view">重置视角</button></div><div id="scene" aria-label="点击地面设定目标，拖拽旋转视角"></div><div class="hint">绿色：人体动捕 · 实体：机器人适配 · 拖拽旋转 / 滚轮缩放</div><div id="failure" hidden></div></section>
 <aside>
 <section id="workbench" class="panel">
 <h2>轮滑动作 · 拟合与校验</h2>
-<p class="note">四个 HDM05 单排轮滑片段已整段拟合，并在 MuJoCo 中检查接地、限位和部件碰撞。播放连续曲线；当前是运动学预览，主动平衡未验证。</p>
+<p class="note">原四段轮滑已整段拟合并检查接地与碰撞。新增复杂动作可比较“拟合目标”和“MuJoCo 物理测试回放”；执行结果见下方检查。厂商参数与实机能力尚未验证。</p>
 <details><summary>数据来源与使用说明</summary>
 <p>HDM05 / Müller et al. (2007)，官方动作清单标注 inline skating；120 Hz ASF/AMC 转为 BVH，提取支撑意图、轮滑方向与腿部任务，再按机器人结构整段优化。转圈取 23.5–26.5 秒。机器人播放连续三次曲线，碰撞复查为 120 Hz。</p>
-<p><a href="./updates.html">本轮成果、对照与下载</a> · <a href="./assets/motions/processed/validation-summary.json" target="_blank">原始检查数据</a></p>
+<p><a href="https://github.com/wangyueban1503-art/roadrunner-motion-demo/tree/main/toolkit" target="_blank" rel="noopener">方法、skill 与复用文件</a> · <a href="./assets/motions/processed/validation-summary.json" target="_blank">原有四段检查数据</a> · <a href="./assets/motions/complex/physics-summary.json" target="_blank">复杂动作物理报告</a></p>
 <p><a href="https://resources.mpi-inf.mpg.de/HDM05/others/index.html" target="_blank" rel="noopener">官方动作清单</a> · <a href="./assets/motions/hdm05/source-manifest.json" target="_blank">原始文件与校验记录</a> · <a href="./assets/motions/hdm05/LICENSE-AND-ATTRIBUTION.txt" target="_blank">数据许可 CC BY-SA 3.0</a></p>
 <p>另已尝试 OptiTrack U 池轮滑中的近似平地片段。它未作为内置主参考，可下载厂商原件后导入，系统会筛出候选片段。</p>
 <p><a href="https://www.youtube.com/watch?v=HhJ89ZxyVz8" target="_blank" rel="noopener">OptiTrack 官方说明</a> · <a href="https://s3.amazonaws.com/optitrack-static/media/sample-data/siggraph-2013-sample-data.zip" target="_blank" rel="noopener">轮滑样本 ZIP</a></p>
@@ -30,11 +31,11 @@
 <div class="button-pair"><button id="restore-robot">恢复 Roadrunner</button><button id="export-profile">下载关节配置</button></div>
 </details>
 <p id="robot-info"></p>
-<p><label><input id="enforce-rolling" type="checkbox" checked> 使用整段拟合与碰撞校验结果</label></p>
+<p id="baseline-constraint-control"><label><input id="enforce-rolling" type="checkbox" checked> 使用整段拟合与碰撞校验结果</label></p>
 <div class="playback"><button id="library-play" disabled>播放</button><label class="field">速度<select id="speed"><option value=".5">0.5×</option><option selected value="1">1×</option><option value="1.5">1.5×</option></select></label><label><input id="show-source" type="checkbox" checked>人体对照</label></div>
 <label class="sr" for="library-time">动作库播放进度</label><input id="library-time" type="range" min="0" max="1" step=".001" value="0" disabled>
 <output id="library-clock">0.00 / 0.00 s</output>
-<dl><div><dt>源数据支撑意图</dt><dd id="support-state">—</dd></div><div><dt>机器人任务残差</dt><dd id="pose-error">—</dd></div></dl>
+<dl><div><dt>支撑 / 接触状态</dt><dd id="support-state">—</dd></div><div><dt id="pose-error-label">接地任务残差</dt><dd id="pose-error">—</dd></div></dl>
 <p id="library-joints" class="note">—</p>
 <h3>结构适配筛查</h3><p id="analysis"></p><p id="analysis-detail" class="note"></p>
 <pre id="batch-results"></pre>
@@ -52,4 +53,4 @@
 <p class="note">横滑采用髋部旋转轴的演示近似，双轮贴地。可拖动时间轴观察转髋过程。</p></section>
 </aside></div>
 <footer><button id="play" disabled>播放</button><label class="sr" for="time">播放进度</label><input type="range" id="time" min="0" max="1" step="0.001" value="0" disabled><output id="clock">0.00 / 0.00 s</output><span class="timeline">04 / TIMELINE</span></footer>
-</main><script type="module" src="studio.js?v=20261207-results2"></script></body></html>
+</main><script type="module" src="studio.js?v=20261207-physics3"></script></body></html>

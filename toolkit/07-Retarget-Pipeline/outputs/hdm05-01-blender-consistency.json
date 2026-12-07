@@ -1,0 +1,7 @@
+{
+  "motion": "hdm05-01",
+  "maxWheelCenterDifferenceM": 2.9050099424841853e-07,
+  "samples": 40,
+  "sameJointTrajectory": true,
+  "interpolation": "C2 spline represented by exact cubic Bezier spans; wheels sampled at 60Hz"
+}

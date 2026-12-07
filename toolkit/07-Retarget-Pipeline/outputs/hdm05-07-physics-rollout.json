@@ -1,0 +1,12 @@
+{
+  "mode": "unassisted-PD-open-loop-dynamic-rollout",
+  "motion": "hdm05-07",
+  "externalBaseActuators": false,
+  "maxTrackingRmse": 0.8440726905041002,
+  "maxBaseTiltRadians": 0.3767178152428187,
+  "minBaseOriginHeightM": -0.04068537157326352,
+  "maxContacts": 4,
+  "finite": true,
+  "balanceValidated": false,
+  "note": "This is an open-loop tracking diagnostic using assumed masses/actuator gains; it is not a trained stabilizing controller."
+}

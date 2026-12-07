@@ -1,0 +1,56 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Roadrunner · Robot Motion Studio</title><link rel="stylesheet" href="studio.css?v=20261207-physics3">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script></head>
+<body><main>
+<header><div><div class="eyebrow">MOTION RETARGETING</div><h1>Robot Motion Studio</h1><p>从人体动捕到机器人动作 · 导入、适配、对照预览</p></div><div class="badge"><i></i><span id="status" role="status">加载模型中</span></div></header>
+<nav class="view-tabs" aria-label="工作区"><button id="nav-library" aria-pressed="true">动作库与自动适配</button><button id="nav-drive" aria-pressed="false">地面移动</button></nav>
+<section class="release-strip" aria-label="动作适配与物理测试"><div><strong>轮滑动捕 → 机器人动作 → MuJoCo 力矩仿真</strong><span>原有四段拟合保留 · 新增蹲起、单腿与跳跃实验 · 实机能力未验证</span></div><a href="https://github.com/wangyueban1503-art/roadrunner-motion-demo/tree/main/toolkit" target="_blank" rel="noopener">可复用 skill 与文件包 ↗</a></section>
+<div class="quick-motions" aria-label="快速播放动作"><span>直接看动作</span><button data-motion="hdm05-07" disabled>转向</button><button data-motion="hdm05-02" disabled>直滑</button><button data-motion="hdm05-04" disabled>倒滑</button><button data-motion="hdm05-01" disabled>转圈</button><span class="compare-label">对照</span><button id="compare-new" aria-pressed="true" disabled>新版拟合</button><button id="compare-old" aria-pressed="false" disabled>旧版试算</button></div>
+<div class="quick-motions" aria-label="复杂动作实验"><span>复杂动作</span><button data-motion="complex-crouch" data-engine="physics" disabled>蹲起 · 物理回放</button><button data-motion="complex-single" data-engine="reference" disabled>单腿 · 拟合目标</button><button data-motion="complex-jump" data-engine="reference" disabled>跳跃 · 拟合目标</button><label class="engine-picker">查看<select id="playback-engine"><option value="reference">拟合目标</option><option value="physics">物理测试回放（含未通过）</option></select></label></div>
+<div class="layout">
+<section class="viewer" aria-label="机器人三维预览"><div class="vhead"><strong>01 · 场景预览</strong><button id="view">重置视角</button></div><div id="scene" aria-label="点击地面设定目标，拖拽旋转视角"></div><div class="hint">绿色：人体动捕 · 实体：机器人适配 · 拖拽旋转 / 滚轮缩放</div><div id="failure" hidden></div></section>
+<aside>
+<section id="workbench" class="panel">
+<h2>轮滑动作 · 拟合与校验</h2>
+<p class="note">原四段轮滑已整段拟合并检查接地与碰撞。新增复杂动作可比较“拟合目标”和“MuJoCo 物理测试回放”；执行结果见下方检查。厂商参数与实机能力尚未验证。</p>
+<details><summary>数据来源与使用说明</summary>
+<p>HDM05 / Müller et al. (2007)，官方动作清单标注 inline skating；120 Hz ASF/AMC 转为 BVH，提取支撑意图、轮滑方向与腿部任务，再按机器人结构整段优化。转圈取 23.5–26.5 秒。机器人播放连续三次曲线，碰撞复查为 120 Hz。</p>
+<p><a href="https://github.com/wangyueban1503-art/roadrunner-motion-demo/tree/main/toolkit" target="_blank" rel="noopener">方法、skill 与复用文件</a> · <a href="./assets/motions/processed/validation-summary.json" target="_blank">原有四段检查数据</a> · <a href="./assets/motions/complex/physics-summary.json" target="_blank">复杂动作物理报告</a></p>
+<p><a href="https://resources.mpi-inf.mpg.de/HDM05/others/index.html" target="_blank" rel="noopener">官方动作清单</a> · <a href="./assets/motions/hdm05/source-manifest.json" target="_blank">原始文件与校验记录</a> · <a href="./assets/motions/hdm05/LICENSE-AND-ATTRIBUTION.txt" target="_blank">数据许可 CC BY-SA 3.0</a></p>
+<p>另已尝试 OptiTrack U 池轮滑中的近似平地片段。它未作为内置主参考，可下载厂商原件后导入，系统会筛出候选片段。</p>
+<p><a href="https://www.youtube.com/watch?v=HhJ89ZxyVz8" target="_blank" rel="noopener">OptiTrack 官方说明</a> · <a href="https://s3.amazonaws.com/optitrack-static/media/sample-data/siggraph-2013-sample-data.zip" target="_blank" rel="noopener">轮滑样本 ZIP</a></p>
+</details>
+<p id="library-status" role="status">加载机器人与动作目录中</p>
+<label class="field">动作<select id="motion-list" disabled></select></label>
+<div class="button-pair"><button id="load-motion">适配并播放</button><button id="batch">批量适配全部</button></div>
+<label class="field file-button">导入 BVH 或 ASF + AMC（可多选）<input id="motion-file" type="file" accept=".bvh,.asf,.amc" multiple></label>
+<label class="field">AMC 采样率（仅导入 AMC 时使用）<input id="source-fps" type="number" min="1" max="240" step="1" value="120"></label>
+<p id="source-name"></p><a id="source-link" href="https://www.youtube.com/watch?v=HhJ89ZxyVz8" target="_blank" rel="noopener">查看数据来源</a>
+<details><summary>导入其他机器人</summary>
+<p>选择有双腿关节层级的 GLB，可同时选择关节配置 JSON。导入后是实时试算；完整校验还需该模型的碰撞几何、轴向、限位及离线优化，不能沿用 Roadrunner 的检查结果。</p>
+<label class="field file-button">选择 GLB 与配置<input id="robot-file" type="file" accept=".glb,.json" multiple></label>
+<div class="button-pair"><button id="restore-robot">恢复 Roadrunner</button><button id="export-profile">下载关节配置</button></div>
+</details>
+<p id="robot-info"></p>
+<p id="baseline-constraint-control"><label><input id="enforce-rolling" type="checkbox" checked> 使用整段拟合与碰撞校验结果</label></p>
+<div class="playback"><button id="library-play" disabled>播放</button><label class="field">速度<select id="speed"><option value=".5">0.5×</option><option selected value="1">1×</option><option value="1.5">1.5×</option></select></label><label><input id="show-source" type="checkbox" checked>人体对照</label></div>
+<label class="sr" for="library-time">动作库播放进度</label><input id="library-time" type="range" min="0" max="1" step=".001" value="0" disabled>
+<output id="library-clock">0.00 / 0.00 s</output>
+<dl><div><dt>支撑 / 接触状态</dt><dd id="support-state">—</dd></div><div><dt id="pose-error-label">接地任务残差</dt><dd id="pose-error">—</dd></div></dl>
+<p id="library-joints" class="note">—</p>
+<h3>结构适配筛查</h3><p id="analysis"></p><p id="analysis-detail" class="note"></p>
+<pre id="batch-results"></pre>
+<button class="wide" id="export-motion" disabled>导出适配动作与检查结果</button>
+<p class="note">人体数据提供任务参考，机器人按自身轴系与限位重新求解。优化同时考虑接地、侧滑、碰撞、速度和加速度，再统一写入网页、Blender 和 MuJoCo。取消勾选可比较旧版实时试算。新导入动作尚不具备离线校验。厂商轴系与惯量未取得，当前配置为重建假设；单轮平衡和复杂花式动作仍需控制器。</p>
+</section>
+
+<section class="panel drive-panel"><div class="eyebrow">02 / ACTION</div><h2>移动到目标</h2><p>点击网格或输入坐标。选择横向滑行后，髋部先旋转，再侧身滑行。双髋分别转向，支持侧身沿弯道到达目标。</p>
+<label class="mode-label" for="mode">运动模式</label>
+<select id="mode"><option value="forward">常规轮腿移动</option><option value="lateral">髋部旋转 · 横向滑行</option></select>
+<form id="target"><div class="coords"><label>X · 米<input id="x" type="number" min="-3" max="3" step="0.01" value="0.45" required></label><label>Z · 米<input id="z" type="number" min="-3" max="3" step="0.01" value="0.65" required></label></div>
+<button class="primary" id="go" disabled>生成并播放</button></form><button class="wide" id="reset" disabled>复位到原点</button></section>
+<section class="panel drive-panel"><div class="eyebrow">03 / TELEMETRY</div><h2>运动反馈</h2>
+<dl><div><dt>当前位置</dt><dd id="pos">—</dd></div><div><dt>机身航向</dt><dd id="yaw">—</dd></div><div><dt>左 / 右轮累计转角</dt><dd id="wheels">—</dd></div><div><dt>左 / 右膝角</dt><dd id="knees">—</dd></div><div><dt>左 / 右髋部扭转</dt><dd id="hip-yaw">—</dd></div><div><dt>机身侧倾</dt><dd id="bank">—</dd></div><div><dt>地面状态</dt><dd id="contact">—</dd></div></dl>
+<p class="note">横滑采用髋部旋转轴的演示近似，双轮贴地。可拖动时间轴观察转髋过程。</p></section>
+</aside></div>
+<footer><button id="play" disabled>播放</button><label class="sr" for="time">播放进度</label><input type="range" id="time" min="0" max="1" step="0.001" value="0" disabled><output id="clock">0.00 / 0.00 s</output><span class="timeline">04 / TIMELINE</span></footer>
+</main><script type="module" src="studio.js?v=20261207-physics3"></script></body></html>

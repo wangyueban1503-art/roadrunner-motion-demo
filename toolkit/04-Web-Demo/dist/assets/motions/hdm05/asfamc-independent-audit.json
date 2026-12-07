@@ -1,0 +1,73 @@
+{
+  "pass": true,
+  "convention": "BVH node named after ASF bone is that bone proximal joint; compare it to ASF parent distal point, not same-named ASF distal point.",
+  "firstFrame": [
+    {
+      "bvhJoint": "lfemur",
+      "asfDistalPoint": "lhipjoint",
+      "expected": [
+        -2.076993989605453,
+        0.9462122881948039,
+        0.258251222310511
+      ],
+      "observed": [
+        -2.0769939660877026,
+        0.9462122369880225,
+        0.2582512113291741
+      ],
+      "errorMeters": 5.740913518667342e-08
+    },
+    {
+      "bvhJoint": "ltibia",
+      "asfDistalPoint": "lfemur",
+      "expected": [
+        -2.02423851283946,
+        0.6252949165349998,
+        0.45023646349103663
+      ],
+      "observed": [
+        -2.0242384866419862,
+        0.625294871730607,
+        0.4502364510544372
+      ],
+      "errorMeters": 5.3370499877596905e-08
+    },
+    {
+      "bvhJoint": "lfoot",
+      "asfDistalPoint": "ltibia",
+      "expected": [
+        -2.039644325368011,
+        0.19975339646407247,
+        0.3308280281468799
+      ],
+      "observed": [
+        -2.039644301503652,
+        0.19975336329724597,
+        0.33082800082881453
+      ],
+      "errorMeters": 4.9151019566039724e-08
+    },
+    {
+      "bvhJoint": "ltoes",
+      "asfDistalPoint": "lfoot",
+      "expected": [
+        -2.0254130402832065,
+        0.1061965119008434,
+        0.46799481706477863
+      ],
+      "observed": [
+        -2.0254130211367785,
+        0.10619646878146834,
+        0.4679947979605288
+      ],
+      "errorMeters": 5.0900280673721743e-08
+    }
+  ],
+  "maxErrorMeters": 5.740913518667342e-08,
+  "notes": [
+    "Source XYZ fixed-axis multiplication correctly represented with Three Euler ZYX and Z/Y/X BVH channels.",
+    "Units .0254/.45 applied consistently.",
+    "No-DOF hipjoint offsets preserved.",
+    "Importer currently does not validate :root axis and :units angle, so future other ASF formats must be rejected unless XYZ/deg. Current HDM_dg.asf has XYZ/deg and passes."
+  ]
+}

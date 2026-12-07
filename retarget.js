@@ -1,7 +1,7 @@
 
 import * as T from 'three';
 import { BVHLoader } from 'three/addons/loaders/BVHLoader.js';
-import { evaluateCurve } from './trajectory.js?v=20261207-results2';
+import { evaluateCurve } from './trajectory.js?v=20261207-physics3';
 
 const clamp = T.MathUtils.clamp;
 const radians = T.MathUtils.degToRad;

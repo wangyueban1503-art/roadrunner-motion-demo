@@ -1,0 +1,254 @@
+[
+  {
+    "id": "crouch",
+    "reference": {
+      "minFloorGapM": 0.0002974163278762834,
+      "minSelfClearanceM": 0.025,
+      "geometryPassed": true,
+      "source": "HDM_dg_07-01_06_120",
+      "fitHistory": [
+        {
+          "round": 0,
+          "minFloorGapM": 0.000297416097151032,
+          "maxSupportGapM": 0.00030110866396498154,
+          "samples": 481
+        }
+      ],
+      "method": "source-task decomposition -> robot-specific IK seed -> whole-clip C2 spline fit -> native geometry audit -> separate torque controller",
+      "note": "Experimental retargeting; sampled checks are not a continuous-time collision proof."
+    },
+    "physics": {
+      "engine": "MuJoCo 3.8.0",
+      "controller": "MuJoCo transition-FD local LQR, equilibrium updated at 5Hz, 500Hz torque feedback",
+      "source": "HDM_dg_07-01_06_120",
+      "motion": "crouch",
+      "durationRequested": 4.0,
+      "durationSimulated": 3.999999999999781,
+      "maxTiltRad": 0.007256588942633499,
+      "minTorsoComApproxHeightM": 0.25038833923195875,
+      "meanJointTrackingRmseRad": 0.006230637459694796,
+      "maxJointTrackingRmseRad": 0.03956957453106445,
+      "maxTorquesNm": [
+        0.011398220367058263,
+        0.569272088793583,
+        0.06124225075249156,
+        0.6273560456094815,
+        0.10636119693823623,
+        0.019263247449865174,
+        0.4790954562914426,
+        0.031660645203893695,
+        0.7003071556473881,
+        0.10458801585692742
+      ],
+      "torqueSaturationFraction": 0.0,
+      "qpFailures": 0,
+      "qpStatuses": {},
+      "nonWheelGroundContactSteps": 0,
+      "actualFlightSeconds": 0.0,
+      "minWheelCenterHeightM": 0.050160165459694706,
+      "maxWheelCenterHeightM": 0.05017431119426216,
+      "peakGroundNormalForceN": 20.74836953690115,
+      "shortHorizonTrackingPassed": true,
+      "balanceValidated": false,
+      "factoryParametersVerified": false,
+      "baseDrives": false,
+      "baseAngleLimits": false,
+      "externalWrenches": false,
+      "perStepPoseOverwrite": false,
+      "wallSeconds": 2.9840073585510254,
+      "assumptions": "2.44kg reconstructed demo inertials, 4Nm leg/1Nm wheel budgets, friction .8 QP/1.1 engine; not manufacturer ratings",
+      "gainUpdates": 18,
+      "gainFailures": 3,
+      "equilibriumAccelerationResidual": 6.692262364636527e-11,
+      "longestFlightSeconds": 0.0,
+      "maxBothWheelClearanceM": 0.0001660238104975731,
+      "singleSupportSeconds": 0.0,
+      "landedAfterFlight": false,
+      "maxMechanicalLimitExcessRad": 0,
+      "maxLegJointSpeedRadPerSec": 0.9931084342120287,
+      "maxWheelSpeedRadPerSec": 0.4638125892329742,
+      "minEngineContactDistanceM": 0,
+      "upwardAccelerationTaskMps2": 50,
+      "tireContact": {
+        "solref": [
+          0.006,
+          1
+        ],
+        "solimp": [
+          0.95,
+          0.99,
+          0.001
+        ],
+        "marginM": 0.0005
+      }
+    }
+  },
+  {
+    "id": "single",
+    "reference": {
+      "minFloorGapM": 2.33359398067734e-06,
+      "minSelfClearanceM": 0.025,
+      "geometryPassed": true,
+      "source": "HDM_dg_07-01_01_120",
+      "fitHistory": [
+        {
+          "round": 0,
+          "minFloorGapM": 5.611049298794024e-05,
+          "maxSupportGapM": 0.0008320512040403752,
+          "samples": 481
+        }
+      ],
+      "method": "source-task decomposition -> robot-specific IK seed -> whole-clip C2 spline fit -> native geometry audit -> separate torque controller",
+      "note": "Experimental retargeting; sampled checks are not a continuous-time collision proof."
+    },
+    "physics": {
+      "engine": "MuJoCo 3.8.0",
+      "controller": "floating-base whole-body inverse-dynamics QP; 125 Hz, 500 Hz engine",
+      "source": "HDM_dg_07-01_01_120",
+      "motion": "single",
+      "durationRequested": 4.0,
+      "durationSimulated": 1.0740000000000007,
+      "maxTiltRad": 0.3083238139103113,
+      "minTorsoComApproxHeightM": 0.10913132830589839,
+      "meanJointTrackingRmseRad": 0.09714132783646225,
+      "maxJointTrackingRmseRad": 0.44488175761152526,
+      "maxTorquesNm": [
+        0.25613408904467355,
+        0.5047685330196633,
+        0.3249582698300255,
+        0.20550481765625536,
+        0.1585880675567805,
+        0.14604175374617212,
+        0.542151491849374,
+        0.7824601635272157,
+        0.4629485665631459,
+        0.25091531469522305
+      ],
+      "torqueSaturationFraction": 0.0,
+      "qpFailures": 0,
+      "qpStatuses": {
+        "solved": 134,
+        "solved inaccurate": 1
+      },
+      "nonWheelGroundContactSteps": 0,
+      "actualFlightSeconds": 0.0,
+      "minWheelCenterHeightM": 0.05011017942731194,
+      "maxWheelCenterHeightM": 0.05131015354577851,
+      "peakGroundNormalForceN": 14.487691826333489,
+      "shortHorizonTrackingPassed": false,
+      "balanceValidated": false,
+      "factoryParametersVerified": false,
+      "baseDrives": false,
+      "baseAngleLimits": false,
+      "externalWrenches": false,
+      "perStepPoseOverwrite": false,
+      "wallSeconds": 1.259174108505249,
+      "assumptions": "2.44kg reconstructed demo inertials, 4Nm leg/1Nm wheel budgets, friction .8 QP/1.1 engine; not manufacturer ratings",
+      "longestFlightSeconds": 0.0,
+      "maxBothWheelClearanceM": 0.0005088915767310978,
+      "singleSupportSeconds": 0.0,
+      "landedAfterFlight": false,
+      "maxMechanicalLimitExcessRad": 0.06710105196900518,
+      "maxLegJointSpeedRadPerSec": 8.603932523749167,
+      "maxWheelSpeedRadPerSec": 5.849206906355438,
+      "minEngineContactDistanceM": -0.0002607750429249808,
+      "upwardAccelerationTaskMps2": 50,
+      "tireContact": {
+        "solref": [
+          0.006,
+          1
+        ],
+        "solimp": [
+          0.95,
+          0.99,
+          0.001
+        ],
+        "marginM": 0.0005
+      }
+    }
+  },
+  {
+    "id": "jump",
+    "reference": {
+      "minFloorGapM": 0.00029552573996597525,
+      "minSelfClearanceM": 0.025,
+      "geometryPassed": true,
+      "source": "HDM_dg_07-01_06_120",
+      "fitHistory": [
+        {
+          "round": 0,
+          "minFloorGapM": 0.0002887418395356514,
+          "maxSupportGapM": 0.0003380679165257555,
+          "samples": 361
+        }
+      ],
+      "method": "source-task decomposition -> robot-specific IK seed -> whole-clip C2 spline fit -> native geometry audit -> separate torque controller",
+      "note": "Experimental retargeting; sampled checks are not a continuous-time collision proof."
+    },
+    "physics": {
+      "engine": "MuJoCo 3.8.0",
+      "controller": "Phase control from mocap: local LQR stance, Jacobian normal-force takeoff, joint/reaction-wheel flight control, local LQR landing; 500Hz engine",
+      "source": "HDM_dg_07-01_06_120",
+      "motion": "jump",
+      "durationRequested": 3.0,
+      "durationSimulated": 1.376000000000001,
+      "maxTiltRad": 0.16668936072570678,
+      "minTorsoComApproxHeightM": 0.22183892730882687,
+      "meanJointTrackingRmseRad": 0.20206550595494652,
+      "maxJointTrackingRmseRad": 0.8522364757833528,
+      "maxTorquesNm": [
+        1.9269803091668654,
+        4.0,
+        4.0,
+        4.0,
+        1.0,
+        1.8899655723938695,
+        4.0,
+        4.0,
+        4.0,
+        1.0
+      ],
+      "torqueSaturationFraction": 0.24854651162790697,
+      "qpFailures": 0,
+      "qpStatuses": {},
+      "nonWheelGroundContactSteps": 0,
+      "actualFlightSeconds": 0.0,
+      "minWheelCenterHeightM": 0.04902419324684834,
+      "maxWheelCenterHeightM": 0.052570031810230414,
+      "peakGroundNormalForceN": 102.8247203141848,
+      "shortHorizonTrackingPassed": false,
+      "balanceValidated": false,
+      "factoryParametersVerified": false,
+      "baseDrives": false,
+      "baseAngleLimits": false,
+      "externalWrenches": false,
+      "perStepPoseOverwrite": false,
+      "wallSeconds": 0.9391839504241943,
+      "assumptions": "2.44kg reconstructed demo inertials, 4Nm leg/1Nm wheel budgets, friction .8 QP/1.1 engine; not manufacturer ratings",
+      "gainUpdates": 5,
+      "gainFailures": 1,
+      "equilibriumAccelerationResidual": 4.5278471243456605e-10,
+      "longestFlightSeconds": 0.0,
+      "maxBothWheelClearanceM": 0.0014760068122995837,
+      "singleSupportSeconds": 0.0,
+      "landedAfterFlight": false,
+      "maxMechanicalLimitExcessRad": 0.08232733635322853,
+      "maxLegJointSpeedRadPerSec": 18.472646408366245,
+      "maxWheelSpeedRadPerSec": 11.094101514716861,
+      "minEngineContactDistanceM": -0.0014860039909102979,
+      "upwardAccelerationTaskMps2": 50.0,
+      "tireContact": {
+        "solref": [
+          0.006,
+          1
+        ],
+        "solimp": [
+          0.95,
+          0.99,
+          0.001
+        ],
+        "marginM": 0.0005
+      }
+    }
+  }
+]

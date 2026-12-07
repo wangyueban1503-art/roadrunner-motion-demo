@@ -1,0 +1,10 @@
+HDM05 motion data and adapted motion data: CC BY-SA 3.0 Unported
+https://creativecommons.org/licenses/by-sa/3.0/
+Attribution: The data used in this project was obtained from HDM05.
+Meinard Müller, Tido Röder, Michael Clausen, Bernhard Eberhardt, Björn Krüger, Andreas Weber.
+Documentation Mocap Database HDM05. Technical Report CG-2007-2, Universität Bonn, 2007.
+Original: https://resources.mpi-inf.mpg.de/HDM05/index.html
+Original files recovered from Internet Archive snapshots of the exact official URLs; see source-manifest.json.
+Changes: ASF/AMC converted to BVH with C*R*C^-1 fixed-axis rotations, inch/0.45 converted to meters, resampled for the preview at 30fps. Circle preview extracts seconds 23.5–26.5. Robot-adapted trajectories change morphology, constrain joints, infer wheel direction from ankle velocity, and reconstruct the path.
+No endorsement by the original authors is implied.
+The license applies to the source data and adapted motion trajectories; software and other robot assets retain their own licenses.

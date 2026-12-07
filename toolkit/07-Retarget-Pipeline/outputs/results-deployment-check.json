@@ -1,0 +1,32 @@
+[
+  {
+    "path": "index.html",
+    "http": 200,
+    "sameContent": true
+  },
+  {
+    "path": "updates.html",
+    "http": 200,
+    "sameContent": true
+  },
+  {
+    "path": "updates.js",
+    "http": 200,
+    "sameContent": true
+  },
+  {
+    "path": "updates.css",
+    "http": 200,
+    "sameContent": true
+  },
+  {
+    "path": "workbench.js",
+    "http": 200,
+    "sameContent": true
+  },
+  {
+    "path": "trajectory.js",
+    "http": 200,
+    "sameContent": true
+  }
+]

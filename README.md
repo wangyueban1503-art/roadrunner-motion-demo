@@ -1,10 +1,14 @@
 # Roadrunner Motion Studio
 
-[在线演示](https://wangyueban1503-art.github.io/roadrunner-motion-demo/?v=20261205-skating-trial3)
+[在线演示](https://wangyueban1503-art.github.io/roadrunner-motion-demo/?v=20261207-physics3) · [可复用工具包与方法](toolkit/README.md) · [下载 ZIP](releases/roadrunner-motion-toolkit-v0.2.zip) · [Codex skill](toolkit/skill/wheeled-motion-retarget/SKILL.md)
 
-本轮已接入 HDM05 原始单排轮滑数据：直滑、倒滑、转向与转圈；按机器人自身关节、连杆几何与滚动约束进行运动学试算。支持 BVH / ASF+AMC 导入、带层级机器人 GLB+配置导入、关节轨迹导出和约束开关对照。
+已接入 HDM05 原始单排轮滑数据。直滑、倒滑、转向、转圈采用机器人机构任务、整段连续曲线拟合、轮地与碰撞约束；新增蹲起、单腿支撑和跳跃实验，分别保留拟合目标与 MuJoCo 实际执行状态。支持 BVH / ASF+AMC 导入及结构化 GLB 模型预览。
 
-这是实验预览。髋转向为演示轴、真实机械参数尚待确认；转向存在较大跟踪误差，转圈的支撑接地检查未通过，主动平衡与接触动力学未验证。不能视作真实机器人可执行的控制器。
+原四段通过当前包络范围内的接地与碰撞筛查。复杂动作沿用“源数据任务分解 → 机器人 IK 种子 → 整段 C2 拟合 → 几何复查”，再由独立反馈控制器执行。网站可以切换“拟合目标 / 物理测试回放”；失败记录不会标为平衡成功。
+
+MuJoCo 物理模型使用重力、摩擦和限力矩关节驱动，没有机身锁、机身驱动器或逐帧搬动机身。蹲起已完成短时跟踪测试；单腿与跳跃的验证状态以网页及 `physicsReport` 为准。网站是记录状态的回放，不是浏览器内实时物理。
+
+这是外观重建模型。髋转向、限位、质量、惯量和电机能力均未得到厂商参数验证，不能视作实机控制策略。Unity 场景按当前任务暂缓。
 
 [本轮来源、方法、使用与检查边界](SKATING-TRIALS.md)
 
