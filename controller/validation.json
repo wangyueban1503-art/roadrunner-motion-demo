@@ -713,7 +713,7 @@
     "skills.mjs": "1f5a26690020cd3e151b87c1b72d54ca63f486b9afae0ca94c2ea17b416787c7",
     "terrain.mjs": "3620f866491be8a77e9363dad5134d2117373c91611467302cada609d2e6bb84",
     "traversal.mjs": "91234548804d9c5230901e0d4f4dbbba7fcd3cf8944f1c87a95d1543167fe6ec",
-    "view.mjs": "785244d97379a7c150fc8fdfec80150b2eefeecc974bbb7aada338e885fbe1a5"
+    "view.mjs": "c96037c688f2c05323fc057a9af90f4871c0410f23805c000a6f3f8b8db5dbef"
   },
   "validationClass": "kinematic interactive traversal, limited heightfield/AABB cases and sources tested; no force-driven balancing or arbitrary climbing claim",
   "notCompleted": [
