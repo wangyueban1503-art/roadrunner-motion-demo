@@ -1,6 +1,6 @@
 {
   "schema": "interactive-library-validation/1",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "date": "2026-12-08",
   "sourceClipsAdded": 7,
   "robotClipsAdded": 8,
@@ -704,17 +704,18 @@
   "recordingSha256": "3f9192da1539897a7d3e1cece2528de963186f4a3e5e094f56e52d2ed7ee7f8b",
   "librarySha256": "3e35e16212f231246123879ed00cbbadc5085f2f85a82d0a8212a577b0453ae8",
   "runtimeHashes": {
-    "controller.mjs": "716ed4432986b9b83526401bdbf097e1a6b2980654832566992c2e545c8fd82e",
+    "controller.mjs": "6da784df10829bb185aad2a416260ccccd42a1111cf760d7515f087a3d25a30d",
     "geometry.mjs": "b913590f6b0abd9619d3048f8ae790aaa5747ceb1f77f2204f4ed199be45da2d",
-    "jump.mjs": "c0ec4a4ab497a3a03c307d4017c5e18da63b9eda09f9f91aa20649ca7548aa44",
+    "jump.mjs": "c5d5c2cc7cae2b9b3cfd04adf44af454bec346681997200cfcaea7aa29a51e4a",
     "pose-adapter.mjs": "1fb0dba2ff767665be299566f25fe6eed8ecdb354f6903c0bd87419dda862b0f",
     "quintic.mjs": "7a3f84d902bd9621cf1357d8d1a279abb923b5865d71f92b0dc2efb20c865b61",
     "scheduler.mjs": "51e551fe5a93e59352067f51519fc0e63d485d6a9454a84082c8db1416dea339",
     "skills.mjs": "1f5a26690020cd3e151b87c1b72d54ca63f486b9afae0ca94c2ea17b416787c7",
-    "terrain.mjs": "7f0d27099dc735c996486eeb71a322528f39bc5f8372a16d9e4c14db1384c50b",
-    "view.mjs": "0fab7c0744b0e48d17f469c0e3ccd48fe6367cfc36fac66959c53f6e87896664"
+    "terrain.mjs": "3620f866491be8a77e9363dad5134d2117373c91611467302cada609d2e6bb84",
+    "traversal.mjs": "91234548804d9c5230901e0d4f4dbbba7fcd3cf8944f1c87a95d1543167fe6ec",
+    "view.mjs": "785244d97379a7c150fc8fdfec80150b2eefeecc974bbb7aada338e885fbe1a5"
   },
-  "validationClass": "kinematic terrain references + conservative geometric runtime adaptation; no force-driven balance; arbitrary stairs/planning and soft-terrain dynamics unverified",
+  "validationClass": "kinematic interactive traversal, limited heightfield/AABB cases and sources tested; no force-driven balancing or arbitrary climbing claim",
   "notCompleted": [
     "arbitrary terrain route/foot-placement planning",
     "torque-driven terrain balance",
@@ -722,7 +723,7 @@
     "universal arbitrary-robot retargeting",
     "real-world validation"
   ],
-  "previousValidationVersion": "0.4.0",
+  "previousValidationVersion": "0.5.0",
   "terrainReferences": {
     "schema": "terrain-native-audit/1",
     "scope": "120Hz final cubic interpolation; 9 CAD hulls + tire cylinders against shared source heightfield and obstacle AABBs; 24 self pairs. AABBs conservative for rotated/irregular obstacles. No torque balance claim.",
@@ -1048,5 +1049,680 @@
     "sidewalk-ramp.json": "dd64ccc951301e5293e4587b64819e7f90ae29861722315a09497e998f8bea8c",
     "stairs-down.json": "ba95037afa373a59ab0e729dcd8fe72b211eccedc681062ca338c3459493da76",
     "stairs-up.json": "f649903cb79dc798ec2eb6d94e281a0140e20fca115c56d39e88f0544f3f8dfb"
-  }
+  },
+  "freeTraversal": {
+    "cases": {
+      "stairs-up": {
+        "target": null,
+        "events": [
+          {
+            "type": "step-up",
+            "time": 8.675000000000148,
+            "height": 0.028,
+            "entry": [
+              1.5158468480887906,
+              0.041313623168648415
+            ]
+          },
+          {
+            "type": "step-up",
+            "time": 11.749999999999973,
+            "height": 0.028,
+            "entry": [
+              1.9053954885424718,
+              0.02743248666211557
+            ]
+          },
+          {
+            "type": "step-up",
+            "time": 14.833333333333131,
+            "height": 0.028000000000000004,
+            "entry": [
+              2.3058529287756446,
+              0.013728485215022852
+            ]
+          }
+        ],
+        "blocked": 0,
+        "motorBlocks": 0,
+        "end": [
+          2.7929240331631218,
+          -0.0007725291053266678,
+          0.07387097264718637
+        ],
+        "start": [
+          0,
+          0,
+          -0.010129027352813642
+        ],
+        "airborneFrames": 0,
+        "airTravelM": 0,
+        "maxRootFrameStepM": 0.0033408211509509,
+        "peakGapM": 0.000609343064974783,
+        "status": "坡度 0.0° · 双轮独立接地",
+        "velocity": [
+          -2.063418269811232e-35,
+          2.5758296387327936e-37
+        ],
+        "phase": "idle",
+        "gaps": [
+          0.0003999999989923415,
+          0.00039999999899172447
+        ]
+      },
+      "stairs-down": {
+        "target": null,
+        "events": [
+          {
+            "type": "step-down",
+            "time": 1.441666666666664,
+            "height": -0.028000000000000004,
+            "entry": [
+              2.603359475488702,
+              -7.214783502623967e-05
+            ]
+          },
+          {
+            "type": "step-down",
+            "time": 4.541666666666682,
+            "height": -0.028,
+            "entry": [
+              2.209657526929555,
+              -0.0017415407905679561
+            ]
+          },
+          {
+            "type": "step-down",
+            "time": 7.625000000000169,
+            "height": -0.028,
+            "entry": [
+              1.809785976999863,
+              -0.002382964299274038
+            ]
+          }
+        ],
+        "blocked": 0,
+        "motorBlocks": 0,
+        "end": [
+          1.2574903260756953,
+          0.000593579111757216,
+          -0.010129027352813635
+        ],
+        "start": [
+          2.8,
+          0,
+          -0.010129027352813642
+        ],
+        "airborneFrames": 0,
+        "airTravelM": 0,
+        "maxRootFrameStepM": 0.003329756537487917,
+        "peakGapM": 0.0007269722357306323,
+        "status": "坡度 0.0° · 双轮独立接地",
+        "velocity": [
+          6.853528172603143e-42,
+          -8.400169198129691e-44
+        ],
+        "phase": "idle",
+        "gaps": [
+          0.00039999999899239754,
+          0.0003999999989917264
+        ]
+      },
+      "jump-moving": {
+        "target": null,
+        "events": [],
+        "blocked": 0,
+        "motorBlocks": 0,
+        "end": [
+          -0.00444680998535852,
+          -2.4068071628678953,
+          -0.010237460027444554
+        ],
+        "start": [
+          0,
+          0,
+          -0.010129027352813642
+        ],
+        "airborneFrames": 53,
+        "airTravelM": 0.19341815936354212,
+        "maxRootFrameStepM": 0.0038865667816750937,
+        "peakGapM": 0.14038936869525953,
+        "status": "坡度 0.0° · 双轮独立接地",
+        "velocity": [
+          0,
+          -0.18000000000000033
+        ],
+        "phase": "glide",
+        "gaps": [
+          0.00039999976828814236,
+          0.0003999997675492714
+        ]
+      },
+      "jump-still": {
+        "target": null,
+        "events": [],
+        "blocked": 0,
+        "motorBlocks": 0,
+        "end": [
+          -0.0047766257277360655,
+          -0.044602836641335346,
+          -0.010129027352813628
+        ],
+        "start": [
+          0,
+          0,
+          -0.010129027352813642
+        ],
+        "airborneFrames": 53,
+        "airTravelM": 0,
+        "maxRootFrameStepM": 0.0011149374397381464,
+        "peakGapM": 0.14038936869525953,
+        "status": "坡度 0.0° · 双轮独立接地",
+        "velocity": [
+          0,
+          0
+        ],
+        "phase": "idle",
+        "gaps": [
+          0.00039999999899235526,
+          0.00039999999899172496
+        ]
+      },
+      "jump-diagonal": {
+        "target": null,
+        "events": [],
+        "blocked": 0,
+        "motorBlocks": 0,
+        "end": [
+          1.6799275645874363,
+          -1.6978619205836059,
+          -0.010237460027444564
+        ],
+        "start": [
+          0,
+          0,
+          -0.010129027352813642
+        ],
+        "airborneFrames": 53,
+        "airTravelM": 0.19460987126550777,
+        "maxRootFrameStepM": 0.0038803544472891848,
+        "peakGapM": 0.14038936869525953,
+        "status": "坡度 0.0° · 双轮独立接地",
+        "velocity": [
+          0.12700000000000033,
+          -0.12700000000000033
+        ],
+        "phase": "glide",
+        "gaps": [
+          0.00039999976828812757,
+          0.00039999976754924286
+        ]
+      },
+      "jump-coast": {
+        "target": null,
+        "events": [],
+        "blocked": 0,
+        "motorBlocks": 0,
+        "end": [
+          -0.004505821105459593,
+          -0.9261732781454254,
+          -0.010129027352813642
+        ],
+        "start": [
+          0,
+          0,
+          -0.010129027352813642
+        ],
+        "airborneFrames": 53,
+        "airTravelM": 0.19341815936354212,
+        "maxRootFrameStepM": 0.0038865667816750937,
+        "peakGapM": 0.14038936869525953,
+        "status": "坡度 0.0° · 双轮独立接地",
+        "velocity": [
+          0,
+          -5.1805699069359836e-20
+        ],
+        "phase": "idle",
+        "gaps": [
+          0.00039999999899234144,
+          0.00039999999899172496
+        ]
+      },
+      "auto-hop": {
+        "target": null,
+        "events": [
+          {
+            "type": "auto-jump",
+            "time": 2.208333333333328,
+            "name": "Training_short_bar",
+            "distance": 0.2644267253846414,
+            "height": 0.035,
+            "width": 0.046783315894853406
+          }
+        ],
+        "blocked": 0,
+        "motorBlocks": 0,
+        "end": [
+          -0.0005816190559247844,
+          1.2450492676437779,
+          -0.01012902735282106
+        ],
+        "start": [
+          0,
+          0,
+          -0.010129027352813642
+        ],
+        "airborneFrames": 114,
+        "airTravelM": 0.47212475464841425,
+        "maxRootFrameStepM": 0.004980451986254053,
+        "peakGapM": 0.18032061545393602,
+        "status": "坡度 0.0° · 双轮独立接地",
+        "velocity": [
+          -3.0842418230637067e-16,
+          -2.3444128726296884e-15
+        ],
+        "phase": "idle",
+        "gaps": [
+          0.00039999999899232913,
+          0.00039999999899175954
+        ]
+      },
+      "high-obstacle": {
+        "target": [
+          0,
+          1.25
+        ],
+        "events": [],
+        "blocked": 6,
+        "motorBlocks": 0,
+        "end": [
+          -0.07922008522846244,
+          0.5115390980162157,
+          -0.010243156564643434
+        ],
+        "start": [
+          0,
+          0,
+          -0.010129027352813642
+        ],
+        "airborneFrames": 0,
+        "airTravelM": 0,
+        "maxRootFrameStepM": 0.004980451986254053,
+        "peakGapM": 0.00041004699999139786,
+        "status": "前方障碍，已停止",
+        "velocity": [
+          0,
+          0
+        ],
+        "phase": "glide",
+        "gaps": [
+          0.0004000000088221963,
+          0.00040000000882067864
+        ]
+      },
+      "wide-obstacle": {
+        "target": [
+          0,
+          1.25
+        ],
+        "events": [],
+        "blocked": 6,
+        "motorBlocks": 0,
+        "end": [
+          -0.07922008522846244,
+          0.5115390980162157,
+          -0.010243156564643434
+        ],
+        "start": [
+          0,
+          0,
+          -0.010129027352813642
+        ],
+        "airborneFrames": 0,
+        "airTravelM": 0,
+        "maxRootFrameStepM": 0.004980451986254053,
+        "peakGapM": 0.00041004699999139786,
+        "status": "前方障碍，已停止",
+        "velocity": [
+          0,
+          0
+        ],
+        "phase": "glide",
+        "gaps": [
+          0.0004000000088221963,
+          0.00040000000882067864
+        ]
+      },
+      "different-step": {
+        "target": null,
+        "events": [
+          {
+            "type": "step-up",
+            "time": 3.849999999999989,
+            "height": 0.02,
+            "entry": [
+              0.34862023378041873,
+              0.0590137183793508
+            ]
+          }
+        ],
+        "blocked": 0,
+        "motorBlocks": 0,
+        "end": [
+          0.9445672037805699,
+          -0.0008585795247625049,
+          0.009870972647185847
+        ],
+        "start": [
+          0,
+          0,
+          -0.010129027352813642
+        ],
+        "airborneFrames": 0,
+        "airTravelM": 0,
+        "maxRootFrameStepM": 0.003246035599407153,
+        "peakGapM": 0.0006781760587713681,
+        "status": "坡度 0.0° · 双轮独立接地",
+        "velocity": [
+          1.7647018305551716e-15,
+          -6.918202005642093e-17
+        ],
+        "phase": "idle",
+        "gaps": [
+          0.00039999999899234333,
+          0.00039999999899174236
+        ]
+      },
+      "step-stop": {
+        "target": null,
+        "events": [
+          {
+            "type": "step-up",
+            "time": 8.675000000000148,
+            "height": 0.028,
+            "entry": [
+              1.5158468480887906,
+              0.041313623168648415
+            ]
+          }
+        ],
+        "blocked": 0,
+        "motorBlocks": 0,
+        "end": [
+          1.751775624756855,
+          0.03458193036823825,
+          0.01787097264718638
+        ],
+        "start": [
+          0,
+          0,
+          -0.010129027352813642
+        ],
+        "airborneFrames": 0,
+        "airTravelM": 0,
+        "maxRootFrameStepM": 0.00325497567378989,
+        "peakGapM": 0.000592075074532762,
+        "status": "坡度 0.0° · 双轮独立接地",
+        "velocity": [
+          0,
+          0
+        ],
+        "phase": "idle",
+        "gaps": [
+          0.0003999999989923739,
+          0.0003999999989917145
+        ]
+      },
+      "round-trip": {
+        "target": null,
+        "events": [
+          {
+            "type": "step-up",
+            "time": 8.675000000000148,
+            "height": 0.028,
+            "entry": [
+              1.5158468480887906,
+              0.041313623168648415
+            ]
+          },
+          {
+            "type": "step-up",
+            "time": 11.749999999999973,
+            "height": 0.028,
+            "entry": [
+              1.9053954885424718,
+              0.02743248666211557
+            ]
+          },
+          {
+            "type": "step-up",
+            "time": 14.833333333333131,
+            "height": 0.028000000000000004,
+            "entry": [
+              2.3058529287756446,
+              0.013728485215022852
+            ]
+          },
+          {
+            "type": "step-down",
+            "time": 19.508333333332867,
+            "height": -0.028000000000000004,
+            "entry": [
+              2.6218738096256837,
+              0.005421633960792237
+            ]
+          },
+          {
+            "type": "step-down",
+            "time": 22.60833333333269,
+            "height": -0.028,
+            "entry": [
+              2.2474663801178947,
+              0.01429228972828578
+            ]
+          },
+          {
+            "type": "step-down",
+            "time": 25.358333333332535,
+            "height": -0.028,
+            "entry": [
+              1.8703214301366387,
+              0.036476138218164006
+            ]
+          }
+        ],
+        "blocked": 0,
+        "motorBlocks": 0,
+        "end": [
+          1.25246710451469,
+          -0.0026191428374388926,
+          -0.0074307795681433425
+        ],
+        "start": [
+          0,
+          0,
+          -0.010129027352813642
+        ],
+        "airborneFrames": 0,
+        "airTravelM": 0,
+        "maxRootFrameStepM": 0.0049110443003534425,
+        "peakGapM": 0.000609343064974783,
+        "status": "坡度 0.0° · 双轮独立接地",
+        "velocity": [
+          2.968180635287144e-05,
+          -5.605911737147099e-06
+        ],
+        "phase": "idle",
+        "gaps": [
+          0.0004024454006073755,
+          0.000400000000560945
+        ]
+      }
+    },
+    "passed": true,
+    "validation": "kinematic runtime behaviour and native geometry only"
+  },
+  "freeTraversalNative": {
+    "schema": "interactive-terrain-native-audit/1",
+    "scope": "Actual 120Hz runtime output; 9 native CAD convex hulls, tire cylinders, 24 non-neighbour pairs, scene AABBs/plane; original assembly exclusions. Kinematic only.",
+    "cases": {
+      "stairs-up": {
+        "frames": 4080,
+        "sceneClearanceMinM": -1.2739005224304822e-07,
+        "selfClearanceMinM": 0.03,
+        "supportGapMaxM": 0.0028070362875751813,
+        "sideSlipMaxMps": 0.009129106974383738,
+        "jointLimitExcessRad": 0.0,
+        "jointSpeedMaxRadps": 7.318496271548689,
+        "badFrames": 0,
+        "examples": [],
+        "passed": true
+      },
+      "stairs-down": {
+        "frames": 3600,
+        "sceneClearanceMinM": 0.0,
+        "selfClearanceMinM": 0.03,
+        "supportGapMaxM": 0.0029123848173535534,
+        "sideSlipMaxMps": 0.0071607313451575805,
+        "jointLimitExcessRad": 0.0,
+        "jointSpeedMaxRadps": 11.175873983627149,
+        "badFrames": 0,
+        "examples": [],
+        "passed": true
+      },
+      "jump-moving": {
+        "frames": 1440,
+        "sceneClearanceMinM": 8.159483602342144e-05,
+        "selfClearanceMinM": 0.03,
+        "supportGapMaxM": 0.00247399265051481,
+        "sideSlipMaxMps": 0.03482433461044398,
+        "jointLimitExcessRad": 0.0,
+        "jointSpeedMaxRadps": 1.4463784614615705,
+        "badFrames": 0,
+        "examples": [],
+        "passed": true
+      },
+      "jump-still": {
+        "frames": 1440,
+        "sceneClearanceMinM": 6.597770756593818e-05,
+        "selfClearanceMinM": 0.03,
+        "supportGapMaxM": 0.002473992046163255,
+        "sideSlipMaxMps": 0.03400619342554625,
+        "jointLimitExcessRad": 0.0,
+        "jointSpeedMaxRadps": 1.8615233891726142,
+        "badFrames": 0,
+        "examples": [],
+        "passed": true
+      },
+      "jump-diagonal": {
+        "frames": 1440,
+        "sceneClearanceMinM": 8.397902585698114e-05,
+        "selfClearanceMinM": 0.03,
+        "supportGapMaxM": 0.002473992656106788,
+        "sideSlipMaxMps": 0.0346681689873289,
+        "jointLimitExcessRad": 0.0,
+        "jointSpeedMaxRadps": 1.4463832881750385,
+        "badFrames": 0,
+        "examples": [],
+        "passed": true
+      },
+      "jump-coast": {
+        "frames": 1440,
+        "sceneClearanceMinM": 8.159483602342144e-05,
+        "selfClearanceMinM": 0.03,
+        "supportGapMaxM": 0.00247399265051481,
+        "sideSlipMaxMps": 0.03482433461044398,
+        "jointLimitExcessRad": 0.0,
+        "jointSpeedMaxRadps": 1.4463784614615705,
+        "badFrames": 0,
+        "examples": [],
+        "passed": true
+      },
+      "auto-hop": {
+        "frames": 1440,
+        "sceneClearanceMinM": 0.0,
+        "selfClearanceMinM": 0.03,
+        "supportGapMaxM": 0.0018464305568271777,
+        "sideSlipMaxMps": 0.03322458223243625,
+        "jointLimitExcessRad": 0.0,
+        "jointSpeedMaxRadps": 0.9815259294082814,
+        "badFrames": 0,
+        "examples": [],
+        "passed": true
+      },
+      "high-obstacle": {
+        "frames": 583,
+        "sceneClearanceMinM": 0.0,
+        "selfClearanceMinM": 0.03,
+        "supportGapMaxM": 0.00041004699999142025,
+        "sideSlipMaxMps": 0.034103828396722595,
+        "jointLimitExcessRad": 0.0,
+        "jointSpeedMaxRadps": 0.5321745225444552,
+        "badFrames": 0,
+        "examples": [],
+        "passed": true
+      },
+      "wide-obstacle": {
+        "frames": 583,
+        "sceneClearanceMinM": 0.0,
+        "selfClearanceMinM": 0.03,
+        "supportGapMaxM": 0.00041004699999142025,
+        "sideSlipMaxMps": 0.034103828396722595,
+        "jointLimitExcessRad": 0.0,
+        "jointSpeedMaxRadps": 0.5321745225444552,
+        "badFrames": 0,
+        "examples": [],
+        "passed": true
+      },
+      "different-step": {
+        "frames": 1680,
+        "sceneClearanceMinM": 0.0,
+        "selfClearanceMinM": 0.03,
+        "supportGapMaxM": 0.0029029890896095714,
+        "sideSlipMaxMps": 0.009117711674333378,
+        "jointLimitExcessRad": 0.0,
+        "jointSpeedMaxRadps": 7.165435765079618,
+        "badFrames": 0,
+        "examples": [],
+        "passed": true
+      },
+      "step-stop": {
+        "frames": 1920,
+        "sceneClearanceMinM": 0.0,
+        "selfClearanceMinM": 0.03,
+        "supportGapMaxM": 0.0028070362875751813,
+        "sideSlipMaxMps": 0.009129106974383738,
+        "jointLimitExcessRad": 0.0,
+        "jointSpeedMaxRadps": 6.219434281072324,
+        "badFrames": 0,
+        "examples": [],
+        "passed": true
+      },
+      "round-trip": {
+        "frames": 4080,
+        "sceneClearanceMinM": -1.2739005224304822e-07,
+        "selfClearanceMinM": 0.0,
+        "supportGapMaxM": 0.0029123384812522607,
+        "sideSlipMaxMps": 0.034940134421181136,
+        "jointLimitExcessRad": 0.0,
+        "jointSpeedMaxRadps": 7.318496271548689,
+        "badFrames": 0,
+        "examples": [],
+        "passed": true
+      }
+    },
+    "passed": true
+  },
+  "freeTraversalBrowser": {
+    "passed": true,
+    "checks": [
+      "navigation auto climbs all three steps from current position",
+      "same position continues into automatic descent",
+      "short hurdle automatically jumped and navigation resumed",
+      "Space moving jump > 15cm airborne displacement",
+      "auto traversal toggle"
+    ],
+    "airDistanceM": 0.19341815936354212
+  },
+  "traversalProfileSha256": "2ee6f2625bf812f9b64ac08c79e7abaf5fcef86b8a1c0544340a9134fe8a9372"
 }

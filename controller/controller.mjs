@@ -1,7 +1,7 @@
 import {fk,inspect,projectHeight,rollingStep,clamp,norm,sub,rotate} from './geometry.mjs?v=0.5.0';
 import {createTransition,sampleTransition} from './quintic.mjs';
 import {ActionScheduler} from './scheduler.mjs';
-import {JumpMotion} from './jump.mjs?v=0.3.1';
+import {JumpMotion} from './jump.mjs?v=0.6.0';
 import {SkillMotion} from './skills.mjs?v=0.5.0';
 const JOINTS=[4,5,7,8,9,12,13,14],zero=()=>Array(16).fill(0),wrap=x=>Math.atan2(Math.sin(x),Math.cos(x));
 export function sampleClip(c,time){
@@ -55,7 +55,7 @@ export class RobotController{
   this.skill=new SkillMotion(mode,side,this.skillClips,this.idle,sampleClip);this.scheduler.start(mode);this.state=mode;this.phase='enter';const next=this.skill.step(0);this.transition(next.pose,{clip:next.clip,time:0,kind:mode});
  }
  startJump(){
-  this.jump=new JumpMotion(this.clips,this.idle,sampleClip,this.graph.responsiveJump);this.jump.velocity=norm(this.intent.velocity)>.025?[...this.intent.velocity]:[...this.velocity];
+  this.jump=new JumpMotion(this.clips,this.idle,sampleClip,this.graph.responsiveJump);let launch=norm(this.intent.velocity)>.025?[...this.intent.velocity]:[...this.velocity];if(this.target){const d=sub(this.target,this.q.slice(0,2));if(norm(d)>.03)launch=d.map(v=>v/norm(d)*.24);}const launchSpeed=norm(launch);this.jump.velocity=launchSpeed>.025?launch.map(v=>v/launchSpeed*Math.min(.52,Math.max(.42,launchSpeed*2.6))):[0,0];
   this.scheduler.start('jump');this.bridge=null;this.state='jump';this.phase='prepare';this.active=null;
   if(!this.intent.lockFacing&&norm(this.jump.velocity)>.025)this.facingTarget=Math.atan2(this.jump.velocity[0],-this.jump.velocity[1]);
   this.events.push({time:this.time,event:'jump-start',heightTaskM:this.jump.height,retimedSource:'HDM05 complex-jump + CC0 preparation/landing'});
@@ -129,10 +129,10 @@ export class RobotController{
   if(this.skill?.mode==='ground')desired=[0,0];
   else if(this.skill&&!this.skill.exiting&&!this.target&&norm(desired)<.025)desired=[Math.sin(this.q[3])*.10,-Math.cos(this.q[3])*.10];
   if(this.skill&&Math.max(Math.abs(this.q[0]),Math.abs(this.q[1]))>2.65){this.skill.requestExit();desired=[0,0];}
-  if(this.jump&&['takeoff','flight'].includes(this.phase))desired=[...this.jump.velocity];
-  const length=norm(desired);if(length>.28)desired=desired.map(x=>x*.28/length);
+  if(this.jump&&['prepare','takeoff','flight'].includes(this.phase))desired=[...this.jump.velocity];
+  const length=norm(desired);const speedLimit=this.jump?.velocity?Math.max(.28,norm(this.jump.velocity)):.28;if(length>speedLimit)desired=desired.map(x=>x*speedLimit/length);
   // Third-order motor smoothing: bounded jerk, continuous velocity/acceleration.
-  for(let i=0;i<2;i++){const a=clamp((desired[i]-this.velocity[i])*5,-.45,.45);this.acceleration[i]+=clamp(a-this.acceleration[i],-1.8*dt,1.8*dt);this.velocity[i]+=this.acceleration[i]*dt;}
+  for(let i=0;i<2;i++){const boost=this.jump&&['prepare','takeoff','flight'].includes(this.phase);const a=clamp((desired[i]-this.velocity[i])*(boost?9:5),boost?-1.8:-.45,boost?1.8:.45);this.acceleration[i]+=clamp(a-this.acceleration[i],-(boost?12:1.8)*dt,(boost?12:1.8)*dt);this.velocity[i]+=this.acceleration[i]*dt;}
   if(norm(desired)>.025){this.travelAge+=dt;if(!this.intent.lockFacing&&!this.jump)this.facingTarget=Math.atan2(desired[0],-desired[1]);}else this.travelAge=0;
   // Let the wheels establish travel before the torso catches up. Limit grounded
   // body yaw by travel speed so it does not force the inside wheel to reverse.

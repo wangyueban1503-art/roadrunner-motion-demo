@@ -1,8 +1,8 @@
 {
-  "version": "0.5.0",
-  "zip": "roadrunner-interactive-library-v0.5.0.zip",
-  "bytes": 24365257,
-  "sha256": "f7e681e6a6ecf642a5ccc2ec10fc42b6b8d5621bf2891a20a9fc0351ca047823",
+  "version": "0.6.0",
+  "zip": "roadrunner-interactive-library-v0.6.0.zip",
+  "bytes": 27744103,
+  "sha256": "5f219e956e44e3bd25089e801f67b9f6e5f5545fa798480fc404588d1ecccc27",
   "unityZip": "roadrunner-unity-terrain-v0.5.0.zip",
   "unityBytes": 12512353,
   "unitySha256": "27957d5095bd3f0783e3fac005095c7ebb063b0c713ed9f7aea9c91fdca7e93d"

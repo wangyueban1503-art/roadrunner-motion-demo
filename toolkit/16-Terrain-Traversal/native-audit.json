@@ -1,0 +1,151 @@
+{
+  "schema": "interactive-terrain-native-audit/1",
+  "scope": "Actual 120Hz runtime output; 9 native CAD convex hulls, tire cylinders, 24 non-neighbour pairs, scene AABBs/plane; original assembly exclusions. Kinematic only.",
+  "cases": {
+    "stairs-up": {
+      "frames": 4080,
+      "sceneClearanceMinM": -1.2739005224304822e-07,
+      "selfClearanceMinM": 0.03,
+      "supportGapMaxM": 0.0028070362875751813,
+      "sideSlipMaxMps": 0.009129106974383738,
+      "jointLimitExcessRad": 0.0,
+      "jointSpeedMaxRadps": 7.318496271548689,
+      "badFrames": 0,
+      "examples": [],
+      "passed": true
+    },
+    "stairs-down": {
+      "frames": 3600,
+      "sceneClearanceMinM": 0.0,
+      "selfClearanceMinM": 0.03,
+      "supportGapMaxM": 0.0029123848173535534,
+      "sideSlipMaxMps": 0.0071607313451575805,
+      "jointLimitExcessRad": 0.0,
+      "jointSpeedMaxRadps": 11.175873983627149,
+      "badFrames": 0,
+      "examples": [],
+      "passed": true
+    },
+    "jump-moving": {
+      "frames": 1440,
+      "sceneClearanceMinM": 8.159483602342144e-05,
+      "selfClearanceMinM": 0.03,
+      "supportGapMaxM": 0.00247399265051481,
+      "sideSlipMaxMps": 0.03482433461044398,
+      "jointLimitExcessRad": 0.0,
+      "jointSpeedMaxRadps": 1.4463784614615705,
+      "badFrames": 0,
+      "examples": [],
+      "passed": true
+    },
+    "jump-still": {
+      "frames": 1440,
+      "sceneClearanceMinM": 6.597770756593818e-05,
+      "selfClearanceMinM": 0.03,
+      "supportGapMaxM": 0.002473992046163255,
+      "sideSlipMaxMps": 0.03400619342554625,
+      "jointLimitExcessRad": 0.0,
+      "jointSpeedMaxRadps": 1.8615233891726142,
+      "badFrames": 0,
+      "examples": [],
+      "passed": true
+    },
+    "jump-diagonal": {
+      "frames": 1440,
+      "sceneClearanceMinM": 8.397902585698114e-05,
+      "selfClearanceMinM": 0.03,
+      "supportGapMaxM": 0.002473992656106788,
+      "sideSlipMaxMps": 0.0346681689873289,
+      "jointLimitExcessRad": 0.0,
+      "jointSpeedMaxRadps": 1.4463832881750385,
+      "badFrames": 0,
+      "examples": [],
+      "passed": true
+    },
+    "jump-coast": {
+      "frames": 1440,
+      "sceneClearanceMinM": 8.159483602342144e-05,
+      "selfClearanceMinM": 0.03,
+      "supportGapMaxM": 0.00247399265051481,
+      "sideSlipMaxMps": 0.03482433461044398,
+      "jointLimitExcessRad": 0.0,
+      "jointSpeedMaxRadps": 1.4463784614615705,
+      "badFrames": 0,
+      "examples": [],
+      "passed": true
+    },
+    "auto-hop": {
+      "frames": 1440,
+      "sceneClearanceMinM": 0.0,
+      "selfClearanceMinM": 0.03,
+      "supportGapMaxM": 0.0018464305568271777,
+      "sideSlipMaxMps": 0.03322458223243625,
+      "jointLimitExcessRad": 0.0,
+      "jointSpeedMaxRadps": 0.9815259294082814,
+      "badFrames": 0,
+      "examples": [],
+      "passed": true
+    },
+    "high-obstacle": {
+      "frames": 583,
+      "sceneClearanceMinM": 0.0,
+      "selfClearanceMinM": 0.03,
+      "supportGapMaxM": 0.00041004699999142025,
+      "sideSlipMaxMps": 0.034103828396722595,
+      "jointLimitExcessRad": 0.0,
+      "jointSpeedMaxRadps": 0.5321745225444552,
+      "badFrames": 0,
+      "examples": [],
+      "passed": true
+    },
+    "wide-obstacle": {
+      "frames": 583,
+      "sceneClearanceMinM": 0.0,
+      "selfClearanceMinM": 0.03,
+      "supportGapMaxM": 0.00041004699999142025,
+      "sideSlipMaxMps": 0.034103828396722595,
+      "jointLimitExcessRad": 0.0,
+      "jointSpeedMaxRadps": 0.5321745225444552,
+      "badFrames": 0,
+      "examples": [],
+      "passed": true
+    },
+    "different-step": {
+      "frames": 1680,
+      "sceneClearanceMinM": 0.0,
+      "selfClearanceMinM": 0.03,
+      "supportGapMaxM": 0.0029029890896095714,
+      "sideSlipMaxMps": 0.009117711674333378,
+      "jointLimitExcessRad": 0.0,
+      "jointSpeedMaxRadps": 7.165435765079618,
+      "badFrames": 0,
+      "examples": [],
+      "passed": true
+    },
+    "step-stop": {
+      "frames": 1920,
+      "sceneClearanceMinM": 0.0,
+      "selfClearanceMinM": 0.03,
+      "supportGapMaxM": 0.0028070362875751813,
+      "sideSlipMaxMps": 0.009129106974383738,
+      "jointLimitExcessRad": 0.0,
+      "jointSpeedMaxRadps": 6.219434281072324,
+      "badFrames": 0,
+      "examples": [],
+      "passed": true
+    },
+    "round-trip": {
+      "frames": 4080,
+      "sceneClearanceMinM": -1.2739005224304822e-07,
+      "selfClearanceMinM": 0.0,
+      "supportGapMaxM": 0.0029123384812522607,
+      "sideSlipMaxMps": 0.034940134421181136,
+      "jointLimitExcessRad": 0.0,
+      "jointSpeedMaxRadps": 7.318496271548689,
+      "badFrames": 0,
+      "examples": [],
+      "passed": true
+    }
+  },
+  "passed": true
+}

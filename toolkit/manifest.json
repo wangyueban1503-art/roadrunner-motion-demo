@@ -1,5 +1,5 @@
 {
-  "version": "0.5.0",
+  "version": "0.6.0",
   "files": [
     {
       "path": "02-Blender/Roadrunner-IROS.blend",
@@ -1357,14 +1357,79 @@
       "bytes": 737
     },
     {
+      "path": "16-Terrain-Traversal/audit_runtime.py",
+      "sha256": "4b2595577427b7abd6d4c70d285445a41b80e1b4db5acc3389814b7218dbfb39",
+      "bytes": 3693
+    },
+    {
+      "path": "16-Terrain-Traversal/browser-report.json",
+      "sha256": "9dbe5917435ece8df1721f36e3f015365f3146c2041534e09bcf481ac9af7661",
+      "bytes": 305
+    },
+    {
+      "path": "16-Terrain-Traversal/browser-test.html",
+      "sha256": "ddf73f17eaf0c582d081afcd6490ba3242b04716081e4da4514a9d7595904a36",
+      "bytes": 2925
+    },
+    {
+      "path": "16-Terrain-Traversal/browser_check.py",
+      "sha256": "260361bbf1192a6ee22f782b32239e814b7797e521f3c736c1c692f85925c50a",
+      "bytes": 1673
+    },
+    {
+      "path": "16-Terrain-Traversal/build_release.py",
+      "sha256": "461f67953c7de3ff2b615a258b67f1809a08658359924253af2f8578c4460378",
+      "bytes": 4372
+    },
+    {
+      "path": "16-Terrain-Traversal/check_traversal.mjs",
+      "sha256": "a49482d10d82132d73e2d371912760f538b0df136c752ca349a12870aa2d3416",
+      "bytes": 4203
+    },
+    {
+      "path": "16-Terrain-Traversal/native-audit.json",
+      "sha256": "c7cf72a1d9400a223d5844f56a9253dd30a53bd2dd526d796f4a677ac97a21b5",
+      "bytes": 4629
+    },
+    {
+      "path": "16-Terrain-Traversal/README.md",
+      "sha256": "c45bd1c9df6d80afe80bf15535ebfb3f5810b9cea302b9f8837045e0799d1cec",
+      "bytes": 4907
+    },
+    {
+      "path": "16-Terrain-Traversal/release-inputs.json",
+      "sha256": "35dc052dd396a484629da25d1478d6e320f9ea47f4e5719b77174cc1094f520b",
+      "bytes": 10371
+    },
+    {
+      "path": "16-Terrain-Traversal/runtime-records.json.gz",
+      "sha256": "66880d24bc1b43ea16348ced1ca18dbea6992db53baa63ecc934e083b67c201e",
+      "bytes": 2667685
+    },
+    {
+      "path": "16-Terrain-Traversal/runtime-tests.json",
+      "sha256": "019cfacc1251bf590896e0e33da2f4235090f04010fdd42a157b13de0e962462",
+      "bytes": 12092
+    },
+    {
+      "path": "16-Terrain-Traversal/traversal-preview.png",
+      "sha256": "1d8f2fe5534b85fa8102ceeb7e82507a9380f29c10f2eae2a67a11359dadbc41",
+      "bytes": 685461
+    },
+    {
+      "path": "16-Terrain-Traversal/validate_results.py",
+      "sha256": "250ae90379c3cfecadda9094d6e43ed426a2004f92757456f8b063182fef5202",
+      "bytes": 1573
+    },
+    {
       "path": "build_toolkit.py",
       "sha256": "b99efe8092a3692e39eb0174544f57cd1b06a48f3ebb6bbcacb8829d0c42293e",
       "bytes": 4579
     },
     {
       "path": "README.md",
-      "sha256": "c0efea78d56af004962ec0f5b5a1ad991436adefdbc394d0af749a86fa3c098d",
-      "bytes": 6469
+      "sha256": "298ba1a897a7af3136fe83f5ddf4bcd81abdf8453d9208976edaa973159a10c3",
+      "bytes": 6575
     },
     {
       "path": "requirements.txt",
@@ -1393,8 +1458,8 @@
     },
     {
       "path": "skill/wheeled-motion-retarget/references/terrain-adaptation.md",
-      "sha256": "88146794bf6ba74749ce55d39cd15165cbcf97625a7f3da711a0781ff3db951f",
-      "bytes": 5707
+      "sha256": "c38aa5181429856623ad84a09e15c0766d4cd11cb4428eccd2a21301998c2dae",
+      "bytes": 8259
     },
     {
       "path": "skill/wheeled-motion-retarget/SKILL.md",
@@ -1402,5 +1467,5 @@
       "bytes": 5641
     }
   ],
-  "runtime": "../controller/ and ../assets/terrain/ authoritative; Unity build/player in 15-Terrain-Adaptation/unity; ready project is separate ZIP."
+  "runtime": "../controller/ is authoritative; free terrain traversal in 16; v0.5 Unity fixed reference scenes retained separately."
 }

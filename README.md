@@ -1,6 +1,6 @@
 # Roadrunner Motion Studio
 
-[新版场景与自由动作控制 · v0.5](https://wangyueban1503-art.github.io/roadrunner-motion-demo/interactive.html?v=0.5.0)：接入组员的五个场景，新增三阶小台阶上 / 下楼、森林坡面、人行道缓坡四条经过检查的路线；自由移动独立采样两轮接触面并调整机身。R 改为大步幅连续左右交替，T 折腿单轮，Y 换支撑，G 收腿触地 / 起身；WASD、点击移动、F 朝向锁定、空格跳跃保留。真实楼梯任务来自 Darmstadt CC BY 4.0，普通轮滑继续从 HDM05 适配。人体任务先归一，再按机器人轴系与限位求解，不直接复制骨骼角度。[方法与复现](toolkit/15-Terrain-Adaptation/README.md) · [下载独立库](releases/roadrunner-interactive-library-v0.5.0.zip) · [Unity 工程](releases/roadrunner-unity-terrain-v0.5.0.zip) · [检查报告](controller/validation.json)。当前为运动学预览与限定路线检查，尚未验证力矩平衡、任意楼梯自动规划或松沙动力学。
+[自由操控与自动地形动作 · v0.6](https://wangyueban1503-art.github.io/roadrunner-motion-demo/interactive.html?v=0.6.0)：WASD / 点击导航遇到小台阶时，从当前位置生成交替跨阶；接近橙色短障碍自动跳越，移动中空格保留空中位移。窄平台反向先退下台阶，再在平地转向。保留五个组员场景、R/T/Y/G 动作和旧路线演示。[方法、测试与复现](toolkit/16-Terrain-Traversal/README.md) · [下载可复用库](releases/roadrunner-interactive-library-v0.6.0.zip) · [上轮 Unity 参考工程](releases/roadrunner-unity-terrain-v0.5.0.zip)。当前通过 12 组控制器行为与原生几何检查，包括往返上下楼、不同台阶、移动 / 斜向跳、自动跳越和超限停止；仍为运动学适配，不是已验证的力矩平衡控制。
 
 新增 [A/B 复杂动作对照](https://wangyueban1503-art.github.io/roadrunner-motion-demo/?v=20261207-compare4&motion=complex-jump&engine=kinematic)：A 为本次独立的无物理执行拟合，B 保留原物理回放，上轮拟合目标也可选择。切换保留视角；旧版动作数据未覆盖。[增量方法与源文件](toolkit/11-Kinematic-Compare/README.md)。v0.2 ZIP 保留原样。
 
