@@ -1,0 +1,6 @@
+{
+  "nativeCollisionFixtures": 97,
+  "collidingFixtures": 5,
+  "C2BoundaryMaxError": 1.819100425848319e-13,
+  "passed": true
+}

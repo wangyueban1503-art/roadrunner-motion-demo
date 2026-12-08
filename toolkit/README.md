@@ -1,5 +1,7 @@
 # 轮腿机器人动作适配工具包 · v0.2
 
+新增 v0.3：见 [可组合动作库与自由操控](13-Interactive-Controller/README.md)、[在线交互](../interactive.html) 和 [独立 ZIP](../releases/roadrunner-interactive-library-v0.3.zip)。原 v0.2 ZIP 与 A/B 实验继续保留。
+
 这套方法从有来源的轮滑动捕提取任务，按具体机器人的轴系、连杆和限位重新拟合；动画与物理执行分别保存。基准模型是 Roadrunner 外观重建，不是厂商 CAD 或控制策略。
 
 ## 文件结构与复用

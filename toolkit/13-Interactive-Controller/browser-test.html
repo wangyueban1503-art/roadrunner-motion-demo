@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><title>Local interaction check</title><pre id="result">WAITING</pre><iframe src="./interactive.html" style="width:1350px;height:1050px;border:0"></iframe><script>
+const result=document.getElementById('result'),frame=document.querySelector('iframe');
+let attempts=0;const timer=setInterval(()=>{const w=frame.contentWindow,s=w.motionStudio;if(!s){if(++attempts>200){result.textContent='FAIL load timeout '+w.document.getElementById('failure')?.textContent+' '+JSON.stringify(w.performance.getEntriesByType('resource').map(x=>x.name));clearInterval(timer);}return;}clearInterval(timer);try{
+const host=w.document.getElementById('scene');host.focus();w.document.dispatchEvent(new w.KeyboardEvent('keydown',{code:'KeyW',bubbles:true}));s.readInput();if(Math.hypot(...s.motor.intent.velocity)<.01)throw Error('keyboard direction');w.document.dispatchEvent(new w.KeyboardEvent('keyup',{code:'KeyW',bubbles:true}));s.readInput();if(Math.hypot(...s.motor.intent.velocity)>.001)throw Error('key release');
+w.document.getElementById('crouch').value='.35';s.readInput();if(Math.abs(s.motor.intent.crouch-.35)>.001)throw Error('continuous crouch');
+s.motor.reset();w.document.querySelector('[data-action=jump]').click();if(s.motor.queue[0]!=='jump')throw Error('action button');
+s.motor.reset();s.motor.moveTo(.5,-.3);for(let i=0;i<240;i++)s.motor.tick();if(Math.hypot(s.motor.q[0],s.motor.q[1])<.03)throw Error('navigation');
+const before=s.motor.q.slice(0,2);s.adapter.apply(s.motor.q);const b=host.getBoundingClientRect();host.dispatchEvent(new w.PointerEvent('pointerdown',{button:0,pointerId:1,clientX:b.left+b.width*.65,clientY:b.top+b.height*.75,bubbles:true}));host.dispatchEvent(new w.PointerEvent('pointerup',{button:0,pointerId:1,clientX:b.left+b.width*.65,clientY:b.top+b.height*.75,bubbles:true}));if(!s.motor.target)throw Error('ground click');
+w.dispatchEvent(new Event('blur'));if(s.keys.size||!s.motor.paused)throw Error('blur release');
+s.motor.reset();s.motor.setIntent({velocity:[0,-.12],crouch:1});for(let i=0;i<240;i++)s.motor.tick();s.adapter.apply(s.motor.q);s.refresh();s.renderer.render(s.scene,s.camera);s.motor.paused=true;
+result.textContent='PASS keyboard / release / continuous crouch / action queue / navigation / ground click / blur; '+JSON.stringify({q:s.motor.q,match:s.motor.matcher.last,guard:s.motor.metrics.guard});
+}catch(e){result.textContent='FAIL '+e.stack;}},100);
+</script>

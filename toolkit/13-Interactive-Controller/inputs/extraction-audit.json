@@ -1,0 +1,58 @@
+{
+  "clips": [
+    {
+      "animation": "Idle_Loop",
+      "samples": 301,
+      "quaternionNormMaxError": 5.621856313808848e-10,
+      "timeStrictlyIncreasing": true,
+      "sha256": "9466a5ddc1d40c1d92b7dbd281f267491dafbe19bbc60bf835b16b9f37619e7e"
+    },
+    {
+      "animation": "Crouch_Fwd_Loop",
+      "samples": 241,
+      "quaternionNormMaxError": 6.359688331514235e-10,
+      "timeStrictlyIncreasing": true,
+      "sha256": "aa9fad57925652fd3273ea6bd60ef2c2479e0170c1506d017072e8661e25ec38"
+    },
+    {
+      "animation": "Crouch_Idle_Loop",
+      "samples": 354,
+      "quaternionNormMaxError": 6.488678483407284e-10,
+      "timeStrictlyIncreasing": true,
+      "sha256": "740083b8c386cfab38826dfd51bb779e187bdffe532590610a0d2714cf4bdd9b"
+    },
+    {
+      "animation": "Jump_Start",
+      "samples": 162,
+      "quaternionNormMaxError": 6.048439527006622e-10,
+      "timeStrictlyIncreasing": true,
+      "sha256": "756512a20747bcccfdf9a12df6ffbc73dbbe102f602022319ef493fc1f13ba86"
+    },
+    {
+      "animation": "Jump_Land",
+      "samples": 153,
+      "quaternionNormMaxError": 6.14834627654659e-10,
+      "timeStrictlyIncreasing": true,
+      "sha256": "32756a2dcd4f8b4722c4d6da477950bdf9a31b7e2b04738429d89e997b2bc0d5"
+    },
+    {
+      "animation": "Walk_Loop",
+      "samples": 162,
+      "quaternionNormMaxError": 5.347127185473255e-10,
+      "timeStrictlyIncreasing": true,
+      "sha256": "90ddf475bd5fee1f7f3c328caceebceae6f447490b9bdb96166f204d45f18cd1"
+    },
+    {
+      "animation": "Jog_Fwd_Loop",
+      "samples": 114,
+      "quaternionNormMaxError": 4.96074070710506e-10,
+      "timeStrictlyIncreasing": true,
+      "sha256": "ecd28984c667eee939f73f90a34748b3cf26364d5d25e4fab84304aef874f5e7"
+    }
+  ],
+  "notes": [
+    "Jump_Start includes flight: preparation fit retains only source 0–0.183333333 s.",
+    "Human ankle-origin heights are support hypotheses, not measured robot contact.",
+    "Crouch_Idle source asymmetry does not define robot single-wheel support."
+  ]
+}

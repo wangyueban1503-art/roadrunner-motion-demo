@@ -1,5 +1,5 @@
 {
-  "version": "0.2",
+  "version": "0.3",
   "files": [
     {
       "path": "02-Blender/Roadrunner-IROS.blend",
@@ -772,14 +772,274 @@
       "sha256": "b3925ea6f9a59dcace2ebc6cf780c7b6ae7a2da5c88e44378eb49d96a1f7d76a"
     },
     {
+      "path": "11-Kinematic-Compare/extract.mjs",
+      "bytes": 1273,
+      "sha256": "ef7174b5c02702f6bc5fbf44bf5aa9408761114e931db2b817686c0f605efe91"
+    },
+    {
+      "path": "11-Kinematic-Compare/fit.py",
+      "bytes": 11817,
+      "sha256": "fb275ab82a26f347a24888a25731167b392096d52b24104e5de06ca9e204f6b7"
+    },
+    {
+      "path": "11-Kinematic-Compare/inputs/jump-120hz.json",
+      "bytes": 185309,
+      "sha256": "6d35537f76eb72f75940e6f5f848170c5561b61023c21e071327961f6b4b24a3"
+    },
+    {
+      "path": "11-Kinematic-Compare/inputs/retained-version-hashes.json",
+      "bytes": 759,
+      "sha256": "3c0f0252b9573e5fd4b556056150883def5bae6afb4adea449a563eab28df622"
+    },
+    {
+      "path": "11-Kinematic-Compare/inputs/skating-120hz.json",
+      "bytes": 2484393,
+      "sha256": "f6b8125e5b75c851b981611a48ab35e22646a4972f7ee5c17bdda133cdc3abfb"
+    },
+    {
+      "path": "11-Kinematic-Compare/outputs/crouch-parameters.npz",
+      "bytes": 96178,
+      "sha256": "e1f79bf9af0321ca0ee664c2c5e3261186b029d8d35b8493b49a5c0d73ee8421"
+    },
+    {
+      "path": "11-Kinematic-Compare/outputs/crouch-tasks.json",
+      "bytes": 169929,
+      "sha256": "03693db58376094a2ce03374929e059cab48beea072a66c4f465418e99ffe2a9"
+    },
+    {
+      "path": "11-Kinematic-Compare/outputs/crouch.json",
+      "bytes": 270314,
+      "sha256": "8b4b2596b69a8f0022c8cd4793e03626ba3f90e9f0098129c45dc7b320f71c29"
+    },
+    {
+      "path": "11-Kinematic-Compare/outputs/jump-parameters.npz",
+      "bytes": 72538,
+      "sha256": "eee457807049124dd01aa4f3da1d0486f60b787dab19fdfad5f109ea38f8d017"
+    },
+    {
+      "path": "11-Kinematic-Compare/outputs/jump-tasks.json",
+      "bytes": 130228,
+      "sha256": "dd9f1d155de8e4a7401f1b06fd04c77c91df1cb6be8f89eb0be0cd715738c99a"
+    },
+    {
+      "path": "11-Kinematic-Compare/outputs/jump.json",
+      "bytes": 206502,
+      "sha256": "78b79b54954cfcc02c072d1252c9fcf9810f5b0486f3defa06a4b7fb0ad4ddb1"
+    },
+    {
+      "path": "11-Kinematic-Compare/outputs/single-parameters.npz",
+      "bytes": 96178,
+      "sha256": "ca84708a21b2ed02bad0007b855442e346f18f012409fc734b22cd3070362c41"
+    },
+    {
+      "path": "11-Kinematic-Compare/outputs/single-tasks.json",
+      "bytes": 192953,
+      "sha256": "9069c75608500f94c2333527d79d413ed790c68398fcce4687fbe2a7b918d4bf"
+    },
+    {
+      "path": "11-Kinematic-Compare/outputs/single.json",
+      "bytes": 265932,
+      "sha256": "7aab471fe6e1df90e3ee2e139c44f83d501d7cef91008367c56fa4b30e608d96"
+    },
+    {
+      "path": "11-Kinematic-Compare/outputs/web-geometry-check.json",
+      "bytes": 376,
+      "sha256": "9e70e7497974cf88b4cc49a17bddf520042fbf7d696919673f9962e8ab41436d"
+    },
+    {
+      "path": "11-Kinematic-Compare/README.md",
+      "bytes": 2248,
+      "sha256": "65f4c9ab0c863ff79e6fbdf4947e9822ab3bbfc8d39b9fd03832689077da5de9"
+    },
+    {
+      "path": "13-Interactive-Controller/audit_runtime.py",
+      "bytes": 3200,
+      "sha256": "d659a1fa008af179b579a54c8601721222959ae52463a4a85ac786d3d4de7fb3"
+    },
+    {
+      "path": "13-Interactive-Controller/browser-test.html",
+      "bytes": 2444,
+      "sha256": "7bff79b36347223db8e0632c68ecfe706c4b2ca9c9975265f9c34c70707b6145"
+    },
+    {
+      "path": "13-Interactive-Controller/browser_check.py",
+      "bytes": 1553,
+      "sha256": "5c368f1adbbe1f32347a05ed74b9cfdbadcb0ba36909f2895bcf375aa4666a9d"
+    },
+    {
+      "path": "13-Interactive-Controller/build_library.py",
+      "bytes": 10492,
+      "sha256": "7b49ba846520ed19d8e6276265b5fb95c817739603afe592ddd855537694795a"
+    },
+    {
+      "path": "13-Interactive-Controller/build_release.py",
+      "bytes": 8243,
+      "sha256": "d2327be4369ac592ee911c21d30086a2f2796f2c7ca786874b6f19535172f84e"
+    },
+    {
+      "path": "13-Interactive-Controller/check_actions.mjs",
+      "bytes": 1600,
+      "sha256": "df6d6a81d19730380ec04564cbbc3e59182943ced13bb808e183df1cf9573abb"
+    },
+    {
+      "path": "13-Interactive-Controller/check_geometry.mjs",
+      "bytes": 1316,
+      "sha256": "93cafb9e80c398b9a6e76bc22e57ea88b3af4b5e1c2d00647219be56852dbfe4"
+    },
+    {
+      "path": "13-Interactive-Controller/check_runtime.mjs",
+      "bytes": 3125,
+      "sha256": "b137b7eb2b65a6143d6c343c90f7aa3346a7e55dc8a6dfb101f98e9fa01d64b2"
+    },
+    {
+      "path": "13-Interactive-Controller/check_visual.mjs",
+      "bytes": 2050,
+      "sha256": "24f20fe58e4d459b3ad85ef49bca2d162bc9992aa67a804cd07beed14d83fc29"
+    },
+    {
+      "path": "13-Interactive-Controller/extract-quaternius.mjs",
+      "bytes": 8759,
+      "sha256": "5b215945aa37092c5733523c93123048a259afa0437b22979a9a3d1dc9444280"
+    },
+    {
+      "path": "13-Interactive-Controller/fit_extra_actions.py",
+      "bytes": 9565,
+      "sha256": "287a706e8854fe0e91488924a359e5b6025722e2d23ac25fe2c7c0062b3efc44"
+    },
+    {
+      "path": "13-Interactive-Controller/geometry-tests.json",
+      "bytes": 126,
+      "sha256": "3c5873a34e7086f08895d91907720bf8d2a43aaf4f8be24411399567b47eead7"
+    },
+    {
+      "path": "13-Interactive-Controller/inputs/accelerate-120hz.json",
+      "bytes": 85426,
+      "sha256": "ecd28984c667eee939f73f90a34748b3cf26364d5d25e4fab84304aef874f5e7"
+    },
+    {
+      "path": "13-Interactive-Controller/inputs/extraction-audit.json",
+      "bytes": 2008,
+      "sha256": "677e5b79df85286fdad9741a5e7c3f9ccd0644359bb071010736e15e2fbf8452"
+    },
+    {
+      "path": "13-Interactive-Controller/inputs/idle-120hz.json",
+      "bytes": 220314,
+      "sha256": "9466a5ddc1d40c1d92b7dbd281f267491dafbe19bbc60bf835b16b9f37619e7e"
+    },
+    {
+      "path": "13-Interactive-Controller/inputs/jump-prepare-120hz.json",
+      "bytes": 120362,
+      "sha256": "756512a20747bcccfdf9a12df6ffbc73dbbe102f602022319ef493fc1f13ba86"
+    },
+    {
+      "path": "13-Interactive-Controller/inputs/landing-120hz.json",
+      "bytes": 112849,
+      "sha256": "32756a2dcd4f8b4722c4d6da477950bdf9a31b7e2b04738429d89e997b2bc0d5"
+    },
+    {
+      "path": "13-Interactive-Controller/inputs/low-hold-120hz.json",
+      "bytes": 258793,
+      "sha256": "740083b8c386cfab38826dfd51bb779e187bdffe532590610a0d2714cf4bdd9b"
+    },
+    {
+      "path": "13-Interactive-Controller/inputs/low-move-120hz.json",
+      "bytes": 177420,
+      "sha256": "aa9fad57925652fd3273ea6bd60ef2c2479e0170c1506d017072e8661e25ec38"
+    },
+    {
+      "path": "13-Interactive-Controller/inputs/slow-shift-120hz.json",
+      "bytes": 120021,
+      "sha256": "90ddf475bd5fee1f7f3c328caceebceae6f447490b9bdb96166f204d45f18cd1"
+    },
+    {
+      "path": "13-Interactive-Controller/inputs/sources.json",
+      "bytes": 5160,
+      "sha256": "d4715393ec8a0d985a65bdb5475a57051a31527e067445a7b325ce7ec81fa364"
+    },
+    {
+      "path": "13-Interactive-Controller/native-audit.json",
+      "bytes": 3887,
+      "sha256": "f01cccf860adeb0087e2a9c9480b71fe3b7866390f614e5af80d881913c7a079"
+    },
+    {
+      "path": "13-Interactive-Controller/outputs/cc0-idle-tasks.json",
+      "bytes": 48631,
+      "sha256": "e2ee464646c3f124133ebce9eda5116e41361daa5f4ac2a2dd3d941eea50ca73"
+    },
+    {
+      "path": "13-Interactive-Controller/outputs/cc0-land-tasks.json",
+      "bytes": 32836,
+      "sha256": "21a6f4ae6fe25d83b3452a7a6f39f0073c5a8c0619016447b7e25371d0ea3d86"
+    },
+    {
+      "path": "13-Interactive-Controller/outputs/cc0-low-hold-tasks.json",
+      "bytes": 47585,
+      "sha256": "94f041206a1eb5246639ffcfa2ea881d28cac4a401b9242e08a88b9c73165b74"
+    },
+    {
+      "path": "13-Interactive-Controller/outputs/cc0-low-move-tasks.json",
+      "bytes": 50774,
+      "sha256": "d9dea1fcb28ff7053e3ef04e1cd2659d699fe6c0696819c1c738cdf564a5dd24"
+    },
+    {
+      "path": "13-Interactive-Controller/outputs/cc0-prepare-tasks.json",
+      "bytes": 26231,
+      "sha256": "90e5252f9b2135b4b7289a9ccbfe714e9cefb259b05b61f84a6ec5f2e27bfaf4"
+    },
+    {
+      "path": "13-Interactive-Controller/outputs/cc0-start-tasks.json",
+      "bytes": 29239,
+      "sha256": "c65b7d3de0dc1c42543980c1201ef5e598c2c34deb604626ffd9a4a5da7be9ea"
+    },
+    {
+      "path": "13-Interactive-Controller/outputs/cc0-stop-tasks.json",
+      "bytes": 38986,
+      "sha256": "caa6ddfad5b8b476f9ec611689e3912e8d09bd3c5545d8ac82436153d8a52dec"
+    },
+    {
+      "path": "13-Interactive-Controller/outputs/cc0-weight-shift-tasks.json",
+      "bytes": 36838,
+      "sha256": "7a4fba5556f0bdc2ac2b7f86d91defff1d6cc8abee0e2bbbd9040377bfd6a886"
+    },
+    {
+      "path": "13-Interactive-Controller/README.md",
+      "bytes": 6555,
+      "sha256": "47f15564de1d1b095ebd2fcae28f13803669114dba65ecec8cdc6be5da517322"
+    },
+    {
+      "path": "13-Interactive-Controller/runtime-records.json.gz",
+      "bytes": 2886185,
+      "sha256": "efedd0a7df2c84607bf9237e384b946a9dd1e10931bf2e6ab9edc06630e348a1"
+    },
+    {
+      "path": "13-Interactive-Controller/runtime-report.json",
+      "bytes": 3131,
+      "sha256": "ac9a373795e182f17f2cdcc8f4bcabd672baaa341bd6613f08147e5615b8314d"
+    },
+    {
+      "path": "13-Interactive-Controller/serve.py",
+      "bytes": 847,
+      "sha256": "7a87a3dd3882f31bc88f2a573bd4b06239ff9d57c944b2111d3f27e1238329a9"
+    },
+    {
+      "path": "13-Interactive-Controller/stage1-report.json",
+      "bytes": 350,
+      "sha256": "6a42e10db18bac1b673604689d9e863f5eb47486c79a2a3b5b552d44e65e2f32"
+    },
+    {
+      "path": "13-Interactive-Controller/visual-tests.json",
+      "bytes": 90,
+      "sha256": "a2a93c5825c923c3b86e1ba75ea45b7aa0adae356ca3c25df56518596f3c76ca"
+    },
+    {
       "path": "build_toolkit.py",
       "bytes": 4579,
       "sha256": "b99efe8092a3692e39eb0174544f57cd1b06a48f3ebb6bbcacb8829d0c42293e"
     },
     {
       "path": "README.md",
-      "bytes": 5967,
-      "sha256": "473f6395dce81eef418cbf251e561bde9c570dba1c70eaab46a3ad6065b07708"
+      "bytes": 6212,
+      "sha256": "58e66a2e971186b6de796138787401716ec1d151f9f095e2a71c2f905681af23"
     },
     {
       "path": "requirements.txt",
@@ -797,15 +1057,20 @@
       "sha256": "c190ed819ef5cfda40fbb5b9539860857e62ea9ac1765d3b113e5d0da9f66403"
     },
     {
+      "path": "skill/wheeled-motion-retarget/references/interaction-controller.md",
+      "bytes": 5072,
+      "sha256": "4e018a6d84bcdbbe916273b73b1ac9a5198eb8ee50187ac6e04e03232af737cc"
+    },
+    {
       "path": "skill/wheeled-motion-retarget/references/robot-contract.md",
       "bytes": 2524,
       "sha256": "a1cfec3d884b45d2b10624078aff8b59c6a5945486f731a84efa796b67004695"
     },
     {
       "path": "skill/wheeled-motion-retarget/SKILL.md",
-      "bytes": 4666,
-      "sha256": "eea8e9b2160196eb45fc787c5225f9b4b9d35b6af6d1ef1654af2065dcbdd995"
+      "bytes": 5298,
+      "sha256": "fe2f7d926def131ff24125e8c54fb4a1cf83a75c1c213d05878392de8cb35d4e"
     }
   ],
-  "excluded": "Unity scenes deferred; no application installers, venv, credentials, caches or logs included"
+  "runtime": "../controller/ is authoritative; 04-Web-Demo/dist is the retained v0.2 snapshot. Original v0.2 ZIP is immutable; v0.3 is an independent library ZIP."
 }

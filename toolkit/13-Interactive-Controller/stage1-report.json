@@ -1,0 +1,16 @@
+{
+  "stage": 1,
+  "sourceClipsAdded": 7,
+  "robotClipsAdded": 8,
+  "totalRobotClips": 15,
+  "jumpPhases": [
+    "prepare",
+    "takeoff",
+    "flight",
+    "landing",
+    "recover"
+  ],
+  "queueLocksVerified": true,
+  "allGraphSegmentsResolved": true,
+  "scope": "source extraction, robot-specific fitting and phase graph; no dynamic balance claim"
+}

@@ -2,3 +2,8 @@
 Thumbs.db
 __pycache__/
 *.log
+browser-check*/
+smoke-package/
+runtime-records.json
+browser-rendered.html
+_interactive-qa.html

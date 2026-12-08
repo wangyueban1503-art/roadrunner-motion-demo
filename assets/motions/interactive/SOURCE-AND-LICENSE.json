@@ -1,0 +1,172 @@
+{
+  "schema": "quaternius-source-task-manifest/1",
+  "provenance": {
+    "creator": "Quaternius",
+    "pack": "Universal Animation Library (free subset)",
+    "license": "CC0-1.0",
+    "officialUrl": "https://quaternius.com/packs/universalanimationlibrary.html",
+    "downloadedUrl": "https://raw.githubusercontent.com/pmndrs/ecctrl/e2cab804f9f15661a642e76f52d09f0b2db63f35/public/AnimationLibrary.glb",
+    "licenseEvidence": "https://github.com/pmndrs/ecctrl/blob/e2cab804f9f15661a642e76f52d09f0b2db63f35/NOTICE",
+    "originalFilename": "Quaternius-AnimationLibrary.glb",
+    "sha256": "1b7bf67866360665426bb99e4c71bd619f19b408453c24e30f0c3071601eee5c",
+    "bytes": 6671104,
+    "extraction": "Original GLB node hierarchy + animation channels, CPU AnimationMixer sampled at 120 Hz. Y-up, metres as authored. Floor and initial planar root normalized. Support is a height-based hypothesis, not measured ground forces.",
+    "limitations": "Human clips are source-task references only. Walk/jog require rolling robot task adaptation; no claim of robot walking/running. Jump_Start/Jump_Land are isolated human phases, not proof of robot jump or landing capability."
+  },
+  "clips": [
+    {
+      "id": "quaternius-idle",
+      "animation": "Idle_Loop",
+      "name": "待机微调",
+      "file": "idle-120hz.json",
+      "duration": 2.5,
+      "samples": 301,
+      "legLength": 0.82978964,
+      "sha256": "9466a5ddc1d40c1d92b7dbd281f267491dafbe19bbc60bf835b16b9f37619e7e",
+      "singleSupportFrames": 0,
+      "flightFrames": 0,
+      "kneeRange": [
+        [
+          0.35944532530184403,
+          0.47507463262865607
+        ],
+        [
+          0.24651025875154242,
+          0.3970372141428695
+        ]
+      ]
+    },
+    {
+      "id": "quaternius-low-move",
+      "animation": "Crouch_Fwd_Loop",
+      "name": "低姿态移动",
+      "file": "low-move-120hz.json",
+      "duration": 2,
+      "samples": 241,
+      "legLength": 0.82978959,
+      "sha256": "aa9fad57925652fd3273ea6bd60ef2c2479e0170c1506d017072e8661e25ec38",
+      "singleSupportFrames": 196,
+      "flightFrames": 3,
+      "kneeRange": [
+        [
+          1.6478097406303536,
+          2.297500897640954
+        ],
+        [
+          1.5400852552964857,
+          2.3350078958460863
+        ]
+      ]
+    },
+    {
+      "id": "quaternius-low-hold",
+      "animation": "Crouch_Idle_Loop",
+      "name": "低姿态保持",
+      "file": "low-hold-120hz.json",
+      "duration": 2.933333397,
+      "samples": 354,
+      "legLength": 0.829789581,
+      "sha256": "740083b8c386cfab38826dfd51bb779e187bdffe532590610a0d2714cf4bdd9b",
+      "singleSupportFrames": 354,
+      "flightFrames": 0,
+      "kneeRange": [
+        [
+          1.6223814541312223,
+          1.6497482935882715
+        ],
+        [
+          2.3106373094987993,
+          2.3226399813897536
+        ]
+      ]
+    },
+    {
+      "id": "quaternius-jump-prepare",
+      "animation": "Jump_Start",
+      "name": "起跳准备",
+      "file": "jump-prepare-120hz.json",
+      "duration": 1.333333373,
+      "samples": 162,
+      "legLength": 0.829789624,
+      "sha256": "756512a20747bcccfdf9a12df6ffbc73dbbe102f602022319ef493fc1f13ba86",
+      "singleSupportFrames": 48,
+      "flightFrames": 101,
+      "kneeRange": [
+        [
+          0.2431216248490768,
+          2.3895601893153056
+        ],
+        [
+          0.004899544174110158,
+          2.088237549894152
+        ]
+      ]
+    },
+    {
+      "id": "quaternius-landing",
+      "animation": "Jump_Land",
+      "name": "落地缓冲",
+      "file": "landing-120hz.json",
+      "duration": 1.266666651,
+      "samples": 153,
+      "legLength": 0.829789628,
+      "sha256": "32756a2dcd4f8b4722c4d6da477950bdf9a31b7e2b04738429d89e997b2bc0d5",
+      "singleSupportFrames": 0,
+      "flightFrames": 5,
+      "kneeRange": [
+        [
+          0.3683959257544001,
+          2.082943424046559
+        ],
+        [
+          0.24651822559185607,
+          2.253496407329518
+        ]
+      ]
+    },
+    {
+      "id": "quaternius-slow-shift",
+      "animation": "Walk_Loop",
+      "name": "慢速重心转换参考",
+      "file": "slow-shift-120hz.json",
+      "duration": 1.333333373,
+      "samples": 162,
+      "legLength": 0.829789621,
+      "sha256": "90ddf475bd5fee1f7f3c328caceebceae6f447490b9bdb96166f204d45f18cd1",
+      "singleSupportFrames": 132,
+      "flightFrames": 30,
+      "kneeRange": [
+        [
+          0.24289215662123315,
+          1.5355513340565214
+        ],
+        [
+          0.17925746257545233,
+          1.512366274638685
+        ]
+      ]
+    },
+    {
+      "id": "quaternius-accelerate",
+      "animation": "Jog_Fwd_Loop",
+      "name": "加速节奏参考",
+      "file": "accelerate-120hz.json",
+      "duration": 0.933333337,
+      "samples": 114,
+      "legLength": 0.829789618,
+      "sha256": "ecd28984c667eee939f73f90a34748b3cf26364d5d25e4fab84304aef874f5e7",
+      "singleSupportFrames": 42,
+      "flightFrames": 72,
+      "kneeRange": [
+        [
+          0.005282562483005788,
+          2.2580257316526056
+        ],
+        [
+          0.005282082107079727,
+          2.204527597850043
+        ]
+      ]
+    }
+  ]
+}

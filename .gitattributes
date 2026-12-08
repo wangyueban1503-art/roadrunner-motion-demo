@@ -6,3 +6,5 @@ assets/motions/complex/*.amc -text
 assets/motions/complex/*.bvh -text
 toolkit/** -text
 releases/*.zip binary
+controller/** -text
+assets/motions/interactive/** -text

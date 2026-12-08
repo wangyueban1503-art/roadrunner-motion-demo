@@ -1,0 +1,258 @@
+{
+  "schema": "interactive-library-validation/1",
+  "version": "0.3.0",
+  "date": "2026-12-08",
+  "sourceClipsAdded": 7,
+  "robotClipsAdded": 8,
+  "robotClipsTotal": 15,
+  "actionGraph": {
+    "stage": 1,
+    "sourceClipsAdded": 7,
+    "robotClipsAdded": 8,
+    "totalRobotClips": 15,
+    "jumpPhases": [
+      "prepare",
+      "takeoff",
+      "flight",
+      "landing",
+      "recover"
+    ],
+    "queueLocksVerified": true,
+    "allGraphSegmentsResolved": true,
+    "scope": "source extraction, robot-specific fitting and phase graph; no dynamic balance claim"
+  },
+  "geometryKernel": {
+    "nativeCollisionFixtures": 97,
+    "collidingFixtures": 5,
+    "C2BoundaryMaxError": 1.819100425848319e-13,
+    "passed": true
+  },
+  "nativeRuntime": {
+    "schema": "controller-native-audit/1",
+    "rate": 120,
+    "scope": "9 CAD convex envelopes, 24 non-neighbour pairs, original assembly exclusions. No mj_step, torque or physical balance claim.",
+    "cases": {
+      "idle": {
+        "frames": 960,
+        "floorGapMinM": 0.00036270584632136504,
+        "selfClearanceMinM": 0.03,
+        "supportGapMaxM": 0.00039999999899231753,
+        "lateralSpeedMaxMps": 0.0,
+        "jointLimitExcessRad": 0.0,
+        "flightGapMinM": null,
+        "jointSpeedMaxRadps": 7.105427357601002e-15,
+        "jointAccelerationMaxRadps2": 4.2632564145608435e-13,
+        "jointJerkP99Radps3": 3.9968028886505565e-13,
+        "guardedFrames": 0,
+        "passedGeometry": true,
+        "passedRolling": true
+      },
+      "drive-turn-stop": {
+        "frames": 960,
+        "floorGapMinM": 0.0002754107698767147,
+        "selfClearanceMinM": 0.03,
+        "supportGapMaxM": 0.0004169023039831271,
+        "lateralSpeedMaxMps": 0.008092751364865458,
+        "jointLimitExcessRad": 0.0,
+        "flightGapMinM": null,
+        "jointSpeedMaxRadps": 1.8000000000000114,
+        "jointAccelerationMaxRadps2": 8.0,
+        "jointJerkP99Radps3": 34.999999999986045,
+        "guardedFrames": 0,
+        "passedGeometry": true,
+        "passedRolling": true
+      },
+      "lateral": {
+        "frames": 960,
+        "floorGapMinM": 0.00028055730986521754,
+        "selfClearanceMinM": 0.03,
+        "supportGapMaxM": 0.00041688099355378927,
+        "lateralSpeedMaxMps": 0.02107297697520084,
+        "jointLimitExcessRad": 0.0,
+        "flightGapMinM": null,
+        "jointSpeedMaxRadps": 1.8000000000000114,
+        "jointAccelerationMaxRadps2": 8.000000000000853,
+        "jointJerkP99Radps3": 35.000000000081606,
+        "guardedFrames": 0,
+        "passedGeometry": true,
+        "passedRolling": true
+      },
+      "crouch-move": {
+        "frames": 960,
+        "floorGapMinM": 0.00011935626165291563,
+        "selfClearanceMinM": 0.03,
+        "supportGapMaxM": 0.00043453616184205984,
+        "lateralSpeedMaxMps": 0.020421034854249655,
+        "jointLimitExcessRad": 0.0,
+        "flightGapMinM": null,
+        "jointSpeedMaxRadps": 1.939738865437377,
+        "jointAccelerationMaxRadps2": 12.000000000000647,
+        "jointJerkP99Radps3": 119.99999999999628,
+        "guardedFrames": 0,
+        "passedGeometry": true,
+        "passedRolling": true
+      },
+      "jump-queue": {
+        "frames": 1920,
+        "floorGapMinM": 0.00010113932495769973,
+        "selfClearanceMinM": 0.03,
+        "supportGapMaxM": 0.001165434915470491,
+        "lateralSpeedMaxMps": 0.02293915801066719,
+        "jointLimitExcessRad": 0.0,
+        "flightGapMinM": 0.00286578291900505,
+        "jointSpeedMaxRadps": 1.9343672554025773,
+        "jointAccelerationMaxRadps2": 11.999669978389957,
+        "jointJerkP99Radps3": 82.59805777268478,
+        "guardedFrames": 0,
+        "passedGeometry": true,
+        "passedRolling": true
+      },
+      "single": {
+        "frames": 960,
+        "floorGapMinM": 3.5982918422897137e-05,
+        "selfClearanceMinM": 0.03,
+        "supportGapMaxM": 0.0024504935381392326,
+        "lateralSpeedMaxMps": 0.029215107480379574,
+        "jointLimitExcessRad": 0.0,
+        "flightGapMinM": null,
+        "jointSpeedMaxRadps": 1.799999999999912,
+        "jointAccelerationMaxRadps2": 7.837251276686878,
+        "jointJerkP99Radps3": 35.000000000000014,
+        "guardedFrames": 0,
+        "passedGeometry": true,
+        "passedRolling": true
+      },
+      "click": {
+        "frames": 960,
+        "floorGapMinM": 0.0003497680932563335,
+        "selfClearanceMinM": 0.03,
+        "supportGapMaxM": 0.00041916272719245973,
+        "lateralSpeedMaxMps": 0.01661388920883371,
+        "jointLimitExcessRad": 0.0,
+        "flightGapMinM": null,
+        "jointSpeedMaxRadps": 1.6466602921495053,
+        "jointAccelerationMaxRadps2": 7.441740866581114,
+        "jointJerkP99Radps3": 35.00000000000252,
+        "guardedFrames": 0,
+        "passedGeometry": true,
+        "passedRolling": true
+      }
+    },
+    "allPassedGeometryAndRolling": true
+  },
+  "visualConsistency": {
+    "poses": 455,
+    "wheelCenterDifferenceMaxM": 5.1408010253176905e-09,
+    "passed": true
+  },
+  "browserInputs": {
+    "passed": true,
+    "checks": [
+      "keyboard press/release",
+      "continuous crouch amount",
+      "action request button",
+      "click target navigation",
+      "ground raycast click",
+      "blur clears keys and pauses"
+    ]
+  },
+  "newClipFits": [
+    {
+      "id": "cc0-idle",
+      "supportGapMaxM": 0.00040150701341700595,
+      "floorGapMinM": 0.0003564866807866246,
+      "selfClearanceMinM": 0.03,
+      "lateralSpeedMaxMps": 1.4919818942609783e-06,
+      "sampleRate": 120,
+      "passed": true,
+      "seconds": 7.5917181968688965
+    },
+    {
+      "id": "cc0-land",
+      "supportGapMaxM": 0.0004075863257766571,
+      "floorGapMinM": 0.0003521219748497742,
+      "selfClearanceMinM": 0.03,
+      "lateralSpeedMaxMps": 1.5968180339822957e-05,
+      "sampleRate": 120,
+      "passed": true,
+      "seconds": 6.948547601699829
+    },
+    {
+      "id": "cc0-low-hold",
+      "supportGapMaxM": 0.0004001483047858245,
+      "floorGapMinM": 0.00034822041011676325,
+      "selfClearanceMinM": 0.03,
+      "lateralSpeedMaxMps": 1.369265668377793e-07,
+      "sampleRate": 120,
+      "passed": true,
+      "seconds": 6.557129383087158
+    },
+    {
+      "id": "cc0-low-move",
+      "supportGapMaxM": 0.00040477108381676424,
+      "floorGapMinM": 0.00036389729621420785,
+      "selfClearanceMinM": 0.03,
+      "lateralSpeedMaxMps": 6.227290414238263e-06,
+      "sampleRate": 120,
+      "passed": true,
+      "seconds": 8.49988603591919
+    },
+    {
+      "id": "cc0-prepare",
+      "supportGapMaxM": 0.00040944440777095775,
+      "floorGapMinM": 9.545816654842748e-05,
+      "selfClearanceMinM": 0.03,
+      "lateralSpeedMaxMps": 3.967187335511797e-05,
+      "sampleRate": 120,
+      "passed": true,
+      "seconds": 14.171839714050293
+    },
+    {
+      "id": "cc0-start",
+      "supportGapMaxM": 0.0004197619938492922,
+      "floorGapMinM": 0.00031152195375384883,
+      "selfClearanceMinM": 0.03,
+      "lateralSpeedMaxMps": 4.1016151852750204e-05,
+      "sampleRate": 120,
+      "passed": true,
+      "seconds": 13.405279636383057
+    },
+    {
+      "id": "cc0-stop",
+      "supportGapMaxM": 0.000417935681899205,
+      "floorGapMinM": 0.00025957619546400357,
+      "selfClearanceMinM": 0.03,
+      "lateralSpeedMaxMps": 7.006997314019467e-05,
+      "sampleRate": 120,
+      "passed": true,
+      "seconds": 14.68082046508789
+    },
+    {
+      "id": "cc0-weight-shift",
+      "supportGapMaxM": 0.00041794793960053117,
+      "floorGapMinM": 0.0002593585612651744,
+      "selfClearanceMinM": 0.03,
+      "lateralSpeedMaxMps": 7.040791199613928e-05,
+      "sampleRate": 120,
+      "passed": true,
+      "seconds": 15.611274242401123
+    }
+  ],
+  "recordingSha256": "efedd0a7df2c84607bf9237e384b946a9dd1e10931bf2e6ab9edc06630e348a1",
+  "librarySha256": "3e35e16212f231246123879ed00cbbadc5085f2f85a82d0a8212a577b0453ae8",
+  "runtimeHashes": {
+    "controller.mjs": "bf02c8db58e43e8009ddcd092f7e0c528249a895f418f57809f4b007e011388e",
+    "geometry.mjs": "00d7b4d1602254025d7b6f083ba11a759b29fe8937539bc9ef78af36ab475d93",
+    "pose-adapter.mjs": "1fb0dba2ff767665be299566f25fe6eed8ecdb354f6903c0bd87419dda862b0f",
+    "quintic.mjs": "7a3f84d902bd9621cf1357d8d1a279abb923b5865d71f92b0dc2efb20c865b61",
+    "scheduler.mjs": "51e551fe5a93e59352067f51519fc0e63d485d6a9454a84082c8db1416dea339",
+    "view.mjs": "6df08dbde8a2af5bce1ba5426e961ddf6c2b5f6d9f4c58dac757647019c757a5"
+  },
+  "validationClass": "kinematic-geometry-only; no physical balance or torque claim; flat ground only; finite tested inputs",
+  "notCompleted": [
+    "terrain import/navigation meshes",
+    "arbitrary-robot retargeting",
+    "trained stabilization policy",
+    "real-world execution validation"
+  ]
+}

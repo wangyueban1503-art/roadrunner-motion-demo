@@ -27,3 +27,7 @@ Produce traceable robot motion from measured reference data. Preserve the user's
 Read [references/robot-contract.md](references/robot-contract.md) before adapting another robot or extending the data schema. Use the packaged scripts for the existing Roadrunner reconstruction and modify configuration/builders for a different mechanism. Matching names is insufficient to validate a new robot.
 
 Before delivery, verify source-to-trajectory provenance, joint/coordinate consistency, physical-vs-kinematic labeling and the files actually served by the site. Do not claim a learned stabilizer has been trained or a factory model has been reproduced unless there is specific evidence.
+
+## Interactive composition
+
+For player control, action sequences, transitions or terrain adaptation, read [references/interaction-controller.md](references/interaction-controller.md). The implemented flat-ground kinematic library is the repository's `controller/`, with source extraction, fitting and reproducible audits in `toolkit/13-Interactive-Controller/`. The earlier `12-Interactive-Motion-Plan/` remains research material, not the current implementation. First expand and fit missing source tasks and phase metadata, then validate constrained transitions, and only then connect inputs when the user requests this sequence.
