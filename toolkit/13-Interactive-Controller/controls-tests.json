@@ -1,0 +1,75 @@
+{
+  "cases": [
+    {
+      "name": "follow-right",
+      "headingErrorRad": 0.00003068057297972437,
+      "firstJumpState": "idle",
+      "firstAirSeconds": null,
+      "maxWheelClearanceM": 0.0004118690136807895,
+      "completedSeconds": null,
+      "blocked": 0,
+      "movedBeforeBodyAligned": true
+    },
+    {
+      "name": "follow-reverse",
+      "headingErrorRad": 0.027659485759010227,
+      "firstJumpState": "idle",
+      "firstAirSeconds": null,
+      "maxWheelClearanceM": 0.0004118690241484337,
+      "completedSeconds": null,
+      "blocked": 0,
+      "movedBeforeBodyAligned": true
+    },
+    {
+      "name": "locked-reverse",
+      "headingErrorRad": 0,
+      "firstJumpState": "idle",
+      "firstAirSeconds": null,
+      "maxWheelClearanceM": 0.0004118690030302267,
+      "completedSeconds": null,
+      "blocked": 0,
+      "movedBeforeBodyAligned": true
+    },
+    {
+      "name": "jump-idle",
+      "headingErrorRad": 0,
+      "firstJumpState": "jump",
+      "firstAirSeconds": 0.15833333333333333,
+      "maxWheelClearanceM": 0.13973963916267682,
+      "completedSeconds": 0.8583333333333327,
+      "blocked": 0,
+      "movedBeforeBodyAligned": true
+    },
+    {
+      "name": "jump-moving",
+      "headingErrorRad": 1.1421955159462984e-8,
+      "firstJumpState": "jump",
+      "firstAirSeconds": 0.158333333333333,
+      "maxWheelClearanceM": 0.13973963916267682,
+      "completedSeconds": 0.8583333333333305,
+      "blocked": 0,
+      "movedBeforeBodyAligned": true
+    },
+    {
+      "name": "jump-top-speed",
+      "headingErrorRad": 0,
+      "firstJumpState": "jump",
+      "firstAirSeconds": 0.158333333333333,
+      "maxWheelClearanceM": 0.13973963916267682,
+      "completedSeconds": 0.8583333333333305,
+      "blocked": 0,
+      "movedBeforeBodyAligned": false
+    },
+    {
+      "name": "jump-locked",
+      "headingErrorRad": 0,
+      "firstJumpState": "jump",
+      "firstAirSeconds": 0.158333333333333,
+      "maxWheelClearanceM": 0.13973963916267687,
+      "completedSeconds": 0.8583333333333305,
+      "blocked": 0,
+      "movedBeforeBodyAligned": true
+    }
+  ],
+  "passed": true
+}

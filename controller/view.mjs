@@ -1,7 +1,7 @@
 import * as T from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import {RobotController} from './controller.mjs';
+import {RobotController} from './controller.mjs?v=0.3.1';
 import {createPoseAdapter} from './pose-adapter.mjs';
 const $=id=>document.getElementById(id),host=$('scene'),keys=new Set();
 const labels={idle:'待机',start:'启动',stop:'减速恢复',locomotion:'滑行',crouch:'蹲低',single:'单腿滑行',jump:'跳跃',prepare:'准备下蹲',takeoff:'起跳',flight:'空中',landing:'落地缓冲',recover:'恢复',enter:'进入',glide:'滑行',hold:'保持',preview:'单段适配预览'};
@@ -14,7 +14,7 @@ function readInput(){
  if(sequence){const t=motor.time-sequence.start;while(sequence.index<sequence.steps.length&&sequence.steps[sequence.index].time<=t){const s=sequence.steps[sequence.index++];if(s.intent)motor.setIntent(s.intent);if(s.action)motor.request(s.action);}if(sequence.index===sequence.steps.length)sequence=null;return;}
  const h=(keys.has('KeyD')?1:0)-(keys.has('KeyA')?1:0),f=(keys.has('KeyW')?1:0)-(keys.has('KeyS')?1:0),turn=(keys.has('KeyQ')?1:0)-(keys.has('KeyE')?1:0),speed=Number($('speed').value);
  const forward=new T.Vector3();camera.getWorldDirection(forward);forward.y=0;forward.normalize();const right=new T.Vector3().crossVectors(forward,new T.Vector3(0,1,0));const v=forward.multiplyScalar(f).add(right.multiplyScalar(h));if(v.length()>0)v.normalize().multiplyScalar(speed);
- motor.setIntent({velocity:[v.x,-v.z],turn,crouch:keys.has('KeyC')?1:Number($('crouch').value),stance:$('stance').value,manual:!!(h||f||turn)});
+ motor.setIntent({velocity:[v.x,-v.z],turn,crouch:keys.has('KeyC')?1:Number($('crouch').value),stance:$('stance').value,lockFacing:$('lock-facing').checked,manual:!!(h||f||turn)});
 }
 function refresh(){
  const s=motor.snapshot();$('state').textContent=labels[s.state]||s.state;$('queue').textContent=s.queue.map(x=>labels[x]||x).join(' → ')||'无';
@@ -42,10 +42,10 @@ async function init(){
  const ray=new T.Raycaster(),floor=new T.Plane(new T.Vector3(0,1,0),0);let down;
  host.addEventListener('pointerdown',e=>{if(e.button===0){host.focus({preventScroll:true});down={x:e.clientX,y:e.clientY,id:e.pointerId};}});
  host.addEventListener('pointercancel',()=>{down=null;});host.addEventListener('pointerup',e=>{const p=down;down=null;if(!p||p.id!==e.pointerId||Math.hypot(p.x-e.clientX,p.y-e.clientY)>7)return;const b=host.getBoundingClientRect();ray.setFromCamera(new T.Vector2((e.clientX-b.left)/b.width*2-1,1-(e.clientY-b.top)/b.height*2),camera);const hit=ray.ray.intersectPlane(floor,new T.Vector3());if(hit){manual();motor.moveTo(hit.x,-hit.z);motor.paused=false;$('pause').textContent='暂停';}});
- document.addEventListener('keydown',e=>{if(document.activeElement!==host&&!host.contains(document.activeElement))return;if(!['KeyW','KeyA','KeyS','KeyD','KeyQ','KeyE','KeyC','Space','KeyR','Escape'].includes(e.code))return;e.preventDefault();manual();if(!e.repeat){if(e.code==='Space')motor.request('jump');if(e.code==='KeyR')motor.request('single');if(e.code==='Escape')motor.cancel();}keys.add(e.code);motor.paused=false;$('pause').textContent='暂停';});
+ document.addEventListener('keydown',e=>{if(document.activeElement!==host&&!host.contains(document.activeElement))return;if(!['KeyW','KeyA','KeyS','KeyD','KeyQ','KeyE','KeyC','KeyF','Space','KeyR','Escape'].includes(e.code))return;e.preventDefault();if(e.code==='KeyF'){if(!e.repeat){$('lock-facing').checked=!$('lock-facing').checked;motor.setIntent({lockFacing:$('lock-facing').checked});}return;}sequence=null;if(['KeyW','KeyA','KeyS','KeyD','KeyQ','KeyE'].includes(e.code))manual();if(!e.repeat){if(e.code==='Space')motor.request('jump');if(e.code==='KeyR')motor.request('single');if(e.code==='Escape')motor.cancel();}keys.add(e.code);motor.paused=false;$('pause').textContent='暂停';});
  document.addEventListener('keyup',e=>keys.delete(e.code));window.addEventListener('blur',clearInput);document.addEventListener('visibilitychange',()=>{if(document.hidden)clearInput();last=0;accumulator=0;});
- document.querySelectorAll('[data-action]').forEach(b=>b.onclick=()=>{manual();motor.request(b.dataset.action);motor.paused=false;host.focus({preventScroll:true});});
- $('speed').oninput=()=>{$('speed-value').textContent=Number($('speed').value).toFixed(2)+' m/s';};$('crouch').oninput=manual;$('stance').onchange=manual;
+ document.querySelectorAll('[data-action]').forEach(b=>b.onclick=()=>{sequence=null;motor.request(b.dataset.action);motor.paused=false;host.focus({preventScroll:true});});
+ $('speed').oninput=()=>{$('speed-value').textContent=Number($('speed').value).toFixed(2)+' m/s';};$('crouch').oninput=()=>{sequence=null;};$('stance').onchange=manual;$('lock-facing').onchange=()=>motor.setIntent({lockFacing:$('lock-facing').checked});
  $('cancel').onclick=()=>{manual();keys.clear();$('crouch').value='0';motor.cancel();};$('pause').onclick=()=>{motor.paused=!motor.paused;$('pause').textContent=motor.paused?'继续':'暂停';};$('reset').onclick=()=>{manual();keys.clear();motor.reset();$('crouch').value='0';$('pause').textContent='暂停';resetView();};$('view').onclick=resetView;$('export').onclick=download;
  $('sequence').onclick=()=>{keys.clear();motor.reset();motor.paused=false;sequence={start:motor.time,index:0,steps:[{time:0,intent:{velocity:[0,-.12]}},{time:2,intent:{crouch:1}},{time:4,intent:{crouch:0}},{time:5,action:'jump'},{time:5.5,action:'single'},{time:14,intent:{velocity:[0,0]}}]};};
  window.motionStudio={motor,adapter,refresh,keys,readInput,renderer,scene,camera};refresh();requestAnimationFrame(loop);

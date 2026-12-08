@@ -1,5 +1,5 @@
 {
-  "version": "0.3",
+  "version": "0.3.1",
   "files": [
     {
       "path": "02-Blender/Roadrunner-IROS.blend",
@@ -858,8 +858,8 @@
     },
     {
       "path": "13-Interactive-Controller/browser-test.html",
-      "bytes": 2444,
-      "sha256": "7bff79b36347223db8e0632c68ecfe706c4b2ca9c9975265f9c34c70707b6145"
+      "bytes": 2985,
+      "sha256": "6fbc3de01c3fcb85ff79b5c34556b60bf96a583e1048f13c97abceb9fea45368"
     },
     {
       "path": "13-Interactive-Controller/browser_check.py",
@@ -868,18 +868,23 @@
     },
     {
       "path": "13-Interactive-Controller/build_library.py",
-      "bytes": 10492,
-      "sha256": "7b49ba846520ed19d8e6276265b5fb95c817739603afe592ddd855537694795a"
+      "bytes": 10760,
+      "sha256": "fdd7f98f5b566771a5c51e08e09689faec6de819c239ff7e37f1868fbc27e099"
     },
     {
       "path": "13-Interactive-Controller/build_release.py",
-      "bytes": 8243,
-      "sha256": "d2327be4369ac592ee911c21d30086a2f2796f2c7ca786874b6f19535172f84e"
+      "bytes": 8345,
+      "sha256": "a8268475b9641c6873fb20d52b2f25eac0c0fe62890f0270bb1b968a7d31b236"
     },
     {
       "path": "13-Interactive-Controller/check_actions.mjs",
       "bytes": 1600,
       "sha256": "df6d6a81d19730380ec04564cbbc3e59182943ced13bb808e183df1cf9573abb"
+    },
+    {
+      "path": "13-Interactive-Controller/check_controls.mjs",
+      "bytes": 2694,
+      "sha256": "646b49046ff46e80fb359e3a8eb83dd1395c908b16900e7dba3c5488122c2f4d"
     },
     {
       "path": "13-Interactive-Controller/check_geometry.mjs",
@@ -895,6 +900,11 @@
       "path": "13-Interactive-Controller/check_visual.mjs",
       "bytes": 2050,
       "sha256": "24f20fe58e4d459b3ad85ef49bca2d162bc9992aa67a804cd07beed14d83fc29"
+    },
+    {
+      "path": "13-Interactive-Controller/controls-tests.json",
+      "bytes": 2119,
+      "sha256": "82060746cdcf4a5ffbbbcc392b046a259cdfe800b4de0d1ff28ff6989a5920e5"
     },
     {
       "path": "13-Interactive-Controller/extract-quaternius.mjs",
@@ -958,8 +968,8 @@
     },
     {
       "path": "13-Interactive-Controller/native-audit.json",
-      "bytes": 3887,
-      "sha256": "f01cccf860adeb0087e2a9c9480b71fe3b7866390f614e5af80d881913c7a079"
+      "bytes": 7628,
+      "sha256": "3db8897ea3c238bce72fd53dee7aba63829cbf167f08ee33d44706991dc8793a"
     },
     {
       "path": "13-Interactive-Controller/outputs/cc0-idle-tasks.json",
@@ -1003,18 +1013,18 @@
     },
     {
       "path": "13-Interactive-Controller/README.md",
-      "bytes": 6555,
-      "sha256": "47f15564de1d1b095ebd2fcae28f13803669114dba65ecec8cdc6be5da517322"
+      "bytes": 7362,
+      "sha256": "7905dbf029b4868754a79eaba14da5a5250f21ac6abf819f58eb2f56088ccedb"
     },
     {
       "path": "13-Interactive-Controller/runtime-records.json.gz",
-      "bytes": 2886185,
-      "sha256": "efedd0a7df2c84607bf9237e384b946a9dd1e10931bf2e6ab9edc06630e348a1"
+      "bytes": 4692200,
+      "sha256": "3f9192da1539897a7d3e1cece2528de963186f4a3e5e094f56e52d2ed7ee7f8b"
     },
     {
       "path": "13-Interactive-Controller/runtime-report.json",
-      "bytes": 3131,
-      "sha256": "ac9a373795e182f17f2cdcc8f4bcabd672baaa341bd6613f08147e5615b8314d"
+      "bytes": 3172,
+      "sha256": "f060f388b75828105622fe77db9bd2684e3d8d78fac1931ad28b2fdab2de101e"
     },
     {
       "path": "13-Interactive-Controller/serve.py",
@@ -1029,7 +1039,7 @@
     {
       "path": "13-Interactive-Controller/visual-tests.json",
       "bytes": 90,
-      "sha256": "a2a93c5825c923c3b86e1ba75ea45b7aa0adae356ca3c25df56518596f3c76ca"
+      "sha256": "997f0720e614a6c5b1d55f3f559f274ed8d2549246f0c03b47ce31340540a210"
     },
     {
       "path": "build_toolkit.py",
@@ -1038,8 +1048,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 6212,
-      "sha256": "58e66a2e971186b6de796138787401716ec1d151f9f095e2a71c2f905681af23"
+      "bytes": 6214,
+      "sha256": "369908e39253227831a646c3b7dd07871ccdf94954c2bf9534e35d7a3019f6b6"
     },
     {
       "path": "requirements.txt",
@@ -1058,8 +1068,8 @@
     },
     {
       "path": "skill/wheeled-motion-retarget/references/interaction-controller.md",
-      "bytes": 5072,
-      "sha256": "4e018a6d84bcdbbe916273b73b1ac9a5198eb8ee50187ac6e04e03232af737cc"
+      "bytes": 6072,
+      "sha256": "30aa0316ee7855245caa23f0cc563e1ebe3dc4f4674eed2d39e876e914d01469"
     },
     {
       "path": "skill/wheeled-motion-retarget/references/robot-contract.md",

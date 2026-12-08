@@ -1,7 +1,7 @@
 {
-  "version": "0.3.0",
-  "zip": "roadrunner-interactive-library-v0.3.zip",
-  "sha256": "c58d7b66d0dfda117981f7962d5de1fd07bb8bdc93664470de33395682dd2bad",
-  "bytes": 7760343,
-  "files": 127
+  "version": "0.3.1",
+  "zip": "roadrunner-interactive-library-v0.3.1.zip",
+  "sha256": "87bd6a16acb27a79c2965e904347a90cff6e34ac3a54283cefb871349a68283b",
+  "bytes": 9573851,
+  "files": 130
 }

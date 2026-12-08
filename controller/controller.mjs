@@ -1,6 +1,7 @@
-import {fk,inspect,projectHeight,rollingStep,clamp,norm,sub,rotate} from './geometry.mjs';
+import {fk,inspect,projectHeight,rollingStep,clamp,norm,sub,rotate} from './geometry.mjs?v=0.3.1';
 import {createTransition,sampleTransition} from './quintic.mjs';
 import {ActionScheduler} from './scheduler.mjs';
+import {JumpMotion} from './jump.mjs?v=0.3.1';
 const JOINTS=[4,5,7,8,9,12,13,14],zero=()=>Array(16).fill(0),wrap=x=>Math.atan2(Math.sin(x),Math.cos(x));
 export function sampleClip(c,time){
  const t=clamp(time,0,c.duration),j=Math.min(c.times.length-2,Math.floor(t/c.duration*(c.times.length-1))),h=c.times[j+1]-c.times[j];
@@ -29,13 +30,22 @@ export class RobotController{
   const low=this.clips.get(this.library.low.clip);this.low={q:[...low.q[this.library.low.index]],v:zero(),a:zero(),contact:[true,true],gaps:[.0004,.0004]};
   this.q=projectHeight(this.robot,this.idle.q,[.0004,.0004]);this.q[6]=this.q[11]=0;
   this.q=projectHeight(this.robot,this.q,[.0004,.0004]);this.v=zero();this.a=zero();this.reference=structuredClone(this.idle);this.reference.q=[...this.q];
-  this.scheduler=new ActionScheduler(this.graph);this.active=null;this.bridge=null;this.velocity=[0,0];this.acceleration=[0,0];this.yawVelocity=0;this.yawAcceleration=0;this.intent={velocity:[0,0],turn:0,crouch:false,stance:'parallel'};this.target=null;
+  this.scheduler=new ActionScheduler(this.graph);this.jump=null;this.facingTarget=0;this.travelAge=0;this.active=null;this.bridge=null;this.velocity=[0,0];this.acceleration=[0,0];this.yawVelocity=0;this.yawAcceleration=0;this.intent={velocity:[0,0],turn:0,crouch:false,stance:'parallel',lockFacing:false};this.target=null;
   this.steerV=[0,0];this.steerA=[0,0];this.trackQ=[...this.q];this.trackV=zero();this.trackA=zero();this.state='idle';this.phase='idle';this.time=0;this.elapsed=0;this.searchClock=0;this.transitions=0;this.blocks=0;this.contact=[true,true];this.metrics={supportGap:0,slip:0,guard:false};this.events=[];this.paused=false;this.history=[];
  }
- setIntent(input){this.intent={...this.intent,...input};if(input.manual)this.target=null;}
+ setIntent(input){if(input.lockFacing!==undefined&&input.lockFacing!==this.intent.lockFacing)this.facingTarget=this.q[3];this.intent={...this.intent,...input};if(input.manual)this.target=null;}
  moveTo(x,y){if(!Number.isFinite(x)||!Number.isFinite(y))return;this.target=[clamp(x,-2.8,2.8),clamp(y,-2.8,2.8)];}
  get queue(){return this.scheduler.queue;}
- request(action){return this.scheduler.request(action);}
+ request(action){
+  if(action==='jump'&&!this.jump&&this.contact.every(Boolean)&&(!this.scheduler.current||['start','stop','crouch'].includes(this.scheduler.current.name))){this.startJump();return true;}
+  return this.scheduler.request(action);
+ }
+ startJump(){
+  this.jump=new JumpMotion(this.clips,this.idle,sampleClip,this.graph.responsiveJump);this.jump.velocity=norm(this.intent.velocity)>.025?[...this.intent.velocity]:[...this.velocity];
+  this.scheduler.start('jump');this.bridge=null;this.state='jump';this.phase='prepare';this.active=null;
+  if(!this.intent.lockFacing&&norm(this.jump.velocity)>.025)this.facingTarget=Math.atan2(this.jump.velocity[0],-this.jump.velocity[1]);
+  this.events.push({time:this.time,event:'jump-start',heightTaskM:this.jump.height,retimedSource:'HDM05 complex-jump + CC0 preparation/landing'});
+ }
  preview(id){const c=this.clips.get(id);if(!c)return false;this.cancel();this.scheduler.current=null;this.graph.actions.preview=[{clip:id,phase:'preview',start:0,end:c.duration,interruptible:false}];this.beginAction('preview');return true;}
  cancel(){this.target=null;this.intent={...this.intent,velocity:[0,0],turn:0,crouch:false};this.scheduler.cancelPending();}
  transition(target,active=null){
@@ -61,6 +71,8 @@ export class RobotController{
  }
  updateReference(dt,speed){
   this.searchClock+=dt;
+  if(this.jump){const next=this.jump.step(dt);this.phase=next.phase;this.active={clip:next.clip,time:next.sourceTime,kind:'jump'};this.reference=next.pose;if(next.done){this.jump=null;this.scheduler.current=null;this.active=null;this.chooseHold(this.intent.crouch);}return next.pose;}
+  if(!this.scheduler.current&&this.queue[0]==='jump'&&this.contact.every(Boolean)){this.scheduler.queue.shift();this.startJump();return this.updateReference(dt,speed);}
   const full=!!this.scheduler.current;
   if(!full&&!this.bridge&&this.queue.length&&speed<.24){const next=this.scheduler.dispatch(true);this.enterSegment(next);}
   else if(!full&&!this.bridge){
@@ -93,10 +105,18 @@ export class RobotController{
   if(this.paused)return this.snapshot();dt=clamp(dt,.001,1/60);this.time+=dt;
   let desired=[...this.intent.velocity];
   if(this.target){const d=sub(this.target,this.q.slice(0,2)),r=norm(d);desired=r<.012?[0,0]:d.map(x=>x/r*Math.min(.24,Math.sqrt(2*.25*r)));if(r<.012&&norm(this.velocity)<.02)this.target=null;}
+  if(this.jump&&['takeoff','flight'].includes(this.phase))desired=[...this.jump.velocity];
   const length=norm(desired);if(length>.28)desired=desired.map(x=>x*.28/length);
   // Third-order motor smoothing: bounded jerk, continuous velocity/acceleration.
   for(let i=0;i<2;i++){const a=clamp((desired[i]-this.velocity[i])*5,-.45,.45);this.acceleration[i]+=clamp(a-this.acceleration[i],-1.8*dt,1.8*dt);this.velocity[i]+=this.acceleration[i]*dt;}
-  const yawA=clamp((this.intent.turn*.75-this.yawVelocity)*5,-1.5,1.5);this.yawAcceleration+=clamp(yawA-this.yawAcceleration,-5*dt,5*dt);this.yawVelocity+=this.yawAcceleration*dt;
+  if(norm(desired)>.025){this.travelAge+=dt;if(!this.intent.lockFacing&&!this.jump)this.facingTarget=Math.atan2(desired[0],-desired[1]);}else this.travelAge=0;
+  // Let the wheels establish travel before the torso catches up. Limit grounded
+  // body yaw by travel speed so it does not force the inside wheel to reverse.
+  const followRate=this.jump?4:Math.min(2.4,Math.max(.2,norm(this.velocity)/.16));
+  let yawCommand=clamp(wrap(this.facingTarget-this.q[3])*5,-followRate,followRate);
+  if(this.intent.turn){yawCommand=this.intent.turn*1.4;this.facingTarget=this.q[3];}
+  if(!this.intent.lockFacing&&!this.jump&&this.travelAge<.10&&!this.intent.turn)yawCommand=0;
+  const yawA=clamp((yawCommand-this.yawVelocity)*7,-8,8);this.yawAcceleration+=clamp(yawA-this.yawAcceleration,-50*dt,50*dt);this.yawVelocity+=this.yawAcceleration*dt;
   const speed=norm(this.velocity),ref=this.updateReference(dt,speed);let q=[...ref.q];q[0]=this.q[0];q[1]=this.q[1];q[3]=this.q[3]+this.yawVelocity*dt;
   // Jerk-limited third-order tracking preserves continuous position, velocity
   // and acceleration even when a finite database clip ends or a query changes.

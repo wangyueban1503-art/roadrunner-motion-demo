@@ -104,7 +104,7 @@ actions={
  'single':[segment('complex-single','enter',0,.6),segment('complex-single','glide',.6,3.2),segment('complex-single','recover',3.2)],
  'crouch':[segment('complex-crouch','enter',0,max(.2,bottom)),segment('cc0-low-hold','hold',0,.65),segment('complex-crouch','recover',max(.2,bottom))],
  'start':[segment('cc0-start','start',0,.85)],'stop':[segment('cc0-stop','stop',0,.85)]}
-write('action-graph.json',{'schema':'robot-action-graph/1','actions':actions,'states':{'idle':['start','crouch','jump','single'],'start':['locomotion','stop'],'locomotion':['stop','crouch','jump','single'],
+write('action-graph.json',{'schema':'robot-action-graph/1','responsiveJump':{'phaseSeconds':{'prepare':.05,'takeoff':.04,'flight':.48,'landing':.14,'recover':.14},'wheelClearanceTargetM':.14,'source':'HDM05 complex-jump flight task + CC0 preparation/landing; retimed kinematic amplitude variant, not physical jump capability'},'actions':actions,'states':{'idle':['start','crouch','jump','single'],'start':['locomotion','stop'],'locomotion':['stop','crouch','jump','single'],
  'crouch':['lowMove','recover'],'jump':['prepare','takeoff','flight','landing','recover'],'single':['enter','glide','recover'],'recover':['idle','locomotion']},
  'rules':{'jump':'Queue full-body requests through takeoff/flight/landing; check common support at entry and return through contact transition.',
  'single':'Source support schedule, free rolling on support wheel; no dynamic balance claim.','steering':'Independent facing/travel, bounded hip steering, slow movement until wheels align.',

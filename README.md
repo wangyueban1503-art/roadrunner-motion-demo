@@ -1,6 +1,6 @@
 # Roadrunner Motion Studio
 
-[新版自由动作控制 · v0.3](https://wangyueban1503-art.github.io/roadrunner-motion-demo/interactive.html?v=0.3.0)：按“扩充动作与阶段图 → 约束衔接 → 交互”实现。新增 7 段 Quaternius 源任务，约束拟合为 8 段机器人动作，与原 7 段组成 15 段动作库；支持启动、减速、低姿态滑行、分阶段跳跃、单腿滑行与队列。WASD/地面点击移动，Q/E 独立转身，C 连续蹲低，空格跳跃，R 单腿滑。通过接触过滤的 Motion Matching 选择片段，再经 C2 参考衔接、限加加速度跟踪、轮地修正与 CAD 凸包检查。[实现、数据与复现](toolkit/13-Interactive-Controller/README.md) · [下载独立库](releases/roadrunner-interactive-library-v0.3.zip) · [运行检查](controller/validation.json)。当前为平地运动学预览，不代表真实平衡或任意地形能力。
+[新版自由动作控制 · v0.3](https://wangyueban1503-art.github.io/roadrunner-motion-demo/interactive.html?v=0.3.1)：按“扩充动作与阶段图 → 约束衔接 → 交互”实现。新增 7 段 Quaternius 源任务，约束拟合为 8 段机器人动作，与原 7 段组成 15 段动作库；支持启动、减速、低姿态滑行、分阶段跳跃、单腿滑行与队列。WASD/地面点击移动，腿轮先动、身体随后跟随，F 锁定身体朝向以倒滑或侧滑，Q/E 手动转身，C 连续蹲低，空格快速跳跃，R 单腿滑。通过接触过滤的 Motion Matching 选择片段，再经 C2 参考衔接、限加加速度跟踪、轮地修正与 CAD 凸包检查。[实现、数据与复现](toolkit/13-Interactive-Controller/README.md) · [下载独立库](releases/roadrunner-interactive-library-v0.3.1.zip) · [运行检查](controller/validation.json)。当前为平地运动学预览，不代表真实平衡或任意地形能力。
 
 新增 [A/B 复杂动作对照](https://wangyueban1503-art.github.io/roadrunner-motion-demo/?v=20261207-compare4&motion=complex-jump&engine=kinematic)：A 为本次独立的无物理执行拟合，B 保留原物理回放，上轮拟合目标也可选择。切换保留视角；旧版动作数据未覆盖。[增量方法与源文件](toolkit/11-Kinematic-Compare/README.md)。v0.2 ZIP 保留原样。
 

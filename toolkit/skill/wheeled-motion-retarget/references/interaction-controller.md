@@ -27,7 +27,7 @@ Ability tags must match the model: a wheel-leg robot without arms has no automat
 
 ## Materials and status
 
-The project study kit includes MIT motion-matching code, browser geometry/navigation package archives, and a Quaternius human GLB identified as CC0 by its upstream NOTICE. It has not been retargeted to Roadrunner. LAFAN1 data is CC BY-NC-ND; keep it as a research/benchmark reference rather than silently republishing adapted motions. Preserve source licenses and pinned hashes.
+The project study kit includes MIT motion-matching code, browser geometry/navigation package archives, and a Quaternius human GLB identified as CC0 by its upstream NOTICE. Seven selected source animations have been task-retargeted into eight Roadrunner clips; the rest of the GLB remains reference material. LAFAN1 data is CC BY-NC-ND; keep it as a research/benchmark reference rather than silently republishing adapted motions. Preserve source licenses and pinned hashes.
 
 The v0.3 repository implements a flat-ground kinematic controller, scheduler and a small feature-search motion matcher. The original plan folder and its 42 naive transition candidates are historical baseline analysis, not current validation. Use `controller/validation.json` and `toolkit/13-Interactive-Controller/` for the actual implementation and tests.
 
@@ -36,3 +36,7 @@ Source GLB extraction preserves original node animation but samples world-space 
 Do not splice too near the end of a finite clip: a clamped pose with nonzero authored derivatives produces a velocity discontinuity. Retain a safe remaining-time horizon in matching and track the final pose with bounded jerk/acceleration. Check actual output derivatives after constraint projection; a C2 reference alone is not a C2 guarantee for arbitrary guarded output. Use regularized rolling projection for near-parallel wheel axes; an over-stiff ill-conditioned solve can manufacture unintended root movement.
 
 Keep authoritative runtime files in `controller/`; package source/fitting tools as an increment to the existing toolkit. Exclude browser profiles, caches, expanded test recordings and duplicate exports from Git. Preserve attributed source tasks, compact reproducible evidence, and intentionally retained A/B experiments.
+
+The v0.3.1 default is wheel/leg steering and movement followed by body facing; do not gate translation on completing a body turn. Grounded auto yaw is limited by travel speed to avoid reversing the inside wheel and stalling the controller. F toggles a deliberate facing lock for backwards/sideways demonstrations. Check movement before alignment as well as final heading.
+
+For responsive jump input, interrupt only grounded locomotion/start/stop/crouch preparation, keeping flight and landing exclusive. The fast kinematic variant retimes the existing source phases and changes the wheel-clearance task amplitude; its height is not measured robot performance. Verify first-air latency, clearance, contact/limit/collision checks and return-to-control, including top speed and facing-lock cases. Long offline preparation and landing clips should not impose their full duration on a game-style jump request.
