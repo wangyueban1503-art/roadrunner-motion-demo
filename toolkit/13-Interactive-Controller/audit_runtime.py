@@ -1,7 +1,7 @@
 """Independent native MuJoCo geometry audit of the actual browser-controller output."""
 from pathlib import Path
-import json,gzip,numpy as np,mujoco
-BASE=Path(__file__).resolve().parent;LAB=BASE.parent;MODEL=LAB/'07-Retarget-Pipeline/model/Roadrunner-Shared.xml'
+import json,gzip,sys,numpy as np,mujoco
+BASE=Path(sys.argv[sys.argv.index('--records-dir')+1]) if '--records-dir' in sys.argv else Path(__file__).resolve().parent;LAB=BASE.parent;MODEL=LAB/'07-Retarget-Pipeline/model/Roadrunner-Shared.xml'
 if not MODEL.exists():MODEL=BASE/'model/Roadrunner-Shared.xml'
 M=mujoco.MjModel.from_xml_path(str(MODEL));D=mujoco.MjData(M);P=json.loads((MODEL.parent/'robot-profile.json').read_text())
 G=M.geom('ground').id;H=[M.geom(f'hull_{i:02d}').id for i in range(9)];W=[M.geom(s+'_tire_contact').id for s in ['L','R']];WB=[M.body(s+'_05_Wheel').id for s in ['L','R']];PAIRS=[(H[a],H[b]) for a,b in P['collisionPairs']];J=[6,7,8,9,11,12,13,14]

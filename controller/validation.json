@@ -1,10 +1,288 @@
 {
   "schema": "interactive-library-validation/1",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "date": "2026-12-08",
   "sourceClipsAdded": 7,
   "robotClipsAdded": 8,
-  "robotClipsTotal": 15,
+  "robotClipsTotal": 20,
+  "newSkillClips": 5,
+  "skillModeTests": {
+    "loopC2SeamError": 6.217248937900877e-15,
+    "cases": {
+      "alternate": {
+        "leftSupportFrames": 236,
+        "rightSupportFrames": 189,
+        "supportEpisodes": [
+          "left",
+          "right",
+          "left",
+          "right",
+          "left",
+          "right",
+          "left"
+        ],
+        "maxLiftM": [
+          0.033809336905561135,
+          0.03394144298865427
+        ],
+        "shellGapMinM": 1,
+        "groundHoldFrames": 0,
+        "blocked": 0,
+        "endedMode": null,
+        "endPhase": "idle"
+      },
+      "fold-right": {
+        "leftSupportFrames": 841,
+        "rightSupportFrames": 0,
+        "supportEpisodes": [
+          "left"
+        ],
+        "maxLiftM": [
+          0.001994612624804975,
+          0.10002368674135294
+        ],
+        "shellGapMinM": 1,
+        "groundHoldFrames": 0,
+        "blocked": 0,
+        "endedMode": null,
+        "endPhase": "idle"
+      },
+      "swap": {
+        "leftSupportFrames": 541,
+        "rightSupportFrames": 546,
+        "supportEpisodes": [
+          "left",
+          "right"
+        ],
+        "maxLiftM": [
+          0.10002152778168939,
+          0.10002368674135294
+        ],
+        "shellGapMinM": 1,
+        "groundHoldFrames": 0,
+        "blocked": 0,
+        "endedMode": "balance",
+        "endPhase": "recover"
+      },
+      "ground": {
+        "leftSupportFrames": 0,
+        "rightSupportFrames": 0,
+        "supportEpisodes": [],
+        "maxLiftM": [
+          0.0004096651343422595,
+          0.00040683498736676063
+        ],
+        "shellGapMinM": 0.00037411608661125015,
+        "groundHoldFrames": 384,
+        "blocked": 0,
+        "endedMode": null,
+        "endPhase": "idle"
+      },
+      "ground-jump": {
+        "leftSupportFrames": 0,
+        "rightSupportFrames": 0,
+        "supportEpisodes": [],
+        "maxLiftM": [
+          0.13973963916267682,
+          0.13973963916267687
+        ],
+        "shellGapMinM": 0.00037411608661125015,
+        "groundHoldFrames": 264,
+        "blocked": 0,
+        "endedMode": null,
+        "endPhase": "idle"
+      },
+      "alternate-turn": {
+        "leftSupportFrames": 177,
+        "rightSupportFrames": 126,
+        "supportEpisodes": [
+          "left",
+          "right",
+          "left",
+          "right",
+          "left"
+        ],
+        "maxLiftM": [
+          0.033809337121867136,
+          0.03394144298865427
+        ],
+        "shellGapMinM": 1,
+        "groundHoldFrames": 0,
+        "blocked": 0,
+        "endedMode": null,
+        "endPhase": "recover"
+      },
+      "fold-turn": {
+        "leftSupportFrames": 961,
+        "rightSupportFrames": 0,
+        "supportEpisodes": [
+          "left"
+        ],
+        "maxLiftM": [
+          0.0024037202845034727,
+          0.10043365626734317
+        ],
+        "shellGapMinM": 1,
+        "groundHoldFrames": 0,
+        "blocked": 0,
+        "endedMode": null,
+        "endPhase": "idle"
+      },
+      "combo": {
+        "leftSupportFrames": 587,
+        "rightSupportFrames": 63,
+        "supportEpisodes": [
+          "left",
+          "right",
+          "left"
+        ],
+        "maxLiftM": [
+          0.13973963916267684,
+          0.1397396391626768
+        ],
+        "shellGapMinM": 0.0003741160866113265,
+        "groundHoldFrames": 131,
+        "blocked": 0,
+        "endedMode": null,
+        "endPhase": "idle"
+      }
+    },
+    "passed": true
+  },
+  "newSkillNativeRuntime": {
+    "schema": "controller-native-audit/1",
+    "rate": 120,
+    "scope": "9 CAD convex envelopes, 24 non-neighbour pairs, original assembly exclusions. No mj_step, torque or physical balance claim.",
+    "cases": {
+      "alternate": {
+        "frames": 1440,
+        "floorGapMinM": 0.0003030292847136448,
+        "selfClearanceMinM": 0.03,
+        "supportGapMaxM": 0.0024433603399328582,
+        "lateralSpeedMaxMps": 0.0032277501224571015,
+        "jointLimitExcessRad": 0.0,
+        "flightGapMinM": null,
+        "jointSpeedMaxRadps": 2.3167173213323515,
+        "jointAccelerationMaxRadps2": 12.000000000002139,
+        "jointJerkP99Radps3": 119.99999999999488,
+        "guardedFrames": 0,
+        "passedGeometry": true,
+        "passedRolling": true
+      },
+      "fold-right": {
+        "frames": 960,
+        "floorGapMinM": 8.241563608832325e-06,
+        "selfClearanceMinM": 0.03,
+        "supportGapMaxM": 0.002415112773437457,
+        "lateralSpeedMaxMps": 0.012085448967636189,
+        "jointLimitExcessRad": 0.0,
+        "flightGapMinM": null,
+        "jointSpeedMaxRadps": 0.613541180779464,
+        "jointAccelerationMaxRadps2": 1.832230764692234,
+        "jointJerkP99Radps3": 6.034513192491394,
+        "guardedFrames": 0,
+        "passedGeometry": true,
+        "passedRolling": true
+      },
+      "swap": {
+        "frames": 1200,
+        "floorGapMinM": 8.241563608832325e-06,
+        "selfClearanceMinM": 0.03,
+        "supportGapMaxM": 0.002415112773437457,
+        "lateralSpeedMaxMps": 0.014989305926723366,
+        "jointLimitExcessRad": 0.0,
+        "flightGapMinM": null,
+        "jointSpeedMaxRadps": 0.6135411807794604,
+        "jointAccelerationMaxRadps2": 1.8322307646961704,
+        "jointJerkP99Radps3": 5.854314912143281,
+        "guardedFrames": 0,
+        "passedGeometry": true,
+        "passedRolling": true
+      },
+      "ground": {
+        "frames": 1080,
+        "floorGapMinM": 0.00031062660233308753,
+        "selfClearanceMinM": 0.03,
+        "supportGapMaxM": 0.0004096651343422422,
+        "lateralSpeedMaxMps": 0.007484624997687155,
+        "jointLimitExcessRad": 0.0,
+        "flightGapMinM": null,
+        "jointSpeedMaxRadps": 0.47728490598291984,
+        "jointAccelerationMaxRadps2": 1.902828610879272,
+        "jointJerkP99Radps3": 7.591386946419045,
+        "guardedFrames": 0,
+        "passedGeometry": true,
+        "passedRolling": true
+      },
+      "ground-jump": {
+        "frames": 1080,
+        "floorGapMinM": 0.00011206279603299951,
+        "selfClearanceMinM": 0.03,
+        "supportGapMaxM": 0.002070975699569537,
+        "lateralSpeedMaxMps": 0.03482988073265283,
+        "jointLimitExcessRad": 0.0,
+        "flightGapMinM": 0.0025246211029330695,
+        "jointSpeedMaxRadps": 1.8242171983727822,
+        "jointAccelerationMaxRadps2": 63.819622519207776,
+        "jointJerkP99Radps3": 205.34139253602075,
+        "guardedFrames": 0,
+        "passedGeometry": true,
+        "passedRolling": true
+      },
+      "alternate-turn": {
+        "frames": 1080,
+        "floorGapMinM": 0.00034749718071314106,
+        "selfClearanceMinM": 0.03,
+        "supportGapMaxM": 0.0024433603399328582,
+        "lateralSpeedMaxMps": 0.005210975480020496,
+        "jointLimitExcessRad": 0.0,
+        "flightGapMinM": null,
+        "jointSpeedMaxRadps": 2.3149581952777467,
+        "jointAccelerationMaxRadps2": 12.000000000001066,
+        "jointJerkP99Radps3": 119.99999999999359,
+        "guardedFrames": 0,
+        "passedGeometry": true,
+        "passedRolling": true
+      },
+      "fold-turn": {
+        "frames": 1080,
+        "floorGapMinM": 2.1055941952854984e-06,
+        "selfClearanceMinM": 0.03,
+        "supportGapMaxM": 0.002415112773437443,
+        "lateralSpeedMaxMps": 0.028183995047775977,
+        "jointLimitExcessRad": 0.0,
+        "flightGapMinM": null,
+        "jointSpeedMaxRadps": 1.3572605504116844,
+        "jointAccelerationMaxRadps2": 5.394732973031765,
+        "jointJerkP99Radps3": 9.229135254745373,
+        "guardedFrames": 0,
+        "passedGeometry": true,
+        "passedRolling": true
+      },
+      "combo": {
+        "frames": 2040,
+        "floorGapMinM": 6.031720107400884e-06,
+        "selfClearanceMinM": 0.03,
+        "supportGapMaxM": 0.0024433603399328582,
+        "lateralSpeedMaxMps": 0.03482577906488765,
+        "jointLimitExcessRad": 0.0,
+        "flightGapMinM": 0.002524621031711312,
+        "jointSpeedMaxRadps": 2.3149581952777467,
+        "jointAccelerationMaxRadps2": 63.818189327454974,
+        "jointJerkP99Radps3": 120.00000000002487,
+        "guardedFrames": 0,
+        "passedGeometry": true,
+        "passedRolling": true
+      }
+    },
+    "allPassedGeometryAndRolling": true
+  },
+  "newSkillVisual": {
+    "poses": 589,
+    "wheelCenterDifferenceMaxM": 4.621313097042609e-09,
+    "passed": true
+  },
+  "skillsSha256": "37007730e01ee0a9f53bd680f472a61d351f94d0285f6a6360885fe61e973e5d",
   "controlResponse": {
     "cases": [
       {
@@ -334,7 +612,11 @@
       "click target navigation",
       "ground raycast click",
       "blur clears keys and pauses",
-      "F facing lock/unlock"
+      "F facing lock/unlock",
+      "R continuous left/right skating",
+      "T held folded-leg glide",
+      "Y safe support swap",
+      "G body-shell floor contact and recovery"
     ]
   },
   "newClipFits": [
@@ -422,13 +704,14 @@
   "recordingSha256": "3f9192da1539897a7d3e1cece2528de963186f4a3e5e094f56e52d2ed7ee7f8b",
   "librarySha256": "3e35e16212f231246123879ed00cbbadc5085f2f85a82d0a8212a577b0453ae8",
   "runtimeHashes": {
-    "controller.mjs": "b182b428220530e6a695a48bf839a5ece229b02ff5b69a188ac4cacbaff5000d",
-    "geometry.mjs": "00d7b4d1602254025d7b6f083ba11a759b29fe8937539bc9ef78af36ab475d93",
+    "controller.mjs": "9368586b471048e06e7dca82767f094c2d578552a961301470e7d221176d5a36",
+    "geometry.mjs": "b913590f6b0abd9619d3048f8ae790aaa5747ceb1f77f2204f4ed199be45da2d",
     "jump.mjs": "c0ec4a4ab497a3a03c307d4017c5e18da63b9eda09f9f91aa20649ca7548aa44",
     "pose-adapter.mjs": "1fb0dba2ff767665be299566f25fe6eed8ecdb354f6903c0bd87419dda862b0f",
     "quintic.mjs": "7a3f84d902bd9621cf1357d8d1a279abb923b5865d71f92b0dc2efb20c865b61",
     "scheduler.mjs": "51e551fe5a93e59352067f51519fc0e63d485d6a9454a84082c8db1416dea339",
-    "view.mjs": "fa88263c6690585d6804a7d97793e5a2be521183bc6c3f4e84b21aa7f7dbe01f"
+    "skills.mjs": "0aa3e42ba13b84c5530386fe733af765d8b2feffa6806a6cd33a3cbcee22fe12",
+    "view.mjs": "b69c821f8d7962ed087d6e977d414b64b79d24400cfe79988346f2f47f724fc8"
   },
   "validationClass": "kinematic-geometry-only; no physical balance or torque claim; flat ground only; finite tested inputs",
   "notCompleted": [

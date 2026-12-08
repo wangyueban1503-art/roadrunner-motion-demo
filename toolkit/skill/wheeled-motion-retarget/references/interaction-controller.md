@@ -40,3 +40,10 @@ Keep authoritative runtime files in `controller/`; package source/fitting tools 
 The v0.3.1 default is wheel/leg steering and movement followed by body facing; do not gate translation on completing a body turn. Grounded auto yaw is limited by travel speed to avoid reversing the inside wheel and stalling the controller. F toggles a deliberate facing lock for backwards/sideways demonstrations. Check movement before alignment as well as final heading.
 
 For responsive jump input, interrupt only grounded locomotion/start/stop/crouch preparation, keeping flight and landing exclusive. The fast kinematic variant retimes the existing source phases and changes the wheel-clearance task amplitude; its height is not measured robot performance. Verify first-air latency, clearance, contact/limit/collision checks and return-to-control, including top speed and facing-lock cases. Long offline preparation and landing clips should not impose their full duration on a game-style jump request.
+
+
+## Sustained skating and ground contact (v0.4)
+
+Use toolkit/14-Skating-Actions for the five sourced curves and runtime checks. A repeating skating cycle must contain measured left and right support phases and close q, velocity and acceleration. Do not loop a one-shot leg lift and call it alternating skating. Keep a distinct held folded-leg mode, switch support through both-wheel support, and accumulate wheel rotation/world position independently.
+
+Raw source lift clocks can stall the robot safety filter. Fit a monotone C2 phase clock with bounded speed/acceleration, then rerun runtime/native checks. Never widen actuator limits to match human knees. Current ground adaptation lowers the body shell onto the floor with wheels supported; it is not literal human knee contact. Floating-body bank/pitch is not an extra actuator. Single-wheel geometry and assumed-COM tasks are kinematic previews, not verified dynamic balance. R/T/Y/G are inputs to the same phase-safe action scheduler.

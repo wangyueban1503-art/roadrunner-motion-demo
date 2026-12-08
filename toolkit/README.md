@@ -1,6 +1,6 @@
 # 轮腿机器人动作适配工具包 · v0.2
 
-新增 v0.3：见 [可组合动作库与自由操控](13-Interactive-Controller/README.md)、[在线交互](../interactive.html) 和 [独立 ZIP](../releases/roadrunner-interactive-library-v0.3.1.zip)。原 v0.2 ZIP 与 A/B 实验继续保留。
+新增 v0.3：见 [可组合动作库与自由操控](13-Interactive-Controller/README.md)、[在线交互](../interactive.html) 和 [独立 ZIP](../releases/roadrunner-interactive-library-v0.4.0.zip)。原 v0.2 ZIP 与 A/B 实验继续保留。
 
 这套方法从有来源的轮滑动捕提取任务，按具体机器人的轴系、连杆和限位重新拟合；动画与物理执行分别保存。基准模型是 Roadrunner 外观重建，不是厂商 CAD 或控制策略。
 
@@ -81,3 +81,5 @@ Unity 场景按当前任务暂缓。MuJoCo 独立完成本包的物理部分，�
 - [Roadrunner 官方说明](https://rai-inst.com/resources/videos/meet-roadrunner-a-bipedal-wheeled-robot-for-multi-modal-locomotion/)与 [MuJoCo 文档](https://mujoco.readthedocs.io/en/stable/overview.html)。
 
 不要把本包的假设参数写成厂商规格，也不要把物理回放标为浏览器实时物理。
+
+新增 v0.4：见 [连续轮滑、折腿单轮与触地起身](14-Skating-Actions/README.md)。R 连续交替、T 折腿保持、Y 换支撑脚、G 触地/起身。

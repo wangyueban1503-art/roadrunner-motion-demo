@@ -1,0 +1,145 @@
+{
+  "schema": "ground-source-task-analysis/1",
+  "sourceManifest": "inputs/sources.json",
+  "sourceLicense": "CC0-1.0",
+  "status": "source-task extraction only; robot feasibility and fitting not performed",
+  "recommendedPrimary": "Fixing_Kneeling",
+  "recommendedSourcePhases": {
+    "Fixing_Kneeling": [
+      {
+        "phase": "descend",
+        "startSeconds": 0,
+        "endSeconds": 0.7
+      },
+      {
+        "phase": "kneeling-hold",
+        "startSeconds": 0.7,
+        "endSeconds": 4.25
+      },
+      {
+        "phase": "stand-up",
+        "startSeconds": 4.25,
+        "endSeconds": 5.2
+      }
+    ],
+    "Sitting_Enter": [
+      {
+        "phase": "main seated descent",
+        "startSeconds": 0.38,
+        "endSeconds": 1.0
+      }
+    ],
+    "Sitting_Exit": [
+      {
+        "phase": "main seated recovery",
+        "startSeconds": 0.1,
+        "endSeconds": 0.72
+      }
+    ]
+  },
+  "clips": [
+    {
+      "animation": "Fixing_Kneeling",
+      "file": "kneeling-120hz.json",
+      "durationSeconds": 5.199999809,
+      "samples": 625,
+      "hipHeightInitialM": 0.839788879,
+      "hipHeightMinM": 0.360186795,
+      "hipHeightFinalM": 0.839788879,
+      "hipDropM": 0.479602084,
+      "hipLowestAtSourceSeconds": 0.7,
+      "kneeFlexionRangeDegrees": {
+        "left": [
+          20.641183982239845,
+          133.61026318302814
+        ],
+        "right": [
+          0.28069271138394447,
+          99.36777103909071
+        ]
+      },
+      "quaternionNormMaxError": 5.841447325849458e-10,
+      "sha256": "15edb30832114b3b3af4dff6ed3187f06183a6b53d6679d31017ae228367e77a",
+      "timeStrictlyIncreasing": true
+    },
+    {
+      "animation": "Sitting_Enter",
+      "file": "sitting-enter-120hz.json",
+      "durationSeconds": 1.299999952,
+      "samples": 157,
+      "hipHeightInitialM": 0.774212548,
+      "hipHeightMinM": 0.438235907,
+      "hipHeightFinalM": 0.438576608,
+      "hipDropM": 0.33597664099999996,
+      "hipLowestAtSourceSeconds": 1.033333333,
+      "kneeFlexionRangeDegrees": {
+        "left": [
+          21.45282178546885,
+          84.77193545626811
+        ],
+        "right": [
+          14.137824007593135,
+          83.55075022857278
+        ]
+      },
+      "quaternionNormMaxError": 5.562224014710182e-10,
+      "sha256": "9d8406663a6fceb1574c02e32fbbd09b899c1ede786a328ad7cb4b2ccdedb8a1",
+      "timeStrictlyIncreasing": true
+    },
+    {
+      "animation": "Sitting_Exit",
+      "file": "sitting-exit-120hz.json",
+      "durationSeconds": 1.033333302,
+      "samples": 125,
+      "hipHeightInitialM": 0.438620294,
+      "hipHeightMinM": 0.438620294,
+      "hipHeightFinalM": 0.774256235,
+      "hipDropM": 0.0,
+      "hipLowestAtSourceSeconds": 0.0,
+      "kneeFlexionRangeDegrees": {
+        "left": [
+          21.45282178546885,
+          84.74947241672689
+        ],
+        "right": [
+          14.137824007593135,
+          83.51630618316915
+        ]
+      },
+      "quaternionNormMaxError": 5.390279333994386e-10,
+      "sha256": "ca738b1ba5ae4de72ae13bd72ae3f84cf9b74ddf2640ab2193ddd971f6eed411",
+      "timeStrictlyIncreasing": true
+    },
+    {
+      "animation": "Sitting_Idle_Loop",
+      "file": "sitting-idle-120hz.json",
+      "durationSeconds": 1.666666627,
+      "samples": 201,
+      "hipHeightInitialM": 0.438448571,
+      "hipHeightMinM": 0.438448571,
+      "hipHeightFinalM": 0.438448571,
+      "hipDropM": 0.0,
+      "hipLowestAtSourceSeconds": 0.0,
+      "kneeFlexionRangeDegrees": {
+        "left": [
+          84.74947241672689,
+          84.74947241672689
+        ],
+        "right": [
+          83.51630618316915,
+          83.51630618316915
+        ]
+      },
+      "quaternionNormMaxError": 1.3251189034946265e-10,
+      "sha256": "bf9ee690a7bc85cda1765aef03ca9cfa2fc9c86b05b57eb349f5be1edf084a2d",
+      "timeStrictlyIncreasing": true
+    }
+  ],
+  "limitations": [
+    "Fixing_Kneeling is asymmetric one-knee kneeling, not a symmetric two-knee floor sit. It supplies a useful descent/hold/recovery task, not robot joint angles.",
+    "Human knee-flexion maxima are approximately L 133.6 degrees / R 99.4 degrees for Fixing_Kneeling. Current robot knee +/-52 degrees and hip pitch +/-48 degrees are provisional reconstruction limits; direct human bone-angle transfer would violate the configured range.",
+    "Fixing_Kneeling right knee origin falls around 15 mm below the ankle-origin normalized floor; left ankle origin remains around 66 mm high. This reflects source authoring/joint origins and invalidates literal force/contact inference from these origins.",
+    "Sitting animations end at hip height around 0.439 m with knees around 84 degrees, consistent with chair-seated posture, not proven floor kneeling. Do not present them as floor sit without robot-specific contact tasks.",
+    "Initial/target robot root height, support links, available folding range and non-neighbour/floor collision checks must be solved from the concrete robot model. No manufacturer mechanical limits or balance capability established here."
+  ]
+}

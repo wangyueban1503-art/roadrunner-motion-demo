@@ -1,7 +1,8 @@
-import {fk,inspect,projectHeight,rollingStep,clamp,norm,sub,rotate} from './geometry.mjs?v=0.3.1';
+import {fk,inspect,projectHeight,rollingStep,clamp,norm,sub,rotate} from './geometry.mjs?v=0.4.0';
 import {createTransition,sampleTransition} from './quintic.mjs';
 import {ActionScheduler} from './scheduler.mjs';
 import {JumpMotion} from './jump.mjs?v=0.3.1';
+import {SkillMotion} from './skills.mjs?v=0.4.0';
 const JOINTS=[4,5,7,8,9,12,13,14],zero=()=>Array(16).fill(0),wrap=x=>Math.atan2(Math.sin(x),Math.cos(x));
 export function sampleClip(c,time){
  const t=clamp(time,0,c.duration),j=Math.min(c.times.length-2,Math.floor(t/c.duration*(c.times.length-1))),h=c.times[j+1]-c.times[j];
@@ -24,21 +25,34 @@ export class MotionMatcher{
  }
 }
 export class RobotController{
- constructor(robot,library,graph){this.robot=robot;this.library=library;this.graph=graph;this.clips=new Map(library.clips.map(c=>[c.id,c]));this.matcher=new MotionMatcher(library);this.reset();}
+ constructor(robot,library,graph,skills={clips:[]}){this.robot=robot;this.library=library;this.graph=structuredClone(graph);this.skillClips=new Map(skills.clips.filter(c=>c.report.passed).map(c=>[c.id,c]));this.clips=new Map([...library.clips,...this.skillClips.values()].map(c=>[c.id,c]));this.matcher=new MotionMatcher(library);
+  for(const [mode,id] of [['alternate','alternate'],['balance','fold-right'],['ground','ground-down']])if(this.skillClips.has(id))this.graph.actions[mode]=[{clip:id,phase:'enter',start:0,end:this.skillClips.get(id).duration}];this.reset();}
  reset(){
   const c=this.clips.get(this.library.idle.clip);this.idle={q:[...c.q[this.library.idle.index]],v:zero(),a:zero(),contact:[true,true],gaps:[.0004,.0004]};
   const low=this.clips.get(this.library.low.clip);this.low={q:[...low.q[this.library.low.index]],v:zero(),a:zero(),contact:[true,true],gaps:[.0004,.0004]};
   this.q=projectHeight(this.robot,this.idle.q,[.0004,.0004]);this.q[6]=this.q[11]=0;
   this.q=projectHeight(this.robot,this.q,[.0004,.0004]);this.v=zero();this.a=zero();this.reference=structuredClone(this.idle);this.reference.q=[...this.q];
-  this.scheduler=new ActionScheduler(this.graph);this.jump=null;this.facingTarget=0;this.travelAge=0;this.active=null;this.bridge=null;this.velocity=[0,0];this.acceleration=[0,0];this.yawVelocity=0;this.yawAcceleration=0;this.intent={velocity:[0,0],turn:0,crouch:false,stance:'parallel',lockFacing:false};this.target=null;
+  this.scheduler=new ActionScheduler(this.graph);this.skill=null;this.pendingSkill=null;this.foldSide='right';this.jump=null;this.facingTarget=0;this.travelAge=0;this.active=null;this.bridge=null;this.velocity=[0,0];this.acceleration=[0,0];this.yawVelocity=0;this.yawAcceleration=0;this.intent={velocity:[0,0],turn:0,crouch:false,stance:'parallel',lockFacing:false};this.target=null;
   this.steerV=[0,0];this.steerA=[0,0];this.trackQ=[...this.q];this.trackV=zero();this.trackA=zero();this.state='idle';this.phase='idle';this.time=0;this.elapsed=0;this.searchClock=0;this.transitions=0;this.blocks=0;this.contact=[true,true];this.metrics={supportGap:0,slip:0,guard:false};this.events=[];this.paused=false;this.history=[];
  }
  setIntent(input){if(input.lockFacing!==undefined&&input.lockFacing!==this.intent.lockFacing)this.facingTarget=this.q[3];this.intent={...this.intent,...input};if(input.manual)this.target=null;}
  moveTo(x,y){if(!Number.isFinite(x)||!Number.isFinite(y))return;this.target=[clamp(x,-2.8,2.8),clamp(y,-2.8,2.8)];}
  get queue(){return this.scheduler.queue;}
  request(action){
+  if(['alternate','balance','ground'].includes(action))return this.toggleSkill(action);
+  if(this.skill){this.skill.requestExit();return this.scheduler.request(action);}
   if(action==='jump'&&!this.jump&&this.contact.every(Boolean)&&(!this.scheduler.current||['start','stop','crouch'].includes(this.scheduler.current.name))){this.startJump();return true;}
   return this.scheduler.request(action);
+ }
+ toggleSkill(mode){
+  if(!this.graph.actions[mode])return false;
+  if(this.skill){this.pendingSkill=this.skill.mode===mode?null:{mode,side:this.foldSide};this.skill.requestExit();return true;}
+  if(this.jump||this.scheduler.current&&!['start','stop','crouch'].includes(this.scheduler.current.name))return this.scheduler.request(mode);
+  this.startSkill(mode,this.foldSide);return true;
+ }
+ swapSupport(){this.foldSide=this.foldSide==='right'?'left':'right';if(this.skill?.mode==='balance'){this.pendingSkill={mode:'balance',side:this.foldSide};this.skill.requestExit();}return this.foldSide;}
+ startSkill(mode,side){
+  this.skill=new SkillMotion(mode,side,this.skillClips,this.idle,sampleClip);this.scheduler.start(mode);this.state=mode;this.phase='enter';const next=this.skill.step(0);this.transition(next.pose,{clip:next.clip,time:0,kind:mode});
  }
  startJump(){
   this.jump=new JumpMotion(this.clips,this.idle,sampleClip,this.graph.responsiveJump);this.jump.velocity=norm(this.intent.velocity)>.025?[...this.intent.velocity]:[...this.velocity];
@@ -46,8 +60,8 @@ export class RobotController{
   if(!this.intent.lockFacing&&norm(this.jump.velocity)>.025)this.facingTarget=Math.atan2(this.jump.velocity[0],-this.jump.velocity[1]);
   this.events.push({time:this.time,event:'jump-start',heightTaskM:this.jump.height,retimedSource:'HDM05 complex-jump + CC0 preparation/landing'});
  }
- preview(id){const c=this.clips.get(id);if(!c)return false;this.cancel();this.scheduler.current=null;this.graph.actions.preview=[{clip:id,phase:'preview',start:0,end:c.duration,interruptible:false}];this.beginAction('preview');return true;}
- cancel(){this.target=null;this.intent={...this.intent,velocity:[0,0],turn:0,crouch:false};this.scheduler.cancelPending();}
+ preview(id){const c=this.clips.get(id);if(!c)return false;this.cancel();this.skill=null;this.jump=null;this.pendingSkill=null;this.scheduler.current=null;this.graph.actions.preview=[{clip:id,phase:'preview',start:0,end:c.duration,interruptible:false}];this.beginAction('preview');return true;}
+ cancel(){this.target=null;this.intent={...this.intent,velocity:[0,0],turn:0,crouch:false};this.scheduler.cancelPending();this.pendingSkill=null;if(this.skill)this.skill.requestExit();}
  transition(target,active=null){
   const from=this.reference||this.idle;let distance=0;for(const j of JOINTS)distance=Math.max(distance,Math.abs(from.q[j]-target.q[j]));
   const duration=clamp(.42+distance*.75,.45,1.15);
@@ -71,6 +85,9 @@ export class RobotController{
  }
  updateReference(dt,speed){
   this.searchClock+=dt;
+  if(this.skill){const next=this.skill.step(dt);this.state=this.skill.mode;this.phase=next.phase;this.active={clip:next.clip,time:next.clipTime,kind:this.skill.mode};let pose=this.blendReference(next.pose,dt);this.reference=pose;
+   if(next.done){this.skill=null;this.scheduler.current=null;this.active=null;const pending=this.pendingSkill;this.pendingSkill=null;if(pending)this.startSkill(pending.mode,pending.side);else this.chooseHold(this.intent.crouch);}return pose;}
+  if(!this.scheduler.current&&['alternate','balance','ground'].includes(this.queue[0])){const mode=this.scheduler.queue.shift();this.startSkill(mode,this.foldSide);return this.updateReference(dt,speed);}
   if(this.jump){const next=this.jump.step(dt);this.phase=next.phase;this.active={clip:next.clip,time:next.sourceTime,kind:'jump'};this.reference=next.pose;if(next.done){this.jump=null;this.scheduler.current=null;this.active=null;this.chooseHold(this.intent.crouch);}return next.pose;}
   if(!this.scheduler.current&&this.queue[0]==='jump'&&this.contact.every(Boolean)){this.scheduler.queue.shift();this.startJump();return this.updateReference(dt,speed);}
   const full=!!this.scheduler.current;
@@ -93,18 +110,25 @@ export class RobotController{
    target=sampleClip(clip,this.active.time);
    if(this.active.time>=end-.001&&!this.bridge){if(this.scheduler.current)this.advanceAction();else this.chooseHold(this.intent.crouch);target=this.active?sampleClip(this.clips.get(this.active.clip),this.active.time):structuredClone(this.intent.crouch?this.low:this.idle);}
   }else target=structuredClone(this.intent.crouch?this.low:this.idle);
+  target=this.blendReference(target,dt);
+  this.reference=target;return target;
+ }
+ blendReference(target,dt){
   if(this.bridge){
    this.bridge.elapsed+=dt;const b=sampleTransition(this.bridge.curve,this.bridge.elapsed);
    for(let i=0;i<16;i++){target.q[i]+=b.q[i];target.v[i]+=b.v[i];target.a[i]+=b.a[i];}
    const correction=sampleTransition(this.bridge.gaps,this.bridge.elapsed).q;target.gaps=target.gaps.map((x,i)=>x+correction[i]);
    if(this.bridge.elapsed>=this.bridge.curve.duration)this.bridge=null;
   }
-  this.reference=target;return target;
+  return target;
  }
  tick(dt=1/120){
   if(this.paused)return this.snapshot();dt=clamp(dt,.001,1/60);this.time+=dt;
   let desired=[...this.intent.velocity];
   if(this.target){const d=sub(this.target,this.q.slice(0,2)),r=norm(d);desired=r<.012?[0,0]:d.map(x=>x/r*Math.min(.24,Math.sqrt(2*.25*r)));if(r<.012&&norm(this.velocity)<.02)this.target=null;}
+  if(this.skill?.mode==='ground')desired=[0,0];
+  else if(this.skill&&!this.skill.exiting&&!this.target&&norm(desired)<.025)desired=[Math.sin(this.q[3])*.10,-Math.cos(this.q[3])*.10];
+  if(this.skill&&Math.max(Math.abs(this.q[0]),Math.abs(this.q[1]))>2.65){this.skill.requestExit();desired=[0,0];}
   if(this.jump&&['takeoff','flight'].includes(this.phase))desired=[...this.jump.velocity];
   const length=norm(desired);if(length>.28)desired=desired.map(x=>x*.28/length);
   // Third-order motor smoothing: bounded jerk, continuous velocity/acceleration.
@@ -115,6 +139,7 @@ export class RobotController{
   const followRate=this.jump?4:Math.min(2.4,Math.max(.2,norm(this.velocity)/.16));
   let yawCommand=clamp(wrap(this.facingTarget-this.q[3])*5,-followRate,followRate);
   if(this.intent.turn){yawCommand=this.intent.turn*1.4;this.facingTarget=this.q[3];}
+  if(this.skill?.mode==='ground'){yawCommand=0;this.facingTarget=this.q[3];}
   if(!this.intent.lockFacing&&!this.jump&&this.travelAge<.10&&!this.intent.turn)yawCommand=0;
   const yawA=clamp((yawCommand-this.yawVelocity)*7,-8,8);this.yawAcceleration+=clamp(yawA-this.yawAcceleration,-50*dt,50*dt);this.yawVelocity+=this.yawAcceleration*dt;
   const speed=norm(this.velocity),ref=this.updateReference(dt,speed);let q=[...ref.q];q[0]=this.q[0];q[1]=this.q[1];q[3]=this.q[3]+this.yawVelocity*dt;
@@ -134,6 +159,7 @@ export class RobotController{
    const j=s?11:6;let localV=rotate([0,0,-Math.sin(q[3]/2),Math.cos(q[3]/2)],[...this.velocity,0]);
    const rel=sub(base.wheels[s].p,[q[0],q[1],q[2]]);localV=rotate([0,0,-Math.sin(q[3]/2),Math.cos(q[3]/2)],[this.velocity[0]-this.yawVelocity*rel[1],this.velocity[1]+this.yawVelocity*rel[0],0]);
    let steer=speed>.018?Math.atan2(localV[0],-localV[1]):this.active&&this.active.kind!=='locomotion'?ref.q[j]:this.intent.stance==='lateral'?Math.PI/2:0;
+   if(this.skill?.mode==='balance'&&ref.gaps[s]>.012)steer=ref.q[j]; // A folded airborne leg need not steer like its support wheel.
    const options=[steer-2*Math.PI,steer-Math.PI,steer,steer+Math.PI,steer+2*Math.PI].filter(x=>x>=this.robot.limits[j][0]&&x<=this.robot.limits[j][1]);
    steer=options.sort((a,b)=>Math.abs(a-this.q[j])-Math.abs(b-this.q[j]))[0]??clamp(steer,...this.robot.limits[j]);
    // Smooth hip steering acceleration; mechanical range remains explicit.
@@ -141,12 +167,13 @@ export class RobotController{
   }
   // Low crouch is a task-space source pose; steering is solved after adaptation.
   const goals=ref.gaps.map((g,i)=>ref.contact[i]?Math.max(.0004,g):Math.max(.0004,g));
-  q=projectHeight(this.robot,q,goals);
+  const bankLimit=(this.skill?.mode==='balance'||this.skill?.mode==='alternate') ? .58 : .28;
+  q=projectHeight(this.robot,q,goals,bankLimit);
   const contact=goals.map(g=>g<.0025),raw=[...q],wanted=this.velocity.map(v=>v*dt);let step,audit,gap,legal=false,fraction=1;
   for(let attempt=0;attempt<7;attempt++){
    let candidate=raw.map((x,i)=>this.q[i]+(x-this.q[i])*fraction);candidate[0]=this.q[0];candidate[1]=this.q[1];
    const before=fk(this.robot,this.q),intermediate=goals.map((x,i)=>before.wheels[i].gap+(x-before.wheels[i].gap)*fraction);
-   candidate=projectHeight(this.robot,candidate,intermediate);step=rollingStep(this.robot,this.q,candidate,wanted,contact,dt);q=step.q;
+   candidate=projectHeight(this.robot,candidate,intermediate,bankLimit);step=rollingStep(this.robot,this.q,candidate,wanted,contact,dt);q=step.q;
    const displacement=q.slice(0,2).map((x,i)=>x-this.q[i]);
    if(norm(displacement)>.6*dt){fraction*=.5;continue;}
    audit=inspect(this.robot,q);if(audit.floor<0){q[2]+=-audit.floor+.00015;audit=inspect(this.robot,q);}
@@ -157,7 +184,7 @@ export class RobotController{
   audit??=inspect(this.robot,q);gap??=0;
   if(legal){const v=q.map((x,i)=>(x-this.q[i])/dt);this.a=v.map((x,i)=>(x-this.v[i])/dt);this.v=v;this.q=q;this.contact=contact;}
   else {this.blocks++;this.velocity=this.velocity.map(x=>x*.85);this.v=this.v.map(x=>x*.5);this.a=this.a.map(x=>x*.5);}
-  this.metrics={guard:!legal,fraction,supportGap:gap,slip:step.slip,floor:audit.floor,collision:audit.collision,gaps:legal?audit.wheels.map(w=>w.gap):this.metrics.gaps||[.0004,.0004]};
+  this.metrics={guard:!legal,fraction,supportGap:gap,slip:step.slip,floor:audit.floor,shellGap:audit.shellGap,collision:audit.collision,gaps:legal?audit.wheels.map(w=>w.gap):this.metrics.gaps||[.0004,.0004]};
   if(this.history.length>=12000)this.history.shift();this.history.push({t:this.time,q:[...this.q],v:[...this.v],a:[...this.a],contact:[...this.contact],state:this.state,phase:this.phase,guard:!legal,slip:step.slip,collision:audit.collision,fraction});
   return this.snapshot();
  }

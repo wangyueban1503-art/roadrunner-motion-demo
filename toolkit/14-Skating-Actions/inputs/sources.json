@@ -1,0 +1,106 @@
+{
+  "schema": "quaternius-source-task-manifest/1",
+  "provenance": {
+    "creator": "Quaternius",
+    "pack": "Universal Animation Library (free subset)",
+    "license": "CC0-1.0",
+    "officialUrl": "https://quaternius.com/packs/universalanimationlibrary.html",
+    "downloadedUrl": "https://raw.githubusercontent.com/pmndrs/ecctrl/e2cab804f9f15661a642e76f52d09f0b2db63f35/public/AnimationLibrary.glb",
+    "licenseEvidence": "https://github.com/pmndrs/ecctrl/blob/e2cab804f9f15661a642e76f52d09f0b2db63f35/NOTICE",
+    "originalFilename": "Quaternius-AnimationLibrary.glb",
+    "sha256": "1b7bf67866360665426bb99e4c71bd619f19b408453c24e30f0c3071601eee5c",
+    "bytes": 6671104,
+    "extraction": "Original GLB node hierarchy + animation channels, CPU AnimationMixer sampled at 120 Hz. Y-up, metres as authored. Floor and initial planar root normalized. Support is a height-based hypothesis, not measured ground forces.",
+    "limitations": "Human kneeling and sitting are source-task references only, not robot joint angles. Robot hip pitch +/-48 and knee +/-52 degrees are provisional limits. Human ankle origins are not wheel contacts. Re-fit tasks and geometry before use."
+  },
+  "clips": [
+    {
+      "id": "quaternius-kneeling",
+      "animation": "Fixing_Kneeling",
+      "name": "屈膝跪姿参考",
+      "file": "kneeling-120hz.json",
+      "duration": 5.199999809,
+      "samples": 625,
+      "legLength": 0.829789614,
+      "sha256": "15edb30832114b3b3af4dff6ed3187f06183a6b53d6679d31017ae228367e77a",
+      "singleSupportFrames": 479,
+      "flightFrames": 146,
+      "kneeRange": [
+        [
+          0.36025662155892785,
+          2.331939007473008
+        ],
+        [
+          0.004899012005734752,
+          1.7342947745725323
+        ]
+      ]
+    },
+    {
+      "id": "quaternius-sitting-enter",
+      "animation": "Sitting_Enter",
+      "name": "坐下进入参考",
+      "file": "sitting-enter-120hz.json",
+      "duration": 1.299999952,
+      "samples": 157,
+      "legLength": 0.829789624,
+      "sha256": "9d8406663a6fceb1574c02e32fbbd09b899c1ede786a328ad7cb4b2ccdedb8a1",
+      "singleSupportFrames": 24,
+      "flightFrames": 0,
+      "kneeRange": [
+        [
+          0.37442237370048315,
+          1.479549386553409
+        ],
+        [
+          0.24675157845016624,
+          1.4582356841723987
+        ]
+      ]
+    },
+    {
+      "id": "quaternius-sitting-exit",
+      "animation": "Sitting_Exit",
+      "name": "坐姿起身参考",
+      "file": "sitting-exit-120hz.json",
+      "duration": 1.033333302,
+      "samples": 125,
+      "legLength": 0.829789632,
+      "sha256": "ca738b1ba5ae4de72ae13bd72ae3f84cf9b74ddf2640ab2193ddd971f6eed411",
+      "singleSupportFrames": 18,
+      "flightFrames": 0,
+      "kneeRange": [
+        [
+          0.3744223737004835,
+          1.4791573328204681
+        ],
+        [
+          0.2467515784501667,
+          1.4576345216423532
+        ]
+      ]
+    },
+    {
+      "id": "quaternius-sitting-idle",
+      "animation": "Sitting_Idle_Loop",
+      "name": "坐姿保持参考",
+      "file": "sitting-idle-120hz.json",
+      "duration": 1.666666627,
+      "samples": 201,
+      "legLength": 0.829789688,
+      "sha256": "bf9ee690a7bc85cda1765aef03ca9cfa2fc9c86b05b57eb349f5be1edf084a2d",
+      "singleSupportFrames": 0,
+      "flightFrames": 0,
+      "kneeRange": [
+        [
+          1.4791573328204681,
+          1.4791573328204681
+        ],
+        [
+          1.4576345216423532,
+          1.4576345216423532
+        ]
+      ]
+    }
+  ]
+}

@@ -44,16 +44,16 @@ export function inspect(robot,q,withPairs=true){
  let collision=false,minimum=Infinity;
  if(withPairs)for(const [a,b] of robot.pairs){const A=hulls[a],B=hulls[b];if([0,1,2].some(k=>A.hi[k]<B.lo[k]||B.hi[k]<A.lo[k]))continue;const d=convexDistance(A.pts,B.pts);minimum=Math.min(minimum,d);if(d<1e-7){collision=true;break;}}
  let limit=0;for(let i=6;i<16;i++)limit=Math.max(limit,robot.limits[i][0]-q[i],q[i]-robot.limits[i][1]);
- return {...state,floor,collision,minEnvelopeDistance:minimum,limit,valid:!collision&&floor>=-.0002&&limit<1e-7};
+ return {...state,floor,shellGap:hulls[0].lo[2],collision,minEnvelopeDistance:minimum,limit,valid:!collision&&floor>=-.0002&&limit<1e-7};
 }
-export function projectHeight(robot,q,targetGaps){
+export function projectHeight(robot,q,targetGaps,bankLimit=.28){
  q=[...q];
  // Two wheel-height tasks, two whole-body variables. Longitudinal wheel travel is free.
  for(let k=0;k<5;k++){
   const f=fk(robot,q),error=f.wheels.map((w,i)=>targetGaps[i]-w.gap);if(Math.max(...error.map(Math.abs))<1e-7)break;
   const b=[...q];b[5]+=.0001;const df=fk(robot,b).wheels.map((w,i)=>(w.gap-f.wheels[i].gap)/.0001);
   const bank=Math.abs(df[0]-df[1])>1e-6?clamp((error[0]-error[1])/(df[0]-df[1]),-.04,.04):0;
-  q[5]=clamp(q[5]+bank,-.28,.28);q[2]+=clamp((error[0]-df[0]*bank+error[1]-df[1]*bank)/2,-.015,.015);
+  q[5]=clamp(q[5]+bank,-bankLimit,bankLimit);q[2]+=clamp((error[0]-df[0]*bank+error[1]-df[1]*bank)/2,-.015,.015);
  }
  return q;
 }
