@@ -1,6 +1,6 @@
 {
   "schema": "interactive-library-validation/1",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "date": "2026-12-08",
   "sourceClipsAdded": 7,
   "robotClipsAdded": 8,
@@ -282,7 +282,7 @@
     "wheelCenterDifferenceMaxM": 4.621313097042609e-09,
     "passed": true
   },
-  "skillsSha256": "37007730e01ee0a9f53bd680f472a61d351f94d0285f6a6360885fe61e973e5d",
+  "skillsSha256": "9bfed3ae78f6d1a639edd34af9224a973e28ad85d30fb8f9d24f321d2c98e60d",
   "controlResponse": {
     "cases": [
       {
@@ -704,20 +704,349 @@
   "recordingSha256": "3f9192da1539897a7d3e1cece2528de963186f4a3e5e094f56e52d2ed7ee7f8b",
   "librarySha256": "3e35e16212f231246123879ed00cbbadc5085f2f85a82d0a8212a577b0453ae8",
   "runtimeHashes": {
-    "controller.mjs": "9368586b471048e06e7dca82767f094c2d578552a961301470e7d221176d5a36",
+    "controller.mjs": "716ed4432986b9b83526401bdbf097e1a6b2980654832566992c2e545c8fd82e",
     "geometry.mjs": "b913590f6b0abd9619d3048f8ae790aaa5747ceb1f77f2204f4ed199be45da2d",
     "jump.mjs": "c0ec4a4ab497a3a03c307d4017c5e18da63b9eda09f9f91aa20649ca7548aa44",
     "pose-adapter.mjs": "1fb0dba2ff767665be299566f25fe6eed8ecdb354f6903c0bd87419dda862b0f",
     "quintic.mjs": "7a3f84d902bd9621cf1357d8d1a279abb923b5865d71f92b0dc2efb20c865b61",
     "scheduler.mjs": "51e551fe5a93e59352067f51519fc0e63d485d6a9454a84082c8db1416dea339",
-    "skills.mjs": "0aa3e42ba13b84c5530386fe733af765d8b2feffa6806a6cd33a3cbcee22fe12",
-    "view.mjs": "b69c821f8d7962ed087d6e977d414b64b79d24400cfe79988346f2f47f724fc8"
+    "skills.mjs": "1f5a26690020cd3e151b87c1b72d54ca63f486b9afae0ca94c2ea17b416787c7",
+    "terrain.mjs": "7f0d27099dc735c996486eeb71a322528f39bc5f8372a16d9e4c14db1384c50b",
+    "view.mjs": "0fab7c0744b0e48d17f469c0e3ccd48fe6367cfc36fac66959c53f6e87896664"
   },
-  "validationClass": "kinematic-geometry-only; no physical balance or torque claim; flat ground only; finite tested inputs",
+  "validationClass": "kinematic terrain references + conservative geometric runtime adaptation; no force-driven balance; arbitrary stairs/planning and soft-terrain dynamics unverified",
   "notCompleted": [
-    "terrain import/navigation meshes",
-    "arbitrary-robot retargeting",
-    "trained stabilization policy",
-    "real-world execution validation"
-  ]
+    "arbitrary terrain route/foot-placement planning",
+    "torque-driven terrain balance",
+    "deformable sand physics",
+    "universal arbitrary-robot retargeting",
+    "real-world validation"
+  ],
+  "previousValidationVersion": "0.4.0",
+  "terrainReferences": {
+    "schema": "terrain-native-audit/1",
+    "scope": "120Hz final cubic interpolation; 9 CAD hulls + tire cylinders against shared source heightfield and obstacle AABBs; 24 self pairs. AABBs conservative for rotated/irregular obstacles. No torque balance claim.",
+    "cases": {
+      "stairs-up": {
+        "frames": 1863,
+        "terrainClearanceMinM": 0.0,
+        "selfClearanceMinM": 0.03,
+        "supportGapMaxM": 0.002598594359270928,
+        "lateralSpeedMaxMps": 0.0012787059058078434,
+        "limitExcessRad": 0,
+        "badExamples": [],
+        "badFrames": 0,
+        "maxJointSpeedRadps": 3.2979636752353776,
+        "passed": true
+      },
+      "stairs-down": {
+        "frames": 1935,
+        "terrainClearanceMinM": 0.0,
+        "selfClearanceMinM": 0.03,
+        "supportGapMaxM": 0.002597445147296558,
+        "lateralSpeedMaxMps": 0.002409566683214297,
+        "limitExcessRad": 0,
+        "badExamples": [],
+        "badFrames": 0,
+        "maxJointSpeedRadps": 2.796878785065386,
+        "passed": true
+      },
+      "forest-slope": {
+        "frames": 1683,
+        "terrainClearanceMinM": 0.000455652809190743,
+        "selfClearanceMinM": 0.03,
+        "supportGapMaxM": 0.0008055195426726336,
+        "lateralSpeedMaxMps": 0.009288068566752409,
+        "limitExcessRad": 0,
+        "badExamples": [],
+        "badFrames": 0,
+        "maxJointSpeedRadps": 1.1128383629023064,
+        "passed": true
+      },
+      "sidewalk-ramp": {
+        "frames": 1683,
+        "terrainClearanceMinM": 0.0002869523329022128,
+        "selfClearanceMinM": 0.03,
+        "supportGapMaxM": 0.0008171106884714216,
+        "lateralSpeedMaxMps": 0.0030962026120683493,
+        "limitExcessRad": 0,
+        "badExamples": [],
+        "badFrames": 0,
+        "maxJointSpeedRadps": 0.25179093473913966,
+        "passed": true
+      }
+    },
+    "passed": true
+  },
+  "currentStrideRuntime": {
+    "schema": "controller-native-audit/1",
+    "rate": 120,
+    "scope": "9 CAD convex envelopes, 24 non-neighbour pairs, original assembly exclusions. No mj_step, torque or physical balance claim.",
+    "cases": {
+      "stride": {
+        "frames": 1440,
+        "floorGapMinM": 0.0003608214440974228,
+        "selfClearanceMinM": 0.03,
+        "supportGapMaxM": 0.0024992510520632227,
+        "lateralSpeedMaxMps": 0.01761628549540548,
+        "jointLimitExcessRad": 0.0,
+        "flightGapMinM": null,
+        "jointSpeedMaxRadps": 1.2966217159066176,
+        "jointAccelerationMaxRadps2": 7.092620745097686,
+        "jointJerkP99Radps3": 57.37897133431325,
+        "guardedFrames": 0,
+        "passedGeometry": true,
+        "passedRolling": true
+      },
+      "stride-turn": {
+        "frames": 1440,
+        "floorGapMinM": 0.0003495681456386415,
+        "selfClearanceMinM": 0.03,
+        "supportGapMaxM": 0.0024992510520632782,
+        "lateralSpeedMaxMps": 0.03463119986262273,
+        "jointLimitExcessRad": 0.0,
+        "flightGapMinM": null,
+        "jointSpeedMaxRadps": 1.8000000000000114,
+        "jointAccelerationMaxRadps2": 47.27298759937884,
+        "jointJerkP99Radps3": 65.565694041575,
+        "guardedFrames": 0,
+        "passedGeometry": true,
+        "passedRolling": true
+      }
+    },
+    "allPassedGeometryAndRolling": true
+  },
+  "currentModeRuntime": {
+    "schema": "controller-native-audit/1",
+    "rate": 120,
+    "scope": "9 CAD convex envelopes, 24 non-neighbour pairs, original assembly exclusions. No mj_step, torque or physical balance claim.",
+    "cases": {
+      "alternate": {
+        "frames": 1920,
+        "floorGapMinM": 0.00026215582958755146,
+        "selfClearanceMinM": 0.03,
+        "supportGapMaxM": 0.002489799725703387,
+        "lateralSpeedMaxMps": 0.01803250757125895,
+        "jointLimitExcessRad": 0.0,
+        "flightGapMinM": null,
+        "jointSpeedMaxRadps": 1.296621715906653,
+        "jointAccelerationMaxRadps2": 7.092620745097686,
+        "jointJerkP99Radps3": 57.53492771720507,
+        "guardedFrames": 0,
+        "passedGeometry": true,
+        "passedRolling": true
+      },
+      "fold-right": {
+        "frames": 960,
+        "floorGapMinM": 8.241563608832325e-06,
+        "selfClearanceMinM": 0.03,
+        "supportGapMaxM": 0.002415112773437457,
+        "lateralSpeedMaxMps": 0.012085448967636189,
+        "jointLimitExcessRad": 0.0,
+        "flightGapMinM": null,
+        "jointSpeedMaxRadps": 0.613541180779464,
+        "jointAccelerationMaxRadps2": 1.832230764692234,
+        "jointJerkP99Radps3": 6.034513192491394,
+        "guardedFrames": 0,
+        "passedGeometry": true,
+        "passedRolling": true
+      },
+      "swap": {
+        "frames": 1200,
+        "floorGapMinM": 8.241563608832325e-06,
+        "selfClearanceMinM": 0.03,
+        "supportGapMaxM": 0.002415112773437457,
+        "lateralSpeedMaxMps": 0.014989305926723366,
+        "jointLimitExcessRad": 0.0,
+        "flightGapMinM": null,
+        "jointSpeedMaxRadps": 0.6135411807794604,
+        "jointAccelerationMaxRadps2": 1.8322307646961704,
+        "jointJerkP99Radps3": 5.854314912143281,
+        "guardedFrames": 0,
+        "passedGeometry": true,
+        "passedRolling": true
+      },
+      "ground": {
+        "frames": 1080,
+        "floorGapMinM": 0.00031062660233308753,
+        "selfClearanceMinM": 0.03,
+        "supportGapMaxM": 0.0004096651343422422,
+        "lateralSpeedMaxMps": 0.007484624997687155,
+        "jointLimitExcessRad": 0.0,
+        "flightGapMinM": null,
+        "jointSpeedMaxRadps": 0.47728490598291984,
+        "jointAccelerationMaxRadps2": 1.902828610879272,
+        "jointJerkP99Radps3": 7.591386946419045,
+        "guardedFrames": 0,
+        "passedGeometry": true,
+        "passedRolling": true
+      },
+      "ground-jump": {
+        "frames": 1080,
+        "floorGapMinM": 0.00011206279603299951,
+        "selfClearanceMinM": 0.03,
+        "supportGapMaxM": 0.002070975699569537,
+        "lateralSpeedMaxMps": 0.03482988073265283,
+        "jointLimitExcessRad": 0.0,
+        "flightGapMinM": 0.0025246211029330695,
+        "jointSpeedMaxRadps": 1.8242171983727822,
+        "jointAccelerationMaxRadps2": 63.819622519207776,
+        "jointJerkP99Radps3": 205.34139253602075,
+        "guardedFrames": 0,
+        "passedGeometry": true,
+        "passedRolling": true
+      },
+      "alternate-turn": {
+        "frames": 1080,
+        "floorGapMinM": 0.0002917375077421541,
+        "selfClearanceMinM": 0.03,
+        "supportGapMaxM": 0.002489799725703387,
+        "lateralSpeedMaxMps": 0.03463119986261904,
+        "jointLimitExcessRad": 0.0,
+        "flightGapMinM": null,
+        "jointSpeedMaxRadps": 1.8000000000000114,
+        "jointAccelerationMaxRadps2": 47.27298759937334,
+        "jointJerkP99Radps3": 65.72087813833413,
+        "guardedFrames": 0,
+        "passedGeometry": true,
+        "passedRolling": true
+      },
+      "fold-turn": {
+        "frames": 1080,
+        "floorGapMinM": 2.1055941952854984e-06,
+        "selfClearanceMinM": 0.03,
+        "supportGapMaxM": 0.002415112773437443,
+        "lateralSpeedMaxMps": 0.028183995047775977,
+        "jointLimitExcessRad": 0.0,
+        "flightGapMinM": null,
+        "jointSpeedMaxRadps": 1.3572605504116844,
+        "jointAccelerationMaxRadps2": 5.394732973031765,
+        "jointJerkP99Radps3": 9.229135254745373,
+        "guardedFrames": 0,
+        "passedGeometry": true,
+        "passedRolling": true
+      },
+      "combo": {
+        "frames": 2040,
+        "floorGapMinM": 5.978509749655914e-06,
+        "selfClearanceMinM": 0.03,
+        "supportGapMaxM": 0.002489799725703387,
+        "lateralSpeedMaxMps": 0.03482577906488432,
+        "jointLimitExcessRad": 0.0,
+        "flightGapMinM": 0.002524621031711312,
+        "jointSpeedMaxRadps": 1.8246983889511519,
+        "jointAccelerationMaxRadps2": 63.818189327454974,
+        "jointJerkP99Radps3": 120.00000000001967,
+        "guardedFrames": 0,
+        "passedGeometry": true,
+        "passedRolling": true
+      }
+    },
+    "allPassedGeometryAndRolling": true
+  },
+  "terrainBrowser": {
+    "passed": true,
+    "checks": [
+      "stairs-up",
+      "stairs-down",
+      "forest-slope",
+      "sidewalk-ramp",
+      "free slope height and tilt",
+      "larger alternating stride",
+      "keyboard"
+    ],
+    "left": 181,
+    "right": 212
+  },
+  "unityTerrain": {
+    "unity": "2022.3.57f1c1",
+    "validation": "Kinematic reference playback and PhysX terrain queries; not force-driven balance",
+    "cases": [
+      {
+        "id": "stairs-up",
+        "colliders": 237,
+        "sampledFrames": 78,
+        "terrainRayHits": 156,
+        "nativeWheelDifferenceM": 0,
+        "sourceWheelDifferenceM": 2.3992720343812834e-07
+      },
+      {
+        "id": "stairs-down",
+        "colliders": 237,
+        "sampledFrames": 81,
+        "terrainRayHits": 162,
+        "nativeWheelDifferenceM": 0,
+        "sourceWheelDifferenceM": 2.417710618374258e-07
+      },
+      {
+        "id": "forest-slope",
+        "colliders": 33,
+        "sampledFrames": 71,
+        "terrainRayHits": 142,
+        "nativeWheelDifferenceM": 0,
+        "sourceWheelDifferenceM": 2.920969564002007e-07
+      },
+      {
+        "id": "sidewalk-ramp",
+        "colliders": 161,
+        "sampledFrames": 71,
+        "terrainRayHits": 142,
+        "nativeWheelDifferenceM": 0,
+        "sourceWheelDifferenceM": 3.604110077048972e-07
+      }
+    ]
+  },
+  "sceneProvenance": {
+    "repository": "https://github.com/lilykko/kk",
+    "commit": "f8d7a28f50aaa1e34414f11aea97970ef6c3d855",
+    "license": "No explicit public license in source repository; team-authorized reuse; original attribution retained",
+    "files": [
+      {
+        "path": "environment-manifest.json",
+        "sha256": "a916ec14195590f9c67af2c8bd05efe99537e9616feb22cfc3e04a17e5c6362b"
+      },
+      {
+        "path": "environment.js",
+        "sha256": "8edba511d38e368429a5354655fd5bfdad90e1de1e1e240c35d22a3fc1d9780f"
+      },
+      {
+        "path": "environments/builders/coastal-dune.js",
+        "sha256": "8a37ea7f3d67c6b861fdcb384613858f74826e0a39130c37f204aa82bc3bbbc0"
+      },
+      {
+        "path": "environments/builders/forest-trail.js",
+        "sha256": "0da3d68c88e697ef6aca92a8349089700aa1c9f97d28c10c32ad9952a4a1afac"
+      },
+      {
+        "path": "environments/builders/obstacle-course.js",
+        "sha256": "edf07d745acd9e8981f751c4faf9731450dc68583d31a98f21523573d1ffc3e6"
+      },
+      {
+        "path": "environments/builders/urban-plaza.js",
+        "sha256": "8d32cdeaf82d29565a4a70ebd5e0d648d329038ac2c2261010fa7f81dc815f28"
+      },
+      {
+        "path": "environments/builders/urban-sidewalk.js",
+        "sha256": "7d44dbafce197dbc5e85a9d70009ae9f3d142e421e621709d9c4d694022e01b6"
+      },
+      {
+        "path": "environments/core/colliders.js",
+        "sha256": "83741b52cfbd4d0537ba1747a8c878ec9abce533a49167e73b17bb50afd9655c"
+      },
+      {
+        "path": "environments/core/scene-kit.js",
+        "sha256": "9383988e3797246eda1b466b78275338dcc4ce6e3aa75c5048f7c558d1313490"
+      },
+      {
+        "path": "README.md",
+        "sha256": "8abe7388a75863c41d2e77ad8e66353dbaaf74e515d362d3ee16185ed8fc8d06"
+      }
+    ]
+  },
+  "terrainHashes": {
+    "forest-slope.json": "e52d586c00f4609c3a8691401e28bbdcb96c276e75bfed43f5e7ffac1dec4582",
+    "sidewalk-ramp.json": "dd64ccc951301e5293e4587b64819e7f90ae29861722315a09497e998f8bea8c",
+    "stairs-down.json": "ba95037afa373a59ab0e729dcd8fe72b211eccedc681062ca338c3459493da76",
+    "stairs-up.json": "f649903cb79dc798ec2eb6d94e281a0140e20fca115c56d39e88f0544f3f8dfb"
+  }
 }

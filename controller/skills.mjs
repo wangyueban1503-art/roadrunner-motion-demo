@@ -8,7 +8,9 @@ export class SkillMotion{
   this.age+=dt;let pose,done=false;
   if(this.mode==='alternate'){
    if(this.exitCurve){this.exitCurve.time+=dt;pose=sampleTransition(this.exitCurve.q,this.exitCurve.time);pose.gaps=sampleTransition(this.exitCurve.g,this.exitCurve.time).q;pose.contact=[true,true];this.phase='recover';done=this.exitCurve.time>=.6;}
-   else {this.clock+=dt;this.cycles=Math.floor(this.clock/this.clip.duration);pose=this.sample(this.clip,this.clock%this.clip.duration);this.phase=pose.contact[0]&&!pose.contact[1]?'leftSupport':!pose.contact[0]&&pose.contact[1]?'rightSupport':'transfer';
+   else {this.clock+=dt;this.cycles=Math.floor(this.clock/this.clip.duration);pose=this.sample(this.clip,this.clock%this.clip.duration);
+    if(this.age<1.6){const T=1.6,u=this.age/T,w=u**3*(10-15*u+6*u*u),dw=30*u*u*(1-u)**2/T,ddw=60*u*(1-u)*(1-2*u)/(T*T);const sourceQ=[...pose.q],sourceV=[...pose.v];pose.q=pose.q.map((v,j)=>this.idle.q[j]+w*(v-this.idle.q[j]));pose.v=pose.v.map((v,j)=>w*v+dw*(sourceQ[j]-this.idle.q[j]));pose.a=pose.a.map((v,j)=>w*v+2*dw*sourceV[j]+ddw*(sourceQ[j]-this.idle.q[j]));pose.gaps=pose.gaps.map(g=>.0004+w*(g-.0004));pose.contact=pose.gaps.map(g=>g<.0025);}
+    this.phase=pose.contact[0]&&!pose.contact[1]?'leftSupport':!pose.contact[0]&&pose.contact[1]?'rightSupport':'transfer';
     if(this.exiting&&pose.gaps.every(g=>g<.0026))this.exitCurve={time:0,q:createTransition(pose,{q:this.idle.q,v:Array(16).fill(0),a:Array(16).fill(0)},.6),g:createTransition({q:pose.gaps,v:[0,0],a:[0,0]},{q:[.0004,.0004],v:[0,0],a:[0,0]},.6)};
    }
   }else if(this.mode==='balance'){

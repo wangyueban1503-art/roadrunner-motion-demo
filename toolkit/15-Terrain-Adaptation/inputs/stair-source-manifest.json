@@ -1,0 +1,47 @@
+{
+  "source": {
+    "name": "Darmstadt stair ambulation dataset",
+    "url": "https://tudatalib.ulb.tu-darmstadt.de/items/808072bb-c1d7-4abf-b373-db654e8d06b4",
+    "doi": "10.48328/tudatalib-1182",
+    "license": "CC-BY-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "authors": [
+      "Martin Grimmer",
+      "Guoping Zhao",
+      "Julian Zeiss",
+      "Florian Weigand",
+      "Sascha Lamm",
+      "Martin Steil",
+      "Adrian Heller"
+    ],
+    "licenseEvidence": "Institutional DSpace item metadata dc.rights.license=CC-BY-4.0, verified 2026-12-08.",
+    "attribution": "Grimmer et al. (2023), Darmstadt stair ambulation dataset, DOI 10.48328/tudatalib-1182. Task extraction and normalized two-link FK derived for this robot study; no endorsement implied."
+  },
+  "files": [
+    {
+      "file": "Darmstadt-FullyProcessed.zip",
+      "bytes": 38246372,
+      "md5": "01c02de5adfd1878890185ba52e4bf36",
+      "md5MatchesInstitution": true,
+      "sha256": "21db0099dd5716ba1988ef5077e6b6e3b3b75429bf6f754291b0a60594f8363d",
+      "downloadUrl": "https://tudatalib.ulb.tu-darmstadt.de/server/api/core/bitstreams/5549c791-717a-4733-8092-ecdc0532b641/content"
+    },
+    {
+      "file": "Darmstadt-Documentation.zip",
+      "bytes": 2575641,
+      "md5": "4bbb4a2ce50c043f7fc40e66fa66018c",
+      "md5MatchesInstitution": true,
+      "sha256": "bf6bde31c2f731711241fc31f74a9823e1f2faab70d727a7c8a37e38f344e01b",
+      "downloadUrl": "https://tudatalib.ulb.tu-darmstadt.de/server/api/core/bitstreams/4d9cd942-8491-42a2-b2bc-eff17a106b0d/content"
+    },
+    {
+      "file": "Darmstadt-Example-Scripts.zip",
+      "bytes": 12100,
+      "md5": "a7e9f878229826c91a2159a5a137ae63",
+      "md5MatchesInstitution": true,
+      "sha256": "71ab93ed9cc1690a7c03d9a3fbf977366266b0547f8ef7d5100929bc2d8c4467",
+      "downloadUrl": "https://tudatalib.ulb.tu-darmstadt.de/server/api/core/bitstreams/2f0b6996-4404-422d-a5d2-c1de0bcca9cd/content"
+    }
+  ],
+  "retrieved": "2026-12-08"
+}

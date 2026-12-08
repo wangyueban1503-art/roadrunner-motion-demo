@@ -1,8 +1,8 @@
-import {fk,inspect,projectHeight,rollingStep,clamp,norm,sub,rotate} from './geometry.mjs?v=0.4.0';
+import {fk,inspect,projectHeight,rollingStep,clamp,norm,sub,rotate} from './geometry.mjs?v=0.5.0';
 import {createTransition,sampleTransition} from './quintic.mjs';
 import {ActionScheduler} from './scheduler.mjs';
 import {JumpMotion} from './jump.mjs?v=0.3.1';
-import {SkillMotion} from './skills.mjs?v=0.4.0';
+import {SkillMotion} from './skills.mjs?v=0.5.0';
 const JOINTS=[4,5,7,8,9,12,13,14],zero=()=>Array(16).fill(0),wrap=x=>Math.atan2(Math.sin(x),Math.cos(x));
 export function sampleClip(c,time){
  const t=clamp(time,0,c.duration),j=Math.min(c.times.length-2,Math.floor(t/c.duration*(c.times.length-1))),h=c.times[j+1]-c.times[j];
@@ -184,7 +184,7 @@ export class RobotController{
   audit??=inspect(this.robot,q);gap??=0;
   if(legal){const v=q.map((x,i)=>(x-this.q[i])/dt);this.a=v.map((x,i)=>(x-this.v[i])/dt);this.v=v;this.q=q;this.contact=contact;}
   else {this.blocks++;this.velocity=this.velocity.map(x=>x*.85);this.v=this.v.map(x=>x*.5);this.a=this.a.map(x=>x*.5);}
-  this.metrics={guard:!legal,fraction,supportGap:gap,slip:step.slip,floor:audit.floor,shellGap:audit.shellGap,collision:audit.collision,gaps:legal?audit.wheels.map(w=>w.gap):this.metrics.gaps||[.0004,.0004]};
+  this.metrics={guard:!legal,limitExcess:audit.limit,limitJoints:q.map((v,j)=>j>=6&&(v<this.robot.limits[j][0]||v>this.robot.limits[j][1])?[j,v]:null).filter(Boolean),fraction,supportGap:gap,slip:step.slip,floor:audit.floor,shellGap:audit.shellGap,collision:audit.collision,gaps:legal?audit.wheels.map(w=>w.gap):this.metrics.gaps||[.0004,.0004]};
   if(this.history.length>=12000)this.history.shift();this.history.push({t:this.time,q:[...this.q],v:[...this.v],a:[...this.a],contact:[...this.contact],state:this.state,phase:this.phase,guard:!legal,slip:step.slip,collision:audit.collision,fraction});
   return this.snapshot();
  }

@@ -1,0 +1,147 @@
+{
+  "loopC2SeamError": 4.263256414560601e-13,
+  "cases": {
+    "alternate": {
+      "leftSupportFrames": 272,
+      "rightSupportFrames": 318,
+      "supportEpisodes": [
+        "left",
+        "right",
+        "right",
+        "left",
+        "right",
+        "right",
+        "left",
+        "right",
+        "right"
+      ],
+      "maxLiftM": [
+        0.04652933870411385,
+        0.04657603574654344
+      ],
+      "shellGapMinM": 1,
+      "groundHoldFrames": 0,
+      "blocked": 0,
+      "endedMode": null,
+      "endPhase": "idle"
+    },
+    "fold-right": {
+      "leftSupportFrames": 841,
+      "rightSupportFrames": 0,
+      "supportEpisodes": [
+        "left"
+      ],
+      "maxLiftM": [
+        0.001994612624804975,
+        0.10002368674135294
+      ],
+      "shellGapMinM": 1,
+      "groundHoldFrames": 0,
+      "blocked": 0,
+      "endedMode": null,
+      "endPhase": "idle"
+    },
+    "swap": {
+      "leftSupportFrames": 541,
+      "rightSupportFrames": 546,
+      "supportEpisodes": [
+        "left",
+        "right"
+      ],
+      "maxLiftM": [
+        0.10002152778168939,
+        0.10002368674135294
+      ],
+      "shellGapMinM": 1,
+      "groundHoldFrames": 0,
+      "blocked": 0,
+      "endedMode": "balance",
+      "endPhase": "recover"
+    },
+    "ground": {
+      "leftSupportFrames": 0,
+      "rightSupportFrames": 0,
+      "supportEpisodes": [],
+      "maxLiftM": [
+        0.0004096651343422595,
+        0.00040683498736676063
+      ],
+      "shellGapMinM": 0.00037411608661125015,
+      "groundHoldFrames": 384,
+      "blocked": 0,
+      "endedMode": null,
+      "endPhase": "idle"
+    },
+    "ground-jump": {
+      "leftSupportFrames": 0,
+      "rightSupportFrames": 0,
+      "supportEpisodes": [],
+      "maxLiftM": [
+        0.13973963916267682,
+        0.13973963916267687
+      ],
+      "shellGapMinM": 0.00037411608661125015,
+      "groundHoldFrames": 264,
+      "blocked": 0,
+      "endedMode": null,
+      "endPhase": "idle"
+    },
+    "alternate-turn": {
+      "leftSupportFrames": 181,
+      "rightSupportFrames": 212,
+      "supportEpisodes": [
+        "left",
+        "right",
+        "right",
+        "left",
+        "right",
+        "right"
+      ],
+      "maxLiftM": [
+        0.046529338704338875,
+        0.04657603577900322
+      ],
+      "shellGapMinM": 1,
+      "groundHoldFrames": 0,
+      "blocked": 0,
+      "endedMode": null,
+      "endPhase": "start"
+    },
+    "fold-turn": {
+      "leftSupportFrames": 961,
+      "rightSupportFrames": 0,
+      "supportEpisodes": [
+        "left"
+      ],
+      "maxLiftM": [
+        0.0024037202845034727,
+        0.10043365626734317
+      ],
+      "shellGapMinM": 1,
+      "groundHoldFrames": 0,
+      "blocked": 0,
+      "endedMode": null,
+      "endPhase": "idle"
+    },
+    "combo": {
+      "leftSupportFrames": 615,
+      "rightSupportFrames": 106,
+      "supportEpisodes": [
+        "left",
+        "right",
+        "right",
+        "left"
+      ],
+      "maxLiftM": [
+        0.13973963916267684,
+        0.1397396391626768
+      ],
+      "shellGapMinM": 0.0003741160866113265,
+      "groundHoldFrames": 131,
+      "blocked": 0,
+      "endedMode": null,
+      "endPhase": "idle"
+    }
+  },
+  "passed": true
+}

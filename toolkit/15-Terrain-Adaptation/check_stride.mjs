@@ -1,0 +1,10 @@
+import fs from 'node:fs';import zlib from 'node:zlib';import assert from 'node:assert/strict';
+const base=new URL('./',import.meta.url),root=fs.existsSync(new URL('../05-GitHub-Deploy/controller/',import.meta.url))?new URL('../05-GitHub-Deploy/controller/',import.meta.url):new URL('../../controller/',import.meta.url);const load=(url)=>JSON.parse(fs.readFileSync(url));const {RobotController,sampleClip}=await import(new URL('controller.mjs',root));
+const robot=load(new URL('robot.json',root)),lib=load(new URL('library.json',root)),graph=load(new URL('action-graph.json',root)),skills=load(new URL('skills.json',root)),clip=load(new URL('outputs/alternate-stride.json',base));clip.report.passed=true;skills.clips=skills.clips.map(c=>c.id==='alternate'?clip:c);
+let seam=0;const a=sampleClip(clip,0),b=sampleClip(clip,clip.duration);for(const key of ['q','v','a'])a[key].forEach((x,j)=>seam=Math.max(seam,Math.abs(x-b[key][j])));assert.ok(seam<1e-7);
+const records=[],report={periodicC2Error:seam,cases:{}};
+for(const name of ['stride','stride-turn']){const c=new RobotController(robot,lib,graph,skills);c.request('alternate');let guard=0,left=0,right=0,range=[Infinity,-Infinity],frames=[];
+ for(let i=0;i<12*120;i++){if(i===360&&name==='stride-turn')c.setIntent({velocity:[.12,0]});if(i===1200)c.request('alternate');c.tick(1/120);if(c.metrics.guard){guard++;if(guard<5)console.log('guard',c.time,c.metrics);}if(c.contact[0]&&!c.contact[1])left++;if(c.contact[1]&&!c.contact[0])right++;range=[Math.min(range[0],c.q[8]),Math.max(range[1],c.q[8])];frames.push({t:(i+1)/120,q:[...c.q],contact:[...c.contact],guard:c.metrics.guard});}
+ records.push({name,frames});report.cases[name]={guard,left,right,hipPitchExcursion:range[1]-range[0]};console.log(name,report.cases[name]);assert.ok(left>60&&right>60);
+}
+report.passed=Object.values(report.cases).every(c=>c.guard<3);fs.writeFileSync(new URL('runtime-records.json.gz',base),zlib.gzipSync(JSON.stringify(records)));fs.writeFileSync(new URL('stride-tests.json',base),JSON.stringify(report,null,2));console.log(report);

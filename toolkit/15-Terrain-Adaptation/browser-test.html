@@ -1,0 +1,15 @@
+<!doctype html><meta charset="utf-8"><pre id="result">WAITING</pre><iframe src="./interactive.html" style="width:1380px;height:1350px;border:0"></iframe><script>
+const frame=document.querySelector('iframe'),result=document.getElementById('result');let busy=false;
+const timer=setInterval(async()=>{const w=frame.contentWindow,s=w.motionStudio;if(!s||busy)return;busy=true;clearInterval(timer);try{
+ const checks=[],step=n=>{for(let i=0;i<n;i++)s.terrain.tick(1/120);};
+ if(w.document.getElementById('environment').options.length!==5)throw Error('five original scenes');
+ for(const [id,scene] of [['stairs-up','flat-ground'],['stairs-down','flat-ground'],['forest-slope','hilly-terrain'],['sidewalk-ramp','urban-sidewalk']]){
+  await s.changeScene(scene);await s.terrain.play(id);const c=s.terrain.clip;for(let i=0;i<c.frames.length*2-2;i++)s.terrain.tick(1/120);if(s.terrain.q.some(v=>!Number.isFinite(v)))throw Error('nonfinite route');s.adapter.apply(s.terrain.q);checks.push(id);s.terrain.cancel();
+ }
+ await s.changeScene('hilly-terrain');s.motor.paused=false;s.motor.setIntent({velocity:[0, -.12]});step(360);if(s.terrain.blocked>4)throw Error('free slope stopped '+s.terrain.status);if(Math.abs(s.terrain.q[2]-s.motor.q[2])<.001)throw Error('terrain root did not follow height');checks.push('free slope height and tilt');
+ await s.changeScene('flat-ground');s.motor.paused=false;s.motor.request('alternate');let left=0,right=0;for(let i=0;i<1000;i++){s.terrain.tick(1/120);left+=s.motor.contact[0]&&!s.motor.contact[1];right+=s.motor.contact[1]&&!s.motor.contact[0];}if(!left||!right||s.motor.blocks)throw Error('stride loop '+JSON.stringify({left,right,blocks:s.motor.blocks}));checks.push('larger alternating stride');
+ const host=w.document.getElementById('scene');host.focus();w.document.dispatchEvent(new w.KeyboardEvent('keydown',{code:'KeyW',bubbles:true}));s.readInput();if(Math.hypot(...s.motor.intent.velocity)<.01)throw Error('keyboard');w.document.dispatchEvent(new w.KeyboardEvent('keyup',{code:'KeyW',bubbles:true}));s.readInput();checks.push('keyboard');
+ await s.changeScene('flat-ground');await s.terrain.play('stairs-up');s.terrain.clock=4.2;s.terrain.tick(1/120);s.motor.paused=true;s.adapter.apply(s.terrain.q);w.document.getElementById('follow').checked=false;s.camera.position.set(2.8,1.0,1.4);s.camera.lookAt(1.9,.25,0);s.refresh();s.renderer.render(s.scene,s.camera);
+ result.textContent='PASS '+JSON.stringify({checks,left,right,route:s.terrain.clip.id,terrain:s.terrain.status});await fetch('/_qa',{method:'POST',body:JSON.stringify({passed:true,checks,left,right})});
+}catch(e){result.textContent='FAIL '+e.stack;await fetch('/_qa',{method:'POST',body:JSON.stringify({passed:false,error:e.stack})});}},100);
+</script>

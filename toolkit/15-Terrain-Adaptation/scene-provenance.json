@@ -1,0 +1,47 @@
+{
+  "repository": "https://github.com/lilykko/kk",
+  "commit": "f8d7a28f50aaa1e34414f11aea97970ef6c3d855",
+  "license": "No explicit public license in source repository; team-authorized reuse; original attribution retained",
+  "files": [
+    {
+      "path": "environment-manifest.json",
+      "sha256": "a916ec14195590f9c67af2c8bd05efe99537e9616feb22cfc3e04a17e5c6362b"
+    },
+    {
+      "path": "environment.js",
+      "sha256": "8edba511d38e368429a5354655fd5bfdad90e1de1e1e240c35d22a3fc1d9780f"
+    },
+    {
+      "path": "environments/builders/coastal-dune.js",
+      "sha256": "8a37ea7f3d67c6b861fdcb384613858f74826e0a39130c37f204aa82bc3bbbc0"
+    },
+    {
+      "path": "environments/builders/forest-trail.js",
+      "sha256": "0da3d68c88e697ef6aca92a8349089700aa1c9f97d28c10c32ad9952a4a1afac"
+    },
+    {
+      "path": "environments/builders/obstacle-course.js",
+      "sha256": "edf07d745acd9e8981f751c4faf9731450dc68583d31a98f21523573d1ffc3e6"
+    },
+    {
+      "path": "environments/builders/urban-plaza.js",
+      "sha256": "8d32cdeaf82d29565a4a70ebd5e0d648d329038ac2c2261010fa7f81dc815f28"
+    },
+    {
+      "path": "environments/builders/urban-sidewalk.js",
+      "sha256": "7d44dbafce197dbc5e85a9d70009ae9f3d142e421e621709d9c4d694022e01b6"
+    },
+    {
+      "path": "environments/core/colliders.js",
+      "sha256": "83741b52cfbd4d0537ba1747a8c878ec9abce533a49167e73b17bb50afd9655c"
+    },
+    {
+      "path": "environments/core/scene-kit.js",
+      "sha256": "9383988e3797246eda1b466b78275338dcc4ce6e3aa75c5048f7c558d1313490"
+    },
+    {
+      "path": "README.md",
+      "sha256": "8abe7388a75863c41d2e77ad8e66353dbaaf74e515d362d3ee16185ed8fc8d06"
+    }
+  ]
+}

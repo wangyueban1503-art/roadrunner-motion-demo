@@ -1,0 +1,26 @@
+<!doctype html><meta charset="utf-8"><script type="importmap">{"imports":{"three":"/vendor/three.module.min.js","three/addons/":"/vendor/addons/"}}</script><pre id="result">Building</pre><script type="module">
+import * as T from 'three';
+import {buildUrbanTestPlaza} from '/controller/scenes/environments/builders/urban-plaza.js';
+import {buildForestTrail,sampleForestTerrain} from '/controller/scenes/environments/builders/forest-trail.js';
+import {buildNaturalObstacleCourse,sampleCourseTerrain} from '/controller/scenes/environments/builders/obstacle-course.js';
+import {buildCoastalDune,sampleDuneTerrain} from '/controller/scenes/environments/builders/coastal-dune.js';
+import {buildUrbanSidewalk,sampleSidewalkTerrain} from '/controller/scenes/environments/builders/urban-sidewalk.js';
+try{
+ const specs=[['flat-ground',buildUrbanTestPlaza,()=>({height:0})],['hilly-terrain',buildForestTrail,sampleForestTerrain],['obstacle-park',buildNaturalObstacleCourse,sampleCourseTerrain],['sandy-beach',buildCoastalDune,sampleDuneTerrain],['urban-sidewalk',buildUrbanSidewalk,sampleSidewalkTerrain]];
+ for(const [id,build,sampler] of specs){
+  const e=build({}),ray=new T.Raycaster(),meshes=[],grid=[],n=161,extent=4;
+  e.root.updateMatrixWorld(true);
+  const walks=e.walkableMeshes||[e.groundMesh];
+  for(let j=0;j<n;j++)for(let i=0;i<n;i++){const x=-extent+2*extent*i/(n-1),z=-extent+2*extent*j/(n-1);let h=0;
+   if(sampler)h=sampler(x,z).height;else{ray.set(new T.Vector3(x,5,z),new T.Vector3(0,-1,0));h=ray.intersectObjects(walks,true)[0]?.point.y??0;}
+   grid.push(h);
+  }
+  const selected=new Set();for(const o of [...walks,...(e.obstacles||[]).map(x=>x.object).filter(Boolean)])o.traverse(c=>{if(c.isMesh)selected.add(c)});
+  for(const o of selected){const g=o.geometry,p=g.attributes.position;if(!p)continue;const v=[];for(let k=0;k<p.count;k++){const a=new T.Vector3().fromBufferAttribute(p,k).applyMatrix4(o.matrixWorld);v.push(a.x,a.y,a.z)}const indices=g.index?Array.from(g.index.array):Array.from({length:p.count},(_,i)=>i);meshes.push({name:o.name||'Terrain',vertices:v,indices,color:(Array.isArray(o.material)?o.material[0]:o.material)?.color?.getHex()??0x999999});}
+  const obstacles=(e.obstacles||[]).map(o=>({name:o.name,steppable:!!o.steppable,collider:o.collider||null,min:[o.box?.min.x??o.minX,o.box?.min.y??o.minY,o.box?.min.z??o.minZ],max:[o.box?.max.x??o.maxX,o.box?.max.y??o.maxY,o.box?.max.z??o.maxZ]}));
+  await fetch('/_save/'+id,{method:'POST',body:JSON.stringify({schema:'shared-terrain/1',id,coordinates:'Y-up [x,height,z]; native [x,-z,height]',extent,n,grid,meshes,obstacles})});
+  e.root.traverse(o=>{o.geometry?.dispose();const ms=Array.isArray(o.material)?o.material:[o.material];for(const m of ms){if(!m)continue;for(const v of Object.values(m))if(v?.isTexture)v.dispose();m.dispose()}});
+ }
+ document.getElementById('result').textContent='PASS exported five original scene geometries and surfaces';
+}catch(e){document.getElementById('result').textContent='FAIL '+e.stack}
+</script>

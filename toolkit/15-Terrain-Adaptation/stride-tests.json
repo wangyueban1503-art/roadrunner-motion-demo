@@ -1,0 +1,18 @@
+{
+  "periodicC2Error": 4.263256414560601e-13,
+  "cases": {
+    "stride": {
+      "guard": 0,
+      "left": 275,
+      "right": 212,
+      "hipPitchExcursion": 0.7129627676899897
+    },
+    "stride-turn": {
+      "guard": 0,
+      "left": 275,
+      "right": 212,
+      "hipPitchExcursion": 0.7129627676899897
+    }
+  },
+  "passed": true
+}

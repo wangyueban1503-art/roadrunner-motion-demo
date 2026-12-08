@@ -1,0 +1,55 @@
+{
+  "schema": "terrain-native-audit/1",
+  "scope": "120Hz final cubic interpolation; 9 CAD hulls + tire cylinders against shared source heightfield and obstacle AABBs; 24 self pairs. AABBs conservative for rotated/irregular obstacles. No torque balance claim.",
+  "cases": {
+    "stairs-up": {
+      "frames": 1863,
+      "terrainClearanceMinM": 0.0,
+      "selfClearanceMinM": 0.03,
+      "supportGapMaxM": 0.002598594359270928,
+      "lateralSpeedMaxMps": 0.0012787059058078434,
+      "limitExcessRad": 0,
+      "badExamples": [],
+      "badFrames": 0,
+      "maxJointSpeedRadps": 3.2979636752353776,
+      "passed": true
+    },
+    "stairs-down": {
+      "frames": 1935,
+      "terrainClearanceMinM": 0.0,
+      "selfClearanceMinM": 0.03,
+      "supportGapMaxM": 0.002597445147296558,
+      "lateralSpeedMaxMps": 0.002409566683214297,
+      "limitExcessRad": 0,
+      "badExamples": [],
+      "badFrames": 0,
+      "maxJointSpeedRadps": 2.796878785065386,
+      "passed": true
+    },
+    "forest-slope": {
+      "frames": 1683,
+      "terrainClearanceMinM": 0.000455652809190743,
+      "selfClearanceMinM": 0.03,
+      "supportGapMaxM": 0.0008055195426726336,
+      "lateralSpeedMaxMps": 0.009288068566752409,
+      "limitExcessRad": 0,
+      "badExamples": [],
+      "badFrames": 0,
+      "maxJointSpeedRadps": 1.1128383629023064,
+      "passed": true
+    },
+    "sidewalk-ramp": {
+      "frames": 1683,
+      "terrainClearanceMinM": 0.0002869523329022128,
+      "selfClearanceMinM": 0.03,
+      "supportGapMaxM": 0.0008171106884714216,
+      "lateralSpeedMaxMps": 0.0030962026120683493,
+      "limitExcessRad": 0,
+      "badExamples": [],
+      "badFrames": 0,
+      "maxJointSpeedRadps": 0.25179093473913966,
+      "passed": true
+    }
+  },
+  "passed": true
+}

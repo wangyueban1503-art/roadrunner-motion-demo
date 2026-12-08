@@ -1,0 +1,23 @@
+import {fk,inspect,projectHeight,rotate,add,cross,dot,norm,clamp} from './geometry.mjs?v=0.5.0';
+export class TerrainAdapter{
+ constructor(robot,motor,environment){this.robot=robot;this.motor=motor;this.environment=environment;this.q=[...motor.q];this.previous=null;this.clip=null;this.clock=0;this.status='平地约束';this.blocked=0;this.cache=new Map();}
+ sample(x,y){const e=this.environment;let t=e.terrainSampler?.(x,-y);if(e.currentMeta.id==='flat-ground'){let h=0;for(const o of e.obstacles||[])if(o.steppable&&o.box&&x>=o.box.min.x&&x<=o.box.max.x&&-y>=o.box.min.z&&-y<=o.box.max.z)h=Math.max(h,o.box.max.y);return {height:h,normal:[0,0,1]};}if(!t)t=e.sampleTerrain?.(x,-y);if(t&&Number.isFinite(t.height))return {height:t.height,normal:t.normal?Array.isArray(t.normal)?[t.normal[0],-t.normal[2],t.normal[1]]:[t.normal.x,-t.normal.z,t.normal.y]:[0,0,1]};return {height:0,normal:[0,0,1]};}
+ async play(id){if(!this.cache.has(id)){const r=await fetch('./assets/terrain/'+id+'.json?v=0.5.0');if(!r.ok)throw Error('轨迹未找到');this.cache.set(id,await r.json());}this.motor.cancel();this.motor.reset();this.clip=this.cache.get(id);this.clock=0;this.motor.paused=false;this.q=[...this.clip.frames[0].q];this.previous=null;this.status='已检查路线 · '+id;}
+ cancel(){if(!this.clip)return;this.motor.q=[...this.q];const f=fk(this.robot,this.motor.q);this.motor.q[2]-=Math.min(...f.wheels.map(w=>this.sample(...w.p).height));this.motor.q=projectHeight(this.robot,this.motor.q,[.0008,.0008],.58);this.motor.velocity=[0,0];this.motor.trackQ=[...this.motor.q];this.motor.trackV.fill(0);this.motor.trackA.fill(0);this.motor.facingTarget=this.motor.q[3];this.motor.v.fill(0);this.motor.a.fill(0);this.motor.reference={...this.motor.idle,q:[...this.motor.q]};this.clip=null;this.previous=null;}
+ reset(){this.history=[];this.clip=null;this.clock=0;this.previous=null;this.blocked=0;this.motor.reset();this.q=[...this.motor.q];}
+ tick(dt){
+  if(this.clip){const c=this.clip;this.clock=Math.min(c.frames.at(-1).t,this.clock+dt);let j=Math.min(c.frames.length-2,Math.floor(this.clock*60));while(j>0&&c.frames[j].t>this.clock)j--;while(j<c.frames.length-2&&c.frames[j+1].t<this.clock)j++;const a=c.frames[j],b=c.frames[j+1],h=b.t-a.t,u=(this.clock-a.t)/h;
+   this.q=a.q.map((v,k)=>{const va=c.v[j][k],vb=c.v[j+1][k];return (2*u**3-3*u*u+1)*v+(u**3-2*u*u+u)*h*va+(-2*u**3+3*u*u)*b.q[k]+(u**3-u*u)*h*vb});this.motor.state='terrain';this.motor.phase=a.phase;this.motor.contact=a.contact;this.motor.time+=dt;this.motor.metrics={...this.motor.metrics,guard:false,supportGap:.001,slip:0};this.status='路线回放：'+a.phase;
+   if(this.clock>=c.frames.at(-1).t){this.status='地形路线完成';this.cancel();}return this.q;
+  }
+  const before=[...this.motor.q];this.motor.tick(dt);let q=[...this.motor.q],state=fk(this.robot,q),samples=state.wheels.map(w=>this.sample(...w.p));const here=this.sample(q[0],q[1]),forward=[Math.sin(q[3]),-Math.cos(q[3])],slope=Math.atan2(-dot(here.normal.slice(0,2),forward),here.normal[2]);
+  if(Math.abs(slope)>.38){this.motor.q=before;this.motor.velocity=[0,0];this.blocked++;this.status='坡度超出当前已检查范围';return this.q;}
+  q[4]+=clamp(slope*.45,-.20,.20);const desired=state.wheels.map((w,i)=>w.gap+samples[i].height);q=projectHeight(this.robot,q,desired,.58);state=fk(this.robot,q);
+  let clearance=Infinity;const audit=inspect(this.robot,q);for(const hull of this.robot.hulls){const b=state.poses[hull.body];for(const v of hull.vertices){const p=add(b.p,rotate(b.r,v));clearance=Math.min(clearance,p[2]-this.sample(p[0],p[1]).height);}}
+  let obstacle=false;for(const o of this.environment.obstacles||[]){if(o.steppable)continue;const b=o.box;if(!b)continue;for(const p of state.wheels.map(w=>w.p).concat([state.poses[1].p.map((v,i)=>v+(i===2?.30:0))])){if(p[0]>b.min.x-.07&&p[0]<b.max.x+.07&&-p[1]>b.min.z-.07&&-p[1]<b.max.z+.07&&p[2]>b.min.y-.05&&p[2]<b.max.y+.05)obstacle=true;}}
+  const discontinuity=Math.abs(samples[0].height-samples[1].height)>.10;
+  if(audit.collision||audit.limit>1e-7||clearance<-.0015||obstacle||discontinuity){this.motor.q=before;this.motor.velocity=[0,0];this.blocked++;this.status=obstacle?'前方障碍，已停止': '地形超出姿态可达范围，已停止';return this.q;}
+  if(this.previous){const old=fk(this.robot,this.previous),contact=this.motor.contact;for(let i=0;i<2;i++){if(!contact[i])continue;const tangent=cross(state.wheels[i].axis,samples[i].normal),travel=dot(state.wheels[i].p.map((v,k)=>v-old.wheels[i].p[k]),tangent)/Math.max(1e-8,norm(tangent));q[i?15:10]=this.previous[i?15:10]+travel/this.robot.wheels[i].radius;}}
+  this.q=q;this.previous=[...q];this.status=`坡度 ${(slope*180/Math.PI).toFixed(1)}° · 双轮独立接地`;return q;
+ }
+}

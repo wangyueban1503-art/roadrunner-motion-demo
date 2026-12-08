@@ -31,3 +31,5 @@ Before delivery, verify source-to-trajectory provenance, joint/coordinate consis
 ## Interactive composition
 
 For player control, action sequences, transitions or terrain adaptation, read [references/interaction-controller.md](references/interaction-controller.md). The implemented flat-ground kinematic library is the repository's `controller/`, with source extraction, fitting and reproducible audits in `toolkit/13-Interactive-Controller/`. The earlier `12-Interactive-Motion-Plan/` remains research material, not the current implementation. First expand and fit missing source tasks and phase metadata, then validate constrained transitions, and only then connect inputs when the user requests this sequence.
+
+For stairs, slopes or imported scene geometry, also read [references/terrain-adaptation.md](references/terrain-adaptation.md). The tested terrain references and Unity scene builder are documented in `toolkit/15-Terrain-Adaptation/`; preserve the coordinate conversions, rolling contact tasks and reference-vs-dynamics labels described there.

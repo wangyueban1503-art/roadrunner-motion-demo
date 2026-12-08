@@ -1,0 +1,38 @@
+{
+  "schema": "controller-native-audit/1",
+  "rate": 120,
+  "scope": "9 CAD convex envelopes, 24 non-neighbour pairs, original assembly exclusions. No mj_step, torque or physical balance claim.",
+  "cases": {
+    "stride": {
+      "frames": 1440,
+      "floorGapMinM": 0.0003608214440974228,
+      "selfClearanceMinM": 0.03,
+      "supportGapMaxM": 0.0024992510520632227,
+      "lateralSpeedMaxMps": 0.01761628549540548,
+      "jointLimitExcessRad": 0.0,
+      "flightGapMinM": null,
+      "jointSpeedMaxRadps": 1.2966217159066176,
+      "jointAccelerationMaxRadps2": 7.092620745097686,
+      "jointJerkP99Radps3": 57.37897133431325,
+      "guardedFrames": 0,
+      "passedGeometry": true,
+      "passedRolling": true
+    },
+    "stride-turn": {
+      "frames": 1440,
+      "floorGapMinM": 0.0003495681456386415,
+      "selfClearanceMinM": 0.03,
+      "supportGapMaxM": 0.0024992510520632782,
+      "lateralSpeedMaxMps": 0.03463119986262273,
+      "jointLimitExcessRad": 0.0,
+      "flightGapMinM": null,
+      "jointSpeedMaxRadps": 1.8000000000000114,
+      "jointAccelerationMaxRadps2": 47.27298759937884,
+      "jointJerkP99Radps3": 65.565694041575,
+      "guardedFrames": 0,
+      "passedGeometry": true,
+      "passedRolling": true
+    }
+  },
+  "allPassedGeometryAndRolling": true
+}
